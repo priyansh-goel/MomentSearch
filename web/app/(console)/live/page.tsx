@@ -167,7 +167,7 @@ export default function LivePage() {
     <div>
       <PageHeader
         title="Live"
-        description="Turn up to 5 phones into cameras that watch for phone use and the other rules you turn on. Every alert is saved as a clip in your Library, searchable from Ask. Billed by the watched minute."
+        description="Phones become cameras that watch for phone use and the other rules you turn on. Every alert is saved as a clip you can search from Ask."
         actions={
           <>
             <Button variant="ghost" icon={muted ? <BellOff size={15} /> : <Bell size={15} />} onClick={() => setMuted((m) => !m)}>

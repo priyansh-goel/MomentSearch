@@ -35,12 +35,12 @@ Stage them with `uv run python scripts/stage_demo.py <preset>` (in `server/`), t
 
 | Route | What it shows |
 | --- | --- |
-| `/` | Home: credit, spend by day, library, recent activity, quick ask |
+| `/` | Home: quick ask, credit left, library, recent questions, activity |
 | `/ask` | Ask: clips first, then a streamed answer with citation chips that play the clip, plus a receipt. Also clips-only mode, pick-your-clips re-answer, history, and the 402 top-up path |
 | `/library`, `/library/[id]` | Add a video by link or upload; camera alert clips from Live land here too (Camera clips tab), live indexing jobs, video detail with player, transcript, and clip export |
 | `/live` | Live cameras: up to 5 phones join by scanning one QR code (full screen for a room to scan) and stay as feeds until removed. A wall with the selected camera large and the rest around it, a camera list (status, watched, billed, alerts, remove), boxes drawn live, rules (phone use, restricted area you draw, crowd, unattended, drink, bag, blade, watch words), alerts with a chime, an alert log where each alert plays its clip (filter by camera, CSV; open the clip in the Library or find moments like it in Ask), and the per-minute meter. Earlier cameras below |
 | `/clips` | Exported clips |
-| `/billing` + `/ledger`, `/invoices`, `/events` | Credit and grants, per-meter usage vs what's been sent to Stripe, invoice preview, test clock fast-forward, payment method and spend cap |
+| `/billing` + `/ledger`, `/invoices`, `/events` | Credit left, used this period, and next invoice up top; the upcoming invoice with each meter's Stripe sync; spend by day (stacked by meter) or credit over the period; payment and spend cap, credit grants, test clock fast-forward, and the Stripe object IDs. Each section carries a tag naming the Stripe feature behind it |
 | `/developers`, `/docs`, `/logs` | API keys, API reference, request logs |
 | `/settings` | Account, index, spend cap, and demo controls (presets) |
 | `/clients` | Agency rollup across its Creators |

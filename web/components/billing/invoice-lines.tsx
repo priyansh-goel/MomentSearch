@@ -21,7 +21,7 @@ export function InvoiceLines({
   creditsAppliedMicro,
   amountDueMicro,
   dueLabel = "Amount due",
-  showMeterCodes = true,
+  showMeterCodes = false,
   className,
 }: {
   lines: InvoiceLine[];

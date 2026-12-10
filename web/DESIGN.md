@@ -16,6 +16,9 @@ The signature element is the **meter strip**: a quiet white row under the top ba
 2. **Price before, receipt after.** Every billable button shows its cost, and every finished action shows what it cost plus its ledger ID.
 3. **Billing detail stays in billing.** Stripe object IDs (`cus_`, `mtr_`, `credgr_`, `in_`) appear in mono and copyable, but only on billing pages and in receipts. There are no sandbox badges, no Stripe sync widgets, and no hardware or model panels in the global chrome.
 4. **Quiet chrome, loud data.** Hairlines, not boxes. No gradients, no drop-shadow-on-every-card, no glow.
+5. **Say it once.** A number, date, or explanation appears in one place per screen. If the meter strip or a summary already shows it, the section below doesn't repeat it.
+6. **The normal state is quiet.** "Ready", "Reported", and "In Stripe" are muted text with a small green check. Only states that need attention (queued, catching up, failed) get a colored badge.
+7. **Name the Stripe feature, don't explain it.** On Billing, each section carries a `StripeTag` (Meters, Invoicing, Billing credits, Checkout, Test clocks). How it works goes in the tag's tooltip, not in a paragraph on the page.
 
 ### Avoid
 
@@ -84,7 +87,7 @@ The Live nav item shows a red pulse dot and "N alerts" while a camera has open a
 
 ## Components (in `components/ui`)
 
-`Button` (primary, secondary, ghost, danger; sizes sm/md), `Badge` (status pills), `Tabs`, `Table` helpers, `Drawer` (right side panel), `Modal`, `toast()`, `Odometer`, `Frame` (generated video thumbnail), `Player` (mock clip player with captions and playhead), `CodeBlock` (JSON/curl with highlighting), `CopyId`, `MeterDot`, `Money`, `PageHeader`, `Section`, `EmptyState`, `Segmented`, `Kbd`, `Skeleton`.
+`Button` (primary, secondary, ghost, danger; sizes sm/md), `Badge` (status pills), `StripeTag` and `Tip` (hover or focus notes), `Tabs`, `Table` helpers, `Drawer` (right side panel), `Modal`, `toast()`, `Odometer`, `Frame` (generated video thumbnail), `Player` (mock clip player with captions and playhead), `CodeBlock` (JSON/curl with highlighting), `CopyId`, `MeterDot`, `Money`, `PageHeader`, `Section`, `EmptyState`, `Segmented`, `Kbd`, `Skeleton`.
 
 ## Copy
 

@@ -1,6 +1,7 @@
 "use client";
 
 import type { LedgerRow } from "@/lib/types";
+import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/ui";
 
 export type RowState = "pending" | "retrying" | "sent" | "reported" | "failed";
@@ -29,7 +30,13 @@ export function LedgerStatusBadge({ s }: { s: RowState }) {
     case "sent":
       return <Badge tone="info">Sent</Badge>;
     case "reported":
-      return <Badge tone="ok">Reported</Badge>;
+      // The normal end state stays quiet so the rows still in flight stand out.
+      return (
+        <span className="inline-flex items-center gap-1 text-[12.5px] text-ink-3">
+          <Check size={13} className="text-ok" />
+          Reported
+        </span>
+      );
     case "failed":
       return <Badge tone="bad">Failed</Badge>;
   }

@@ -75,11 +75,22 @@ export function SpendChart({ rows, periodStart, periodEnd, now }: { rows: Ledger
   const empty = max === 0;
 
   const hd = hover !== null ? days[hover] : null;
+  // The legend doubles as the period's breakdown: only meters that cost something, in meter order.
+  const byMeter = METERS.map((m) => ({ m, cost: days.reduce((a, d) => a + d.byMeter[m.key].cost, 0) })).filter((x) => x.cost > 0);
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-end">
-        <button onClick={() => setAsTable((v) => !v)} className="text-[12.5px] font-medium text-ink-3 hover:text-ink">
+      <div className="mb-3 flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {byMeter.map(({ m, cost }) => (
+            <span key={m.key} className="flex items-center gap-1.5 text-[12.5px] text-ink-2">
+              <span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: m.color }} />
+              {m.label}
+              <span className="tnum font-medium text-ink">{cost < 1000 ? "<$0.001" : usd(cost, { decimals: 3 })}</span>
+            </span>
+          ))}
+        </div>
+        <button onClick={() => setAsTable((v) => !v)} className="shrink-0 text-[12.5px] font-medium text-ink-3 hover:text-ink">
           {asTable ? "View as chart" : "View as table"}
         </button>
       </div>
@@ -128,21 +139,39 @@ export function SpendChart({ rows, periodStart, periodEnd, now }: { rows: Ledger
               ))}
               {days.map((d, i) => {
                 const cx0 = padL + slot * i + slot / 2;
-                const h = d.total > 0 ? Math.max(2, (d.total / top) * plotH) : 0;
                 const x = cx0 - barW / 2;
-                const yTop = padT + plotH - h;
-                const r = Math.min(4, barW / 2, h);
                 const isToday = i === todayIdx;
                 const showLabel = i === 0 || (i + 1) % 5 === 0 || isToday;
+                // Stack bottom-up in meter order. A non-zero meter keeps at least 2px so its color shows.
+                const segs: { key: string; color: string; y0: number; h: number }[] = [];
+                let base = padT + plotH;
+                for (const m of METERS) {
+                  const c = d.byMeter[m.key].cost;
+                  if (c <= 0) continue;
+                  const h = Math.max(2, (c / top) * plotH);
+                  segs.push({ key: m.key, color: m.color, y0: base - h, h });
+                  base -= h;
+                }
+                const dim = hover !== null && hover !== i;
                 return (
                   <g key={d.start}>
-                    {h > 0 && (
-                      <path
-                        d={`M${x},${padT + plotH} L${x},${yTop + r} Q${x},${yTop} ${x + r},${yTop} L${x + barW - r},${yTop} Q${x + barW},${yTop} ${x + barW},${yTop + r} L${x + barW},${padT + plotH} Z`}
-                        fill="#5546FF"
-                        opacity={hover === null || hover === i ? 1 : 0.45}
-                      />
-                    )}
+                    <g opacity={dim ? 0.4 : 1}>
+                      {segs.map((sg, k) => {
+                        const last = k === segs.length - 1;
+                        const gap = k > 0 ? 1 : 0; // hairline of white between meters
+                        const y0 = sg.y0;
+                        const h = Math.max(1, sg.h - gap);
+                        if (!last) return <rect key={sg.key} x={x} y={y0} width={barW} height={h} fill={sg.color} />;
+                        const r = Math.min(4, barW / 2, h);
+                        return (
+                          <path
+                            key={sg.key}
+                            d={`M${x},${y0 + h} L${x},${y0 + r} Q${x},${y0} ${x + r},${y0} L${x + barW - r},${y0} Q${x + barW},${y0} ${x + barW},${y0 + r} L${x + barW},${y0 + h} Z`}
+                            fill={sg.color}
+                          />
+                        );
+                      })}
+                    </g>
                     {d.future && <line x1={cx0} x2={cx0} y1={padT + plotH} y2={padT + plotH + 3} stroke="#d4d8e0" />}
                     {showLabel && (
                       <text x={cx0} y={H - 6} textAnchor="middle" className={cx("text-[11.5px]", isToday ? "fill-ink font-medium" : "fill-ink-3")}>

@@ -56,6 +56,7 @@ export default function SettingsPage() {
   const [removeOpen, setRemoveOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [section, setSection] = useState("account");
+  const [indexDetails, setIndexDetails] = useState(false);
 
   useEffect(() => setName(account.name), [account.name]);
 
@@ -198,13 +199,22 @@ export default function SettingsPage() {
             />
           </Block>
 
-          <Block id="index" title="Index" description="How your footage is cut up and searched. These are fixed for this index, so results stay consistent over time.">
+          <Block id="index" title="Index" description="Where your footage is searched. Its settings are fixed, so results stay consistent over time.">
             <KV
               labelWidth={180}
               rows={[
                 ["Name", account.indexName],
                 ["Index ID", <CopyId key="i" value={account.indexId} />],
                 ["Contents", `${ready.length} ${ready.length === 1 ? "video" : "videos"}, ${segments.toLocaleString()} segments`],
+              ]}
+            />
+            <button type="button" onClick={() => setIndexDetails((v) => !v)} className="mt-2 text-[13px] font-medium text-accent hover:text-accent-ink">
+              {indexDetails ? "Hide how search works" : "Show how search works"}
+            </button>
+            {indexDetails && (
+            <KV
+              labelWidth={180}
+              rows={[
                 ["Segment length", "8 seconds"],
                 ["Frames per segment", "8"],
                 ["Embedding model", "EmbeddingGemma 2, 768 dimensions"],
@@ -214,6 +224,7 @@ export default function SettingsPage() {
                 ["Collection", <span key="q" className="font-mono text-[12.5px]">segments, tenant key account_id</span>],
               ]}
             />
+            )}
           </Block>
 
           <Block

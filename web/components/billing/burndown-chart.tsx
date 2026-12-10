@@ -79,7 +79,7 @@ export function BurndownChart({ height = 232 }: { height?: number }) {
   for (const d of [1, 8, 15, 22, 29]) {
     const s = new Date(periodStart);
     const t = new Date(s.getFullYear(), s.getMonth(), d).getTime();
-    if (t < periodEnd) ticksX.push(t);
+    if (t >= periodStart && t < periodEnd) ticksX.push(t);
   }
 
   const hoverPt = hover != null ? valueAt(pts, hover) : null;

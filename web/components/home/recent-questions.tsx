@@ -63,7 +63,7 @@ export function RecentQuestions({ limit = 5 }: { limit?: number }) {
                       {a.mode === "clips" && <Badge>Clips only</Badge>}
                       {a.cancelled && <Badge tone="warn">Stopped</Badge>}
                     </div>
-                    <p className="mt-0.5 line-clamp-2 text-[13px] leading-[18px] text-ink-2">
+                    <p className="mt-0.5 truncate text-[13px] leading-[18px] text-ink-2">
                       {a.mode === "answer" && a.answerText
                         ? snippet(a.answerText)
                         : `${all.length} moments found${moments[0] ? `, top match in “${moments[0].title}”` : ""}.`}

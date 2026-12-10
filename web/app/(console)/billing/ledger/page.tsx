@@ -7,7 +7,7 @@ import { METER, METERS, type MeterKey } from "@/lib/meters";
 import { useStore, useStripeSync } from "@/lib/store";
 import { dateTime, qty, unixSeconds, usd } from "@/lib/format";
 import type { LedgerRow } from "@/lib/types";
-import { Badge, Button, CopyId, Drawer, KV, MeterDot, Section, Segmented, cx } from "@/components/ui/ui";
+import { Badge, Button, CopyId, Drawer, KV, MeterDot, Section, Segmented, StatusDot, StripeTag, cx } from "@/components/ui/ui";
 import { CodeBlock, json } from "@/components/ui/code";
 import { BillingHeader } from "@/components/billing/billing-header";
 import { LedgerStatusBadge, reportedTime, rowState, sentTime, type RowState } from "@/components/billing/ledger-status";
@@ -72,22 +72,21 @@ function Ledger() {
     <>
       <BillingHeader active="ledger" />
 
-      <div className="mb-6 grid grid-cols-4 divide-x divide-line border-y border-line">
-        <Stat label="Ledger this period" value={usd(ledgerTotal, { decimals: 3 })} hint={`${periodRows.length.toLocaleString()} rows`} />
-        <Stat label="Reported to Stripe" value={usd(stripeTotal, { decimals: 3 })} hint="From meter event summaries" />
-        <Stat
-          label="On the way"
-          value={String(sync.pending)}
-          hint={sync.pending === 0 ? "Nothing waiting" : "Stripe processes events in a few seconds"}
-          tone={sync.pending > 0 ? "warn" : undefined}
-        />
-        <Stat
-          label="Outbox"
-          value={sync.online ? "Flushing every 2s" : "Paused, offline"}
-          hint={sync.online ? "One call at a time per meter" : `${sync.queued} rows wait with their IDs`}
-          tone={sync.online ? undefined : "bad"}
-          small
-        />
+      <div className="mb-5 flex items-center justify-between gap-4 text-[13px]">
+        <span className="flex min-w-0 items-center gap-3">
+          <StripeTag tip="Each row is sent to Stripe as a meter event with the row ID as its identifier. A retry reuses the same ID, so Stripe never counts it twice. Click a row to see the exact request.">
+            Meter events
+          </StripeTag>
+          <span className="truncate text-ink-2">
+            <span className="font-medium tnum text-ink">{periodRows.length.toLocaleString()}</span> rows this period ·{" "}
+            <span className="font-medium tnum text-ink">{usd(ledgerTotal, { decimals: 3 })}</span> in the ledger ·{" "}
+            <span className="font-medium tnum text-ink">{usd(stripeTotal, { decimals: 3 })}</span> counted by Stripe
+          </span>
+        </span>
+        <span className={cx("flex shrink-0 items-center gap-2", !sync.online ? "text-bad" : sync.pending > 0 ? "text-warn" : "text-ink-3")}>
+          <StatusDot tone={!sync.online ? "bad" : sync.pending > 0 ? "warn" : "ok"} pulse={sync.online && sync.pending > 0} />
+          {!sync.online ? `Offline, ${sync.queued} ${sync.queued === 1 ? "row waits" : "rows wait"} with their IDs` : sync.pending > 0 ? `${sync.pending} on the way to Stripe` : "Outbox sends every 2s"}
+        </span>
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -127,14 +126,13 @@ function Ledger() {
       <table className="w-full border-collapse">
         <thead>
           <tr className="text-left text-[12px] text-ink-2">
-            <th className="h-9 border-b border-line font-medium">Ledger ID</th>
+            <th className="h-9 border-b border-line pr-3 font-medium">Source</th>
             <th className="h-9 border-b border-line px-3 font-medium">Meter</th>
-            <th className="h-9 border-b border-line px-3 font-medium">Source</th>
             <th className="h-9 border-b border-line px-3 text-right font-medium">Qty</th>
             <th className="h-9 border-b border-line px-3 text-right font-medium">Cost</th>
             <th className="h-9 border-b border-line px-3 font-medium">Occurred</th>
             <th className="h-9 border-b border-line px-3 font-medium">Status</th>
-            <th className="h-9 border-b border-line text-right font-medium">Attempts</th>
+            <th className="h-9 border-b border-line text-right font-medium">Ledger ID</th>
           </tr>
         </thead>
         <tbody>
@@ -142,8 +140,9 @@ function Ledger() {
             const s = rowState(r, sync.now, sync.online);
             return (
               <tr key={r.id} onClick={() => setOpenId(r.id)} className="cursor-pointer hover:bg-wash/70">
-                <td className="h-10 border-b border-line pr-3">
-                  <CopyId value={r.id} display={r.id.length > 22 ? `${r.id.slice(0, 22)}…` : r.id} />
+                <td className="h-11 max-w-[320px] border-b border-line pr-3 text-[13px]">
+                  <div className="truncate text-ink">{r.label}</div>
+                  <div className="text-[11.5px] text-ink-3">{SOURCE_LABEL[r.source]}</div>
                 </td>
                 <td className="border-b border-line px-3 text-[13px]">
                   <span className="flex items-center gap-2 whitespace-nowrap text-ink">
@@ -151,17 +150,16 @@ function Ledger() {
                     {METER[r.meter].label}
                   </span>
                 </td>
-                <td className="max-w-[260px] border-b border-line px-3 text-[13px]">
-                  <div className="truncate text-ink">{r.label}</div>
-                  <div className="text-[11.5px] text-ink-3">{SOURCE_LABEL[r.source]}</div>
-                </td>
                 <td className="border-b border-line px-3 text-right text-[13px] tnum text-ink">{qty(r.value, r.meter === "storage_gb_months" ? 4 : METER[r.meter].qtyDecimals)}</td>
                 <td className="border-b border-line px-3 text-right text-[13px] tnum text-ink">{usd(r.costMicro, { decimals: r.costMicro < 1000 ? 4 : 3 })}</td>
                 <td className="whitespace-nowrap border-b border-line px-3 text-[13px] text-ink-2">{dateTime(r.occurredAt, true)}</td>
-                <td className="border-b border-line px-3">
+                <td className="whitespace-nowrap border-b border-line px-3">
                   <LedgerStatusBadge s={s} />
+                  {r.attempts > 1 && <span className="ml-1.5 text-[12px] text-ink-3">{r.attempts} tries</span>}
                 </td>
-                <td className="border-b border-line text-right text-[13px] tnum text-ink-2">{r.attempts}</td>
+                <td className="border-b border-line text-right">
+                  <CopyId value={r.id} display={`${r.id.slice(0, 14)}…`} className="text-[12px] text-ink-3" />
+                </td>
               </tr>
             );
           })}
@@ -203,23 +201,11 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       onClick={onClick}
       className={cx(
         "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors",
-        active ? "bg-ink text-white" : "bg-white text-ink-2 shadow-btn hover:text-ink",
+        active ? "bg-ink text-white" : "text-ink-2 hover:bg-wash hover:text-ink",
       )}
     >
       {children}
     </button>
-  );
-}
-
-function Stat({ label, value, hint, tone, small }: { label: string; value: string; hint?: string; tone?: "warn" | "bad"; small?: boolean }) {
-  return (
-    <div className="px-5 py-3.5 first:pl-0">
-      <div className="text-[12.5px] text-ink-2">{label}</div>
-      <div className={cx("mt-0.5 font-semibold tnum", small ? "text-[15px] leading-[26px]" : "text-[20px] leading-[26px]", tone === "warn" ? "text-warn" : tone === "bad" ? "text-bad" : "text-ink")}>
-        {value}
-      </div>
-      {hint && <div className="mt-0.5 text-[12px] text-ink-3">{hint}</div>}
-    </div>
   );
 }
 

@@ -455,3 +455,42 @@ export function Field({ label, hint, children }: { label: ReactNode; hint?: Reac
 
 export const inputCls =
   "h-9 w-full rounded-md bg-white px-3 text-[14px] text-ink shadow-btn outline-none placeholder:text-ink-3 focus:shadow-[0_0_0_1px_var(--color-accent),0_0_0_4px_rgb(85_70_255/0.15)]";
+
+/* ---------------- Tooltip ---------------- */
+
+/** Hover or focus to show a small note. Keeps explanations off the page until someone asks. */
+export function Tip({ tip, children, align = "left", className }: { tip: ReactNode; children: ReactNode; align?: "left" | "right"; className?: string }) {
+  return (
+    <span className={cx("group/tip relative inline-flex", className)} tabIndex={0}>
+      {children}
+      <span
+        role="tooltip"
+        className={cx(
+          "pointer-events-none invisible absolute top-[calc(100%+6px)] z-50 w-max max-w-[300px] rounded-md bg-white px-3 py-2 text-left text-[12.5px] font-normal leading-[18px] text-ink-2 opacity-0 shadow-pop transition-opacity duration-100 group-hover/tip:visible group-hover/tip:opacity-100 group-focus/tip:visible group-focus/tip:opacity-100",
+          align === "right" ? "right-0" : "left-0",
+        )}
+      >
+        {tip}
+      </span>
+    </span>
+  );
+}
+
+/* ---------------- Stripe tag ---------------- */
+
+/** Names the Stripe feature behind a billing section. Hover for how it's used. */
+export function StripeTag({ children, tip, align }: { children: ReactNode; tip?: ReactNode; align?: "left" | "right" }) {
+  const tag = (
+    <span className="inline-flex h-[22px] cursor-default items-center gap-1 whitespace-nowrap rounded-full bg-accent-tint px-2 text-[11.5px] font-medium text-accent-ink">
+      <span className="font-semibold">Stripe</span>
+      <span className="text-accent-ink/80">{children}</span>
+    </span>
+  );
+  return tip ? (
+    <Tip tip={tip} align={align}>
+      {tag}
+    </Tip>
+  ) : (
+    tag
+  );
+}

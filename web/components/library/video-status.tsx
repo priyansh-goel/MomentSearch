@@ -35,10 +35,12 @@ export function isActive(v: VideoRow) {
 
 export function VideoStatus({ video, onRetry, wide, onDark }: { video: VideoRow; onRetry?: () => void; wide?: boolean; onDark?: boolean }) {
   if (video.status === "ready") {
+    // Ready is the normal state, so it stays quiet and the videos still indexing or failed stand out.
     return (
-      <Badge tone="ok" icon={<Check size={12} strokeWidth={2.5} />}>
+      <span className={onDark ? "inline-flex items-center gap-1 text-[12.5px] text-white/80" : "inline-flex items-center gap-1 text-[12.5px] text-ink-3"}>
+        <Check size={13} className={onDark ? "text-white" : "text-ok"} />
         Ready
-      </Badge>
+      </span>
     );
   }
   if (video.status === "failed") {

@@ -48,7 +48,6 @@ export default function InvoiceDetailPage() {
     );
   }
 
-  const related = upcoming ? [] : state.events.filter((e) => e.type.startsWith("invoice") && JSON.stringify(e.payload ?? {}).includes(inv!.id)).sort((a, b) => a.createdAt - b.createdAt);
   const statusBadge =
     inv.status === "paid" ? (
       <Badge tone="ok" icon={<Check size={11} strokeWidth={3} />}>
@@ -112,7 +111,7 @@ export default function InvoiceDetailPage() {
 
       <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-12">
         <div className="min-w-0">
-          <Section title="Line items" description="One line per meter. Quantities are the sum of meter events in the period.">
+          <Section title="Line items">
             <InvoiceLines
               lines={inv.lines}
               subtotalMicro={inv.subtotalMicro}
@@ -122,20 +121,6 @@ export default function InvoiceDetailPage() {
             />
           </Section>
 
-          {related.length > 0 && (
-            <Section title="Events">
-              <div className="divide-y divide-line border-y border-line">
-                {related.map((e) => (
-                  <Link key={e.id} href="/billing/events" className="flex items-center gap-3 py-2.5 text-[13px] hover:bg-wash/70">
-                    <span className="w-[200px] font-mono text-[12.5px] text-ink">{e.type}</span>
-                    <span className="flex-1 truncate text-ink-2">{e.summary}</span>
-                    <span className="text-ink-3">{dateTime(e.createdAt)}</span>
-                    <ChevronRight size={14} className="text-ink-3" />
-                  </Link>
-                ))}
-              </div>
-            </Section>
-          )}
         </div>
 
         <div>

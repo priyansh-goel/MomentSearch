@@ -1,8 +1,6 @@
 "use client";
 
 import { useStore } from "@/lib/store";
-import { useNow } from "@/lib/useNow";
-import { dateShort, usd } from "@/lib/format";
 import { Button, PageHeader } from "@/components/ui/ui";
 import { AskPanel } from "@/components/home/ask-panel";
 import { CreditPanel } from "@/components/home/credit-panel";
@@ -10,11 +8,9 @@ import { LibraryStrip } from "@/components/home/library-strip";
 import { RecentQuestions } from "@/components/home/recent-questions";
 import { Activity } from "@/components/home/activity";
 import { GettingStarted } from "@/components/home/getting-started";
-import { SpendChart } from "@/components/home/spend-chart";
 
 export default function HomePage() {
-  const { state, balanceMicro, periodRows, periodCostMicro } = useStore();
-  const now = useNow() + state.account.clockOffsetMs;
+  const { state, balanceMicro } = useStore();
   const { account } = state;
   const active = state.videos.filter((v) => v.status === "queued" || v.status === "downloading" || v.status === "indexing").length;
   const showOnboarding = state.preset !== "demo" && state.preset !== "agency" && account.kind !== "agency" && !(state.videos.some((v) => v.status === "ready") && state.answers.length > 0 && state.invoices.length > 0);
@@ -49,30 +45,11 @@ export default function HomePage() {
       {showOnboarding && <GettingStarted />}
       {state.videos.length > 0 && <LibraryStrip />}
 
-      <div className="mb-10 grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-12">
+      <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-12">
         <RecentQuestions />
         <Activity />
       </div>
 
-      <div>
-        <section>
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <h2 className="text-[15px] font-semibold leading-[22px] text-ink">Spend by day</h2>
-              <p className="mt-0.5 text-[13px] text-ink-2">
-                {dateShort(account.periodStart)} to {dateShort(account.periodEnd - 1)}. Hover a day to see it by meter.
-              </p>
-            </div>
-            <div className="text-right">
-              <div className="text-[12px] text-ink-3">Month to date</div>
-              <div className="text-[20px] font-semibold leading-6 tracking-[-0.01em] text-ink">{usd(periodCostMicro)}</div>
-            </div>
-          </div>
-          <div className="mt-2">
-            <SpendChart rows={periodRows} periodStart={account.periodStart} periodEnd={account.periodEnd} now={now} />
-          </div>
-        </section>
-      </div>
     </>
   );
 }

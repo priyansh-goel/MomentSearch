@@ -35,18 +35,11 @@ export function LibraryStrip() {
 
   return (
     <section className="mb-10">
-      <div className="mb-3 flex items-end justify-between gap-4">
-        <div>
+      <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="flex items-baseline gap-2.5">
           <h2 className="text-[15px] font-semibold leading-[22px] text-ink">Your library</h2>
-          <p className="mt-0.5 text-[13px] text-ink-2">
-            <span className="tnum">{qty(ready.length)}</span> {ready.length === 1 ? "video" : "videos"}, <span className="tnum">{hoursMinutes(seconds)}</span> of footage
-            {active > 0 && (
-              <>
-                {" "}
-                <span className="text-accent-ink">· {active} indexing now</span>
-              </>
-            )}
-          </p>
+          {/* The ask box above already says how many videos and hours there are. */}
+          {active > 0 && <span className="text-[13px] text-accent-ink">{active} indexing now</span>}
         </div>
         <Button size="sm" variant="ghost" href="/library">
           View all

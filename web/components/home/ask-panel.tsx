@@ -19,7 +19,8 @@ export function AskPanel() {
   const seconds = ready.reduce((a, v) => a + v.durationS, 0);
   const empty = ready.length === 0;
   const cost = mode === "answer" ? ASK_COST_MICRO : CLIPS_ONLY_COST_MICRO;
-  const suggestions = suggestionsFor(state.videos, mode, 3);
+  // The first suggestion is the placeholder, so the chips start from the second.
+  const suggestions = suggestionsFor(state.videos, mode, 4);
 
   const go = (text: string) => {
     const t = text.trim();
@@ -76,7 +77,7 @@ export function AskPanel() {
 
       {!empty && (
         <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
-          {suggestions.map((s) => (
+          {suggestions.slice(1).map((s) => (
             <button
               key={s}
               onClick={() => go(s)}

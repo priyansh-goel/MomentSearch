@@ -32,11 +32,11 @@ export function MeterStrip() {
     <div className="sticky top-14 z-30 border-b border-line bg-white/95 backdrop-blur">
       <div className="flex h-[60px] items-stretch px-5">
         {/* Credit */}
-        <div className="flex w-[272px] shrink-0 items-center gap-2 pr-3">
+        <div className="flex shrink-0 items-center gap-2 pr-3">
           <Link
             href="/billing"
             key={`c${balanceChange.n}`}
-            className={cx("relative my-1.5 flex min-w-0 flex-1 flex-col justify-center self-stretch rounded-lg px-3 transition-colors hover:bg-wash", balanceChange.n > 0 && "flash-cell")}
+            className={cx("relative my-1.5 flex min-w-[150px] flex-col justify-center self-stretch rounded-lg px-3 transition-colors hover:bg-wash", balanceChange.n > 0 && "flash-cell")}
           >
             <span className="truncate text-[12px] leading-4 text-ink-3">{creditLabel}</span>
             <span className="mt-1 flex items-baseline gap-1.5">
@@ -45,7 +45,8 @@ export function MeterStrip() {
             </span>
             {balanceChange.n > 0 && balanceChange.delta !== 0 && <Delta text={usd(balanceChange.delta, { sign: true })} />}
           </Link>
-          {low && (
+          {/* Home and Billing have their own top-up buttons right on the page. */}
+          {low && pathname !== "/" && !pathname.startsWith("/billing") && (
             <button
               onClick={() => void topUp(10, pathname)}
               className="flex h-7 shrink-0 items-center rounded-md bg-white px-2.5 text-[12.5px] font-medium text-ink shadow-btn transition-colors hover:bg-wash"
@@ -70,7 +71,7 @@ export function MeterStrip() {
         <Link
           href="/billing"
           key={`m${mtdChange.n}`}
-          className={cx("relative my-1.5 ml-1.5 flex w-[132px] shrink-0 flex-col justify-center rounded-lg px-3 transition-colors hover:bg-wash", mtdChange.n > 0 && "flash-cell")}
+          className={cx("relative my-1.5 ml-1.5 flex min-w-[112px] shrink-0 flex-col justify-center rounded-lg px-3 transition-colors hover:bg-wash", mtdChange.n > 0 && "flash-cell")}
         >
           <span className="text-[12px] leading-4 text-ink-3">Month to date</span>
           <span className="mt-1 flex items-baseline">
@@ -108,7 +109,7 @@ function MeterCell({ meter, value, costMicro, storedGb }: { meter: MeterKey; val
           ? `${m.label}: ${text} GB stored now. Billed hourly as GB-months: ${billed}, ${usd(costMicro)} this month at ${m.priceLabel}`
           : `${m.label}: ${text} ${m.unitPlural}, ${usd(costMicro)} this month at ${m.priceLabel}`
       }
-      className={cx("relative my-1.5 flex min-w-0 flex-1 flex-col justify-center rounded-lg px-3 transition-colors hover:bg-wash", change.n > 0 && "flash-cell")}
+      className={cx("relative my-1.5 flex min-w-0 flex-1 flex-col justify-center rounded-lg px-2.5 transition-colors hover:bg-wash", change.n > 0 && "flash-cell")}
     >
       <span className="flex items-center gap-1.5 text-[12px] leading-4 text-ink-3">
         <span className="h-2 w-2 shrink-0 rounded-[3px]" style={{ background: m.color }} />

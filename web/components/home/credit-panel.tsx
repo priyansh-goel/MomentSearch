@@ -45,7 +45,7 @@ export function CreditPanel() {
         ) : null}
       </div>
 
-      <div className={cx("mt-2 text-[52px] font-semibold leading-[56px] tracking-[-0.025em]", low ? "text-warn" : "text-ink")}>{usd(balanceMicro)}</div>
+      <div className={cx("mt-2 text-[40px] font-semibold leading-[46px] tracking-[-0.02em]", low ? "text-warn" : "text-ink")}>{usd(balanceMicro)}</div>
       <div className="mt-1 text-[13px] text-ink-2">{of}</div>
 
       <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-wash-2">

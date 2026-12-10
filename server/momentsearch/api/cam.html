@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2540">
+<title>MomentSearch camera</title>
+<style>
+  :root { --ink:#0a2540; --muted:#8792a2; --accent:#635bff; --bad:#df1b41; --ok:#1ea672; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:#000; color:#fff; font:15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  body { display:flex; flex-direction:column; overflow:hidden; }
+  #stage { position:relative; flex:1; display:flex; align-items:center; justify-content:center; background:#000; }
+  video { width:100%; height:100%; object-fit:cover; }
+  #top { position:absolute; top:0; left:0; right:0; padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;
+         display:flex; align-items:center; justify-content:space-between; gap:12px;
+         background:linear-gradient(#000a, #0000); }
+  #name { font-weight:600; font-size:16px; }
+  #state { display:flex; align-items:center; gap:8px; font-size:13px; color:#ffffffcc; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--muted); }
+  .live .dot { background:var(--bad); box-shadow:0 0 0 0 #df1b4199; animation:pulse 1.6s infinite; }
+  @keyframes pulse { 70% { box-shadow:0 0 0 10px #df1b4100; } 100% { box-shadow:0 0 0 0 #df1b4100; } }
+  #alert { position:absolute; left:12px; right:12px; bottom:12px; padding:14px 16px; border-radius:14px;
+           background:var(--bad); color:#fff; font-weight:600; font-size:17px; display:none;
+           box-shadow:0 10px 30px #df1b4166; }
+  #alert small { display:block; font-weight:400; font-size:13px; opacity:.9; margin-top:2px; }
+  #flash { position:absolute; inset:0; border:6px solid var(--bad); pointer-events:none; opacity:0; transition:opacity .2s; }
+  #flash.on { opacity:1; }
+  #bar { padding:14px 16px calc(env(safe-area-inset-bottom) + 14px); display:flex; gap:10px; background:#0a0f1a; }
+  button { flex:1; height:50px; border-radius:12px; border:0; font:inherit; font-weight:600; font-size:16px; }
+  #go { background:var(--accent); color:#fff; }
+  #flip { flex:0 0 64px; background:#1f2937; color:#fff; }
+  #msg { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         gap:10px; padding:32px; text-align:center; color:#ffffffcc; }
+  #msg h1 { font-size:20px; color:#fff; }
+  #stats { font-size:12px; color:#ffffff99; font-variant-numeric:tabular-nums; }
+  #hello { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:16px 22px; border-radius:16px;
+           background:#000b; text-align:center; white-space:nowrap; font-size:22px; font-weight:700; opacity:0; transition:opacity .4s; pointer-events:none; }
+  #hello small { display:block; margin-top:4px; font-size:14px; font-weight:400; color:#ffffffcc; }
+  #hello.on { opacity:1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="v" playsinline muted autoplay></video>
+  <div id="msg"><h1>Add this phone as a camera</h1><p>Tap Start camera and point it at what you want watched. It shows up as a live feed on the console, with alerts for phone use and the other rules turned on there.</p></div>
+  <div id="flash"></div>
+  <div id="top"><div><div id="name">Camera</div><div id="stats"></div></div><div id="state"><span class="dot"></span><span id="stateText">Not started</span></div></div>
+  <div id="alert"></div>
+  <div id="hello"></div>
+</div>
+<div id="bar"><button id="flip" aria-label="Flip camera">⟲</button><button id="go">Start camera</button></div>
+<canvas id="c" hidden></canvas>
+<script>
+(() => {
+  const parts = location.pathname.split("/").filter(Boolean);
+  const params = new URLSearchParams(location.search);
+  const base = location.pathname.slice(0, location.pathname.indexOf("/cam/"));  // "" locally, "/api" on the Tailscale link
+  // /cam/join?j=… adds this phone as a new feed (or picks its old one back up); /cam/<id>?k=… is one feed.
+  const joining = parts[parts.length - 1] === "join";
+  const j = params.get("j") || "";
+  const saveKey = `ms_cam_${j.split(".")[0]}`;
+  let sid = joining ? "" : parts[parts.length - 1];
+  let key = joining ? "" : params.get("k") || "";
+  const wsUrl = () => `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}${base}/v1/live/sessions/${sid}/publish?k=${encodeURIComponent(key)}`;
+  const $ = (id) => document.getElementById(id);
+  const v = $("v"), c = $("c"), ctx = c.getContext("2d");
+  let ws = null, stream = null, facing = "environment", running = false, fps = 8, timer = null, sent = 0, lastStat = Date.now(), wake = null, inflight = 0;
+  let alertTimer = null, greeted = false;
+
+  function setState(text, live) { $("stateText").textContent = text; $("state").classList.toggle("live", !!live); }
+
+  async function openCamera() {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:{ ideal:facing }, width:{ ideal:1280 }, height:{ ideal:720 } } });
+    v.srcObject = stream;
+    await v.play().catch(() => {});
+  }
+
+  function saved() { try { return JSON.parse(localStorage.getItem(saveKey) || "null"); } catch { return null; } }
+  function forget() { try { localStorage.removeItem(saveKey); } catch {} }
+
+  // Ask the server for a feed: the one this phone had, if it's still there, or a new one.
+  async function join() {
+    const old = saved();
+    const r = await fetch(`${base}/v1/live/join`, { method:"POST", headers:{ "content-type":"application/json" },
+      body: JSON.stringify({ j, id: old && old.id, k: old && old.k }) });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const e = body.error || {};
+      if (r.status === 409) throw [`All ${e.max || 5} cameras are in use`, "Ask whoever runs the console to remove one, then tap Start camera again."];
+      if (r.status === 402) throw ["Out of credit", e.message || "Top up on the console to add a camera."];
+      throw ["This link doesn't work", e.message || "Scan the code on the console again."];
+    }
+    sid = body.id; key = body.k;
+    $("name").textContent = body.name || "Camera";
+    try { localStorage.setItem(saveKey, JSON.stringify({ id: sid, k: key })); } catch {}
+  }
+
+  function connect() {
+    ws = new WebSocket(wsUrl());
+    ws.binaryType = "arraybuffer";
+    ws.onopen = () => { setState("Live", true); };
+    ws.onmessage = (ev) => {
+      let m; try { m = JSON.parse(ev.data); } catch { return; }
+      if (m.type === "hello") { $("name").textContent = m.name || "Camera"; fps = m.fps || 8; schedule(); greet(m.name); }
+      if (m.type === "alert") showAlert(m.incident);
+      if (m.type === "alert_end") hideAlert();
+      if (m.type === "cutoff") { stop(); setState("Out of credit", false); msg("Out of credit", "Top up on the Mac to keep watching."); }
+      if (m.type === "stopped") {
+        stop(); forget(); setState("Removed", false);
+        msg("Camera removed", joining ? "This feed was removed on the console. Tap Start camera to add it again." : "This feed was removed on the console.");
+      }
+    };
+    ws.onclose = (ev) => {
+      if (!running) return;
+      if (ev.code === 4403) {
+        // The feed is gone without a goodbye (the server restarted): join again for a fresh one.
+        if (joining) { forget(); setState("Reconnecting…", false); join().then(connect, (e) => { stop(); msg(...(Array.isArray(e) ? e : ["Couldn't reach the console", "Check the connection, then tap Start camera again."])); }); return; }
+        stop(); msg("This feed is gone", "Scan the add-a-camera code on the console to add this phone again."); return;
+      }
+      setState("Reconnecting…", false);
+      setTimeout(() => running && connect(), 1000);
+    };
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    timer = setInterval(send, Math.round(1000 / fps));
+  }
+
+  function send() {
+    if (!ws || ws.readyState !== 1 || !v.videoWidth || inflight > 2 || ws.bufferedAmount > 400000) return;
+    const w = 640, h = Math.round(v.videoHeight * (w / v.videoWidth));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    ctx.drawImage(v, 0, 0, w, h);
+    inflight++;
+    c.toBlob((b) => {
+      inflight--;
+      if (b && ws && ws.readyState === 1) { b.arrayBuffer().then(buf => ws.send(buf)); sent++; }
+    }, "image/jpeg", 0.7);
+    const now = Date.now();
+    if (now - lastStat > 1000) { $("stats").textContent = `${Math.round(sent * 1000 / (now - lastStat))} fps sent`; sent = 0; lastStat = now; }
+  }
+
+  function showAlert(inc) {
+    if (!inc) return;
+    $("alert").innerHTML = `${esc(inc.title)}<small>${esc(inc.detail || "")}</small>`;
+    $("alert").style.display = "block";
+    $("flash").classList.add("on");
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    clearTimeout(alertTimer);
+    alertTimer = setTimeout(() => $("flash").classList.remove("on"), 900);
+  }
+  // Once per page: tell this phone which tile it is, so someone in the audience can find themselves on the screen.
+  function greet(name) {
+    if (greeted || !name) return;
+    greeted = true;
+    $("hello").innerHTML = `You're ${esc(name)}<small>Look for it on the big screen</small>`;
+    $("hello").classList.add("on");
+    setTimeout(() => $("hello").classList.remove("on"), 4000);
+  }
+  function hideAlert() { $("alert").style.display = "none"; $("flash").classList.remove("on"); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch])); }
+  function msg(title, body) { $("msg").innerHTML = `<h1>${esc(title)}</h1><p>${esc(body)}</p>`; $("msg").style.display = "flex"; }
+
+  async function start() {
+    if (!window.isSecureContext || !navigator.mediaDevices) { msg("Camera needs HTTPS", "Open the Tailscale link (https://…ts.net) on this phone."); return; }
+    try {
+      await openCamera();
+    } catch (e) { msg("Camera blocked", "Allow camera access for this page, then tap Start camera."); return; }
+    if (joining) {
+      $("go").disabled = true;
+      try { await join(); }
+      catch (e) { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } msg(...(Array.isArray(e) ? e : ["Couldn't reach the console", "Check the connection, then tap Start camera again."])); return; }
+      finally { $("go").disabled = false; }
+    }
+    $("msg").style.display = "none";
+    running = true;
+    $("go").textContent = "Stop";
+    try { wake = await navigator.wakeLock?.request("screen"); } catch {}
+    connect();
+  }
+
+  function stop() {
+    running = false;
+    clearInterval(timer);
+    if (ws) { try { ws.close(); } catch {} ws = null; }
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    try { wake?.release(); } catch {}
+    $("go").textContent = "Start camera";
+    setState("Not started", false);
+    hideAlert();
+  }
+
+  $("go").onclick = () => running ? stop() : start();
+  $("flip").onclick = async () => { facing = facing === "environment" ? "user" : "environment"; if (running) { try { await openCamera(); } catch {} } };
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState === "visible" && running) { try { wake = await navigator.wakeLock?.request("screen"); } catch {} }
+  });
+})();
+</script>
+</body>
+</html>

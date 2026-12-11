@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Hong Kong movements · November 2026",
+    "publisher": "Airport Authority Hong Kong",
+    "url": "https://data.gov.hk/en-data/dataset/aahk-team1-flight-info",
+    "file": "hkg-2026-11.json"
+  },
+  {
+    "name": "Bengaluru apron observations",
+    "publisher": "Sim Squad · reviewed window footage",
+    "url": "https://www.youtube.com/watch?v=pAB9kaln2aA",
+    "file": "blr-window.json"
+  }
+]

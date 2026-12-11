@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bell, BellOff, Download, QrCode, X } from "lucide-react";
-import { apiFetch, mediaUrl, type InsufficientCreditError } from "@/lib/api";
+import { Bell, BellOff, Download, Film, QrCode, X } from "lucide-react";
+import { ApiError, apiFetch, mediaUrl, type InsufficientCreditError } from "@/lib/api";
 import { toastError } from "@/lib/store";
 import { dateTime, plural, qty, usd } from "@/lib/format";
 import type { LiveIncident, LiveRule, LiveSession } from "@/lib/types";
@@ -28,6 +28,7 @@ export default function LivePage() {
   const [muted, setMuted] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
+  const [addingSample, setAddingSample] = useState(false);
   const [openPast, setOpenPast] = useState<LiveSession | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [flash, setFlash] = useState<{ n: number; color: string } | null>(null);
@@ -150,6 +151,20 @@ export default function LivePage() {
     }
   };
 
+  // A camera that plays a recorded clip, for when fewer people scan the code than hoped. One per click.
+  const addSample = async () => {
+    setAddingSample(true);
+    try {
+      await apiFetch<LiveSession>("/v1/live/sample", { method: "POST", body: {} });
+      await refresh();
+    } catch (e) {
+      if (e instanceof ApiError && e.insufficient) setCutoff(e.insufficient);
+      else toastError(e, "Couldn't add a sample feed");
+    } finally {
+      setAddingSample(false);
+    }
+  };
+
   const remove = async (f: LiveSession) => {
     setRemoving(f.id);
     try {
@@ -173,6 +188,19 @@ export default function LivePage() {
             <Button variant="ghost" icon={muted ? <BellOff size={15} /> : <Bell size={15} />} onClick={() => setMuted((m) => !m)}>
               {muted ? "Sound off" : "Sound on"}
             </Button>
+            {!!join?.samples && (
+              <Button
+                variant="ghost"
+                data-tour="live-add-sample"
+                icon={<Film size={15} />}
+                loading={addingSample}
+                disabled={feeds.length >= MAX}
+                title={feeds.length >= MAX ? `All ${MAX} cameras are in use` : "Add a camera that plays a recorded clip"}
+                onClick={() => void addSample()}
+              >
+                Add sample feed
+              </Button>
+            )}
             {feeds.length > 0 && (
               <Button variant="secondary" icon={<QrCode size={15} />} onClick={() => setShowQr(true)}>
                 Add a camera
@@ -189,7 +217,7 @@ export default function LivePage() {
       {feeds.length === 0 ? (
         <JoinHero join={join} svg={svg} max={MAX} onEnlarge={() => setShowQr(true)} />
       ) : (
-        <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-3" data-tour="live-wall">
           {sel && (
             <div className="col-span-2 md:row-span-2">
               <FeedTile
@@ -220,10 +248,10 @@ export default function LivePage() {
 
         {sel && selSession && (
           <aside className="min-w-0 space-y-7">
-            <section>
+            <section data-tour="live-meter">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="truncate text-[15px] font-semibold text-ink">{selSession.name}</h2>
-                <Button size="sm" variant="ghost" icon={<X size={13} />} loading={removing === sel.id} onClick={() => void remove(sel)}>
+                <Button size="sm" variant="ghost" data-tour="live-remove" icon={<X size={13} />} loading={removing === sel.id} onClick={() => void remove(sel)}>
                   Remove
                 </Button>
               </div>
@@ -329,6 +357,7 @@ function FeedList({
                   <Button
                     size="sm"
                     variant="ghost"
+                    data-tour="live-remove"
                     loading={removing === f.id}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -388,7 +417,7 @@ function AlertLog({ alerts, feeds, now }: { alerts: Logged[]; feeds: LiveSession
   };
 
   return (
-    <section>
+    <section data-tour="live-alerts">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <h2 className="text-[15px] font-semibold text-ink">Alert log</h2>
         <Link href="/library" className="mr-auto text-[12.5px] font-medium text-accent hover:underline">
@@ -506,5 +535,5 @@ function PastDrawer({ session, onClose }: { session: LiveSession | null; onClose
 }
 
 function reasonWord(r: string) {
-  return r === "cut_off" ? "out of credit" : r === "restart" ? "server restarted" : r;
+  return r === "cut_off" ? "out of credit" : r === "restart" ? "server restarted" : r === "unwatched" ? "nobody watching" : r;
 }

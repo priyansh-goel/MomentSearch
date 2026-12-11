@@ -19,8 +19,8 @@ from fastapi.responses import FileResponse, JSONResponse
 
 from .. import actions, db, origin
 from ..config import settings
-from . import console, live as live_api, routes
-from .deps import error, write_log
+from . import console, live as live_api, routes, workspaces
+from .deps import authenticate, error
 
 log = logging.getLogger("momentsearch.api")
 _stop = threading.Event()
@@ -172,26 +172,11 @@ def _referer_origin(ref: str | None) -> str | None:
     return f"{scheme}://{rest.split('/', 1)[0]}"
 
 
-_QUIET = ("/v1/console/state", "/v1/console/accounts", "/health")
-
-
 @app.middleware("http")
-async def log_requests(request: Request, call_next):
-    t0 = time.time()
+async def remember_origin(request: Request, call_next):
     # Links the API hands back (Checkout, Portal, phone camera) point at whichever console sent the request.
     origin.set_from_request(request.headers.get("origin") or _referer_origin(request.headers.get("referer")))
-    response = await call_next(request)
-    path = request.url.path
-    if path.startswith("/v1/") and not path.startswith(_QUIET) and not getattr(request.state, "skip_log", False):
-        caller = getattr(request.state, "caller", None)
-        if caller is not None and (request.method != "GET" or response.status_code >= 400):
-            write_log(
-                account_id=caller.account_id, method=request.method, path=path, status=response.status_code,
-                duration_ms=int((time.time() - t0) * 1000), cost_micro=getattr(request.state, "log_cost", 0) or 0,
-                idempotency_key=request.headers.get("idempotency-key"), key_name=caller.key_name,
-                req=getattr(request.state, "log_req", None), resp=getattr(request.state, "log_resp", None),
-            )
-    return response
+    return await call_next(request)
 
 
 # ---------------------------------------------------------------- errors
@@ -199,12 +184,12 @@ async def log_requests(request: Request, call_next):
 
 @app.exception_handler(actions.NotFound)
 async def _not_found(request: Request, e: actions.NotFound):
-    return _logged_error(request, 404, "not_found", str(e))
+    return error(404, "not_found", str(e))
 
 
 @app.exception_handler(actions.BadRequest)
 async def _bad_request(request: Request, e: actions.BadRequest):
-    return _logged_error(request, 400, "invalid_request_error", str(e))
+    return error(400, "invalid_request_error", str(e))
 
 
 @app.exception_handler(HTTPException)
@@ -225,7 +210,6 @@ async def _insufficient(request: Request, e: Exception):
     caller = getattr(request.state, "caller", None)
     ret = request.headers.get("x-return-path", "/")
     body = routes.insufficient_body(e, caller.account_id if caller else "", ret if ret.startswith("/") else "/")
-    request.state.log_resp = body
     return JSONResponse(body, status_code=402)
 
 
@@ -245,14 +229,10 @@ async def _any(request: Request, e: Exception):
     return error(500, "api_error", str(e)[:300] or e.__class__.__name__)
 
 
-def _logged_error(request: Request, status: int, type_: str, message: str) -> JSONResponse:
-    request.state.log_resp = {"error": {"type": type_, "message": message}}
-    return error(status, type_, message)
-
-
 # ---------------------------------------------------------------- routes
 
 app.include_router(routes.router)
+app.include_router(workspaces.router)
 app.include_router(console.router)
 app.include_router(live_api.router)
 app.include_router(live_api.pages)
@@ -293,11 +273,21 @@ def health():
 def _file(path: Path, media_type: str) -> FileResponse:
     if not path.exists():
         raise HTTPException(404, detail={"type": "not_found", "message": "File not found"})
-    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "public, max-age=3600"})
+    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "private, max-age=3600"})
+
+
+def protect_workspace_video(request: Request, video_id: str) -> None:
+    owner = db.scalar("SELECT account_id FROM workspace_sources WHERE video_id=? UNION "
+                      "SELECT account_id FROM pitch_recordings WHERE video_id=? LIMIT 1", (video_id, video_id))
+    if owner:
+        caller = authenticate(request, request.headers.get("authorization"))
+        if caller.account_id != owner:
+            raise HTTPException(404, detail={"type": "not_found", "message": "No such recording in this workspace."})
 
 
 @app.get("/media/{video_id}.mp4")
-def media(video_id: str):
+def media(video_id: str, request: Request):
+    protect_workspace_video(request, video_id)
     row = db.one("SELECT media_path FROM videos WHERE id=?", (video_id,))
     if not row or not row["media_path"]:
         raise HTTPException(404, detail={"type": "not_found", "message": "No such video"})
@@ -305,7 +295,8 @@ def media(video_id: str):
 
 
 @app.get("/thumbs/{video_id}/{name}")
-def thumb(video_id: str, name: str):
+def thumb(video_id: str, name: str, request: Request):
+    protect_workspace_video(request, video_id)
     if "/" in name or ".." in name or not name.endswith(".jpg"):
         raise HTTPException(404, detail={"type": "not_found", "message": "No such thumbnail"})
     base = settings.thumbs_dir / video_id
@@ -324,10 +315,11 @@ def thumb(video_id: str, name: str):
 
 
 @app.get("/clips/{clip_id}.mp4")
-def clip_file(clip_id: str, download: int = 0):
-    row = db.one("SELECT c.path, v.title, c.start_s FROM clips c JOIN videos v ON v.id=c.video_id WHERE c.id=?", (clip_id,))
+def clip_file(clip_id: str, request: Request, download: int = 0):
+    row = db.one("SELECT c.path, c.video_id, v.title, c.start_s FROM clips c JOIN videos v ON v.id=c.video_id WHERE c.id=?", (clip_id,))
     if not row:
         raise HTTPException(404, detail={"type": "not_found", "message": "No such clip"})
+    protect_workspace_video(request, row["video_id"])
     resp = _file(Path(row["path"]), "video/mp4")
     if download:
         safe = "".join(ch for ch in row["title"] if ch.isalnum() or ch in " -_")[:60].strip() or "clip"

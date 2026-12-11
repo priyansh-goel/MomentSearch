@@ -1,0 +1,217 @@
+[
+  {
+    "slug": "apex",
+    "preset": "business",
+    "name": "Apex Components",
+    "role": "Shift supervisor",
+    "industry": "Manufacturing",
+    "task": "Prepare the shift handover",
+    "decision": "Handover clip",
+    "decisions": [
+      "Handover clip"
+    ],
+    "playbackCue": "Play the first cited observation and check the action and its surroundings before handing it over.",
+    "action": "Save handover clip",
+    "intro": "Brief the incoming supervisor on security and safety observations, supporting footage and open checks.",
+    "prompts": [
+      "Show me when a cup was beside the drawings.",
+      "Find someone holding a phone at the workstation.",
+      "Show the operator measuring a part."
+    ],
+    "prior": [
+      "Where is the handheld scanner used to pick an order?",
+      "Find the gauge blocks before the operator joins them."
+    ],
+    "script": [
+      "Open Ask and request the shift handover. Check which cameras, observations and follow-ups the incoming supervisor needs.",
+      "Prepare the brief. Open the incident with the highest review priority and play its camera evidence.",
+      "Check what the camera actually shows. Compare a phone held at a desk, a drink by drawings and an entrance observation with uncertain context.",
+      "Save the complete brief for the incoming team. Open a cited scene to save its exact clip or review the active camera."
+    ],
+    "citation": "https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm",
+    "navigation": "Shift handover",
+    "analysisPrompts": [
+      "Summarize the security and safety issues for the shift handover.",
+      "Which incidents need a supervisor to follow up, and why?",
+      "Which recordings show an operator reading a dial caliper or joining gauge blocks?"
+    ],
+    "flow": "brief",
+    "example": "Summarize the security and safety issues for the shift handover.",
+    "check": "Open the highest-priority observation. Check its camera evidence, whether it is sample footage, and what the incoming supervisor should verify. Save the complete shift handover."
+  },
+  {
+    "slug": "ottplay",
+    "preset": "ottplay",
+    "name": "OTTplay",
+    "role": "Promo producer",
+    "industry": "Entertainment",
+    "task": "Cut the weekend watchlist",
+    "decision": "Editorial cut",
+    "decisions": [
+      "Editorial cut"
+    ],
+    "playbackCue": "Play the cut muted. Check that both dancers stay in frame from head to toe during the matching footwork.",
+    "action": "Save editorial cut",
+    "intro": "Choose an opening shot for the editorial promo and give the editor its exact in and out points.",
+    "prompts": [
+      "Find the wide shot where both dancers do the same footwork.",
+      "Find the climber beside the waterfall.",
+      "Find the veiled bride on the train."
+    ],
+    "prior": [
+      "Find the cyclist riding along a ridge.",
+      "Locate the shot of two women by the produce stand."
+    ],
+    "script": [
+      "Open Ask. Describe the full-body dance shot needed to open the weekend watchlist.",
+      "Search for matching footwork. Play the RRR cut muted, then compare it with the cutaway to spectators.",
+      "Ask for the top ten dance scenes. Play two different performances, then narrow the list to Tamil to compare choreography and framing.",
+      "Set the in and out points of the selected shot and save the editorial cut with its publisher credit."
+    ],
+    "citation": "https://www.ottplay.com/newsletters?type=review_detail",
+    "navigation": "Editorial cuts",
+    "analysisPrompts": [
+      "Which Hindi titles show a close-up of a woman?",
+      "Which titles have a train or railway platform on screen?",
+      "Show the top 10 dance scenes."
+    ],
+    "flow": "scenes",
+    "example": "Find the wide shot where both dancers do the same footwork.",
+    "check": "Compare the cited close-ups in Gully Boy and Jawan. Check the title, language and framing before choosing in and out points for the editorial cut.",
+    "muteClips": true,
+    "referenceLabel": "OTTplay title",
+    "rankedCheck": {
+      "question": "Show the top 10 dance scenes.",
+      "expect": "Count ten distinct playable sequences. Open two timestamps, check the movement and inspect the publisher. A static song cover and the cutaway to RRR spectators do not qualify."
+    }
+  },
+  {
+    "slug": "indigo",
+    "preset": "indigo",
+    "name": "IndiGo",
+    "role": "Station supervisor",
+    "industry": "Aviation",
+    "task": "Review late departures",
+    "decision": "Delay review",
+    "decisions": [
+      "Delay review",
+      "Turnaround review"
+    ],
+    "playbackCue": "Open the airport record. Compare the scheduled time with the published departure status and check the service date.",
+    "action": "Save review",
+    "intro": "Decide which departures need investigation. Compare scheduled and recorded times, then inspect the airport’s original movement record.",
+    "prompts": [
+      "Show the worker handling a box beside the blue cart and belt loader.",
+      "Where is the passenger ramp positioned?",
+      "Show the carts before the transfer."
+    ],
+    "prior": [
+      "Which five departures were latest against schedule?",
+      "Find the routing tag attached to a suitcase."
+    ],
+    "script": [
+      "Open the departure review as the station supervisor. Pick the largest schedule overruns for the incoming team.",
+      "Ask which five departures were latest against schedule. Open the first service date and compare the two times in the airport record.",
+      "Ask which of those departed at least 15 minutes late, then whether the source gives a cause. For a visual timing check, measure the verified stationary interval in the Bengaluru window recording.",
+      "Save the review. Open Saved work and reopen the original movement record."
+    ],
+    "citation": "https://data.gov.hk/en-data/dataset/aahk-team1-flight-info",
+    "navigation": "Delay review",
+    "analysisPrompts": [
+      "Which five departures were latest against schedule?",
+      "How long is the confirmed stationary interval in the Bengaluru window recording?",
+      "Which departures were at least 15 minutes late?"
+    ],
+    "flow": "timing",
+    "example": "Which five departures were latest against schedule?",
+    "check": "Open the highest-variance departure, inspect its service date and subtract the scheduled time from the recorded departure. Ask which of those departures were at least 15 minutes late and whether the airport recorded a cause. Save and reopen the delay review."
+  },
+  {
+    "slug": "titan",
+    "preset": "titan",
+    "name": "Titan Capital",
+    "role": "Investment associate",
+    "industry": "Venture capital",
+    "task": "Screen the pitch inbox",
+    "decision": "Partner shortlist",
+    "decisions": [
+      "Partner shortlist"
+    ],
+    "pitches": true,
+    "playbackCue": "Play EZO’s pitch. Watch the founder hold up the receipt printed by the device.",
+    "action": "Shortlist for partner review",
+    "intro": "Screen historical founder submissions against an editable investment thesis.",
+    "prompts": [
+      "Tools for small Indian retailers. Prioritize pitches that demonstrate billing or order-taking.",
+      "Find Kiko Live showing a merchant storefront and product list.",
+      "Packaged food brands that show their product."
+    ],
+    "prior": [
+      "Find a pitch that shows a prosthetic foot.",
+      "Find the pitch with printed educational comic books."
+    ],
+    "script": [
+      "Open Ask and enter the small-retailer investment thesis. Inspect the matches grouped by startup.",
+      "Inspect EZO’s printed receipt, then open the Kiko Live storefront. Separate the demonstrated product from the founders’ statements.",
+      "Compare the Shark Tank snack brands. Play TagZ’s chip display and its founder’s sales discussion, then compare the opening terms with Beyond Snack.",
+      "Filter the pitches to opening asks of ₹50 lakh or less. Save a candidate with a note about the sales period or distribution evidence a partner should verify."
+    ],
+    "citation": "https://titancapital.vc/getinvestment",
+    "navigation": "Pitch inbox",
+    "analysisPrompts": [
+      "Compare Shark Tank snack brands on their product, opening ask and reported sales.",
+      "List brands targeting DTC.",
+      "Which Shark Tank founders asked for ₹50 lakh or less? Show the product and equity.",
+      "Which Shark Tank brands sold through their own website? Show the distribution evidence.",
+      "Which direct-to-consumer brands use subscriptions?",
+      "Compare Eight Sleep and GiveMeTap on their claimed sales and customers."
+    ],
+    "documents": "pitch decks and company filings",
+    "flow": "pitches",
+    "example": "Tools for small Indian retailers. Prioritize pitches that demonstrate billing or order-taking.",
+    "check": "Open the product, opening ask and sales citations for two snack brands. TagZ reports an annual run rate and Beyond Snack reports one month of sales. Then ask which founders sought ₹50 lakh or less and check the original equity request in the recording.",
+    "noteLabel": "Partner note"
+  },
+  {
+    "slug": "makemytrip",
+    "preset": "makemytrip",
+    "name": "MakeMyTrip",
+    "role": "Hotel-content editor",
+    "industry": "Travel",
+    "task": "Verify a room listing",
+    "decision": "Verified room asset",
+    "decisions": [
+      "Verified room asset",
+      "Needs another angle"
+    ],
+    "playbackCue": "Play the walkthrough from the curtains to the patio. Follow the continuous shot from the room to the bay view.",
+    "action": "Verify room asset",
+    "intro": "Check which room category the walkthrough supports before approving an asset.",
+    "prompts": [
+      "Show the view as the guest steps from the room onto the patio.",
+      "Which room shows two separate beds?",
+      "Where can I see direct access from the villa terrace to the pool?"
+    ],
+    "prior": [
+      "Which balcony overlooks the lake at Udaipur?",
+      "Show the grounds-only pool shot with loungers and parasols."
+    ],
+    "script": [
+      "Open Ask and describe the view from the Goa Marriott room to its patio. Check what a guest can actually see.",
+      "Search for the step outside. Play from the curtains to the patio and compare the freestanding waterfront shot.",
+      "Ask which categories show the bay, lake or sea from a room or balcony. Compare the room-linked shots with the waterfront footage filmed from the lawn.",
+      "Verify the supporting asset against the room category. For the general resort shot, select Needs another angle and save the request."
+    ],
+    "citation": "https://partners.go-mmt.com/support/solutions/articles/81000197199-how-can-i-add-photos-of-my-property-",
+    "navigation": "Room review",
+    "analysisPrompts": [
+      "Which room categories show a bay, lake or sea from the room, balcony or patio? Exclude resort grounds.",
+      "Which room categories show direct pool access from a terrace?"
+    ],
+    "documents": "room photographs and property guides",
+    "flow": "scenes",
+    "example": "Show the view as the guest steps from the room onto the patio.",
+    "check": "Open the Goa Marriott Bay View Patio evidence and compare it with a shot from the grounds. Check that the view connects to the named room before saving the room asset.",
+    "referenceLabel": "Room listing"
+  }
+]

@@ -166,7 +166,6 @@ export function Player({
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/70 px-6 text-center text-white">
             <AlertCircle size={20} className="text-white/70" />
             <div className="text-[13.5px] font-medium">This video file isn&apos;t available.</div>
-            <div className="text-[12.5px] text-white/60">The API serves it from /media. Check that the file is still on disk.</div>
           </div>
         ) : (
           !playing && (

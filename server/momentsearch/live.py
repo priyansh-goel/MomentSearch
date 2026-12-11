@@ -4,7 +4,7 @@ watched minute is billed through Stripe on the `live_minutes` meter.
 How a session runs (all inside the API process, on its event loop):
 
 - An account has up to MAX_FEEDS cameras ("feeds") at once. Each is a phone that scanned the account's
-  add-a-camera code (/cam/join) or a stream from scripts/live_feed.py. A feed stays until someone removes it:
+  add-a-camera code (/cam/join), a stream from scripts/live_feed.py, or a sample clip (live_samples.py). A feed stays until someone removes it:
   a phone that goes away leaves its feed waiting (unbilled), and scanning again picks the same feed back up.
 - A publisher sends JPEG frames over a WebSocket.
   The newest frame wins; nothing queues up, so a slow detector never builds lag.
@@ -51,9 +51,9 @@ DEFAULT_RULES: list[dict[str, Any]] = [
     {"id": "phone", "title": "Phone use", "severity": "high", "kind": "object", "classes": ["cell phone"],
      "enabled": True, "about": "Any phone in view, and whether someone is holding it."},
     {"id": "zone", "title": "Person in restricted area", "severity": "high", "kind": "zone", "classes": ["person"],
-     "enabled": True, "zone": None, "about": "Draw a box on the picture. Anyone stepping into it raises an alert."},
+     "enabled": False, "zone": None, "about": "Draw a box on the picture. Anyone stepping into it raises an alert."},
     {"id": "crowd", "title": "Too many people", "severity": "medium", "kind": "count", "classes": ["person"],
-     "enabled": False, "max": 3, "about": "More people in view than the limit."},
+     "enabled": True, "max": 3, "about": "More people in view than the limit."},
     {"id": "unattended", "title": "Left unattended", "severity": "medium", "kind": "absence", "classes": ["person"],
      "enabled": False, "after_s": 10, "about": "Nobody in view for a while, like an empty desk or counter."},
     {"id": "drink", "title": "Drink in view", "severity": "medium", "kind": "object",
@@ -63,9 +63,8 @@ DEFAULT_RULES: list[dict[str, Any]] = [
     {"id": "blade", "title": "Blade in view", "severity": "high", "kind": "object", "classes": ["knife", "scissors"],
      "min_conf": 0.6, "enabled": True, "about": "Knives and scissors."},
     {"id": "custom", "title": "Watch list", "severity": "medium", "kind": "custom", "prompts": [],
-     "enabled": True, "about": "Type anything to watch for, like 'hard hat' or 'safety vest'."},
+     "enabled": False, "about": "Type anything to watch for, like 'hard hat' or 'safety vest'."},
 ]
-RULE_IDS = tuple(r["id"] for r in DEFAULT_RULES)
 
 
 def default_rules() -> list[dict[str, Any]]:
@@ -230,7 +229,6 @@ class Session:
         self.stop_reason: str | None = None
         self.cutoff: dict[str, Any] | None = None
         self.states: dict[str, RuleState] = {}
-        self.last_dets: list[dict[str, Any]] = []
         self.last_custom: list[dict[str, Any]] = []
         self.det_ms = 0.0
         self.fps = 0.0
@@ -340,7 +338,6 @@ class Session:
         await self._update_incidents(matched, now, jpeg)
         people = sum(1 for d in dets if d["label"] == "person" and d["conf"] >= OBJECT_CONF)
         phones = sum(1 for d in dets if d["label"] == "cell phone" and d["conf"] >= settings.live_phone_conf)
-        self.last_dets = dets
         await self.broadcast({
             "type": "frame", "seq": self.seq, "img": base64.b64encode(jpeg).decode(), "w": res["w"], "h": res["h"],
             "dets": dets, "people": people, "phones": phones, "det_ms": self.det_ms, "fps": round(self.fps, 1),
@@ -645,7 +642,7 @@ def create(account_id: str, *, name: str | None = None, source: str = "phone", r
         raise FeedsFull(MAX_FEEDS)
     name = (name or "").strip()[:60] or _next_name(account_id)
     row = {"id": new_id("live"), "account_id": account_id, "name": name,
-           "source": source if source in ("browser", "phone") else "phone", "started_at": time.time(),
+           "source": source if source in ("browser", "phone", "sample") else "phone", "started_at": time.time(),
            "rules_json": json.dumps(_rules_patch(merge_rules(_starting_rules(account_id), rules)))}
     with db.tx() as c:
         c.execute("INSERT INTO live_sessions(id, account_id, name, source, status, rules_json, started_at) VALUES(?,?,?,?, 'live', ?, ?)",

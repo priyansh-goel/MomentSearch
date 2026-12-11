@@ -5,8 +5,7 @@ import { useMemo } from "react";
 import { METER, type MeterKey } from "@/lib/meters";
 import { useStore, useStripeSync } from "@/lib/store";
 import { dateTime, qty, usd } from "@/lib/format";
-import { CopyId, Drawer, KV, MeterDot, Section } from "@/components/ui/ui";
-import { CodeBlock, json } from "@/components/ui/code";
+import { CopyId, Drawer, MeterDot, Section } from "@/components/ui/ui";
 import { ColumnChart, type Column } from "./column-chart";
 import { LedgerStatusBadge, rowState } from "./ledger-status";
 
@@ -66,20 +65,6 @@ export function MeterDrawer({ meter, onClose }: { meter: MeterKey | null; onClos
         <ColumnChart data={days} color={m.color} format={(v) => qty(v, v < 10 && m.qtyDecimals ? 1 : 0)} />
       </Section>
 
-      <Section title="Meter" className="mb-7">
-        <KV
-          rows={[
-            ...(m.stripeMeterId ? ([["Meter ID", <CopyId key="id" value={m.stripeMeterId} />]] as [string, React.ReactNode][]) : []),
-            ["Event name", <span key="e" className="font-mono text-[12.5px]">{m.key}</span>],
-            ["Aggregation", "Sum of payload.value over the billing period"],
-            ["Customer mapping", <span key="c" className="font-mono text-[12.5px]">payload.stripe_customer_id</span>],
-            ["Price", <span key="pl">{m.priceLabel}</span>],
-            ...(m.stripePriceId ? ([["Price ID", <CopyId key="p" value={m.stripePriceId} />]] as [string, React.ReactNode][]) : []),
-            ...(m.stripeProductId ? ([["Product", <CopyId key="pr" value={m.stripeProductId} />]] as [string, React.ReactNode][]) : []),
-          ]}
-        />
-      </Section>
-
       <Section
         title="Recent events"
         actions={
@@ -105,18 +90,6 @@ export function MeterDrawer({ meter, onClose }: { meter: MeterKey | null; onClos
         </div>
       </Section>
 
-      <Section title="Meter definition">
-        <CodeBlock
-          title="POST /v1/billing/meters"
-          code={json({
-            display_name: m.label,
-            event_name: m.key,
-            default_aggregation: { formula: "sum" },
-            customer_mapping: { type: "by_id", event_payload_key: "stripe_customer_id" },
-            value_settings: { event_payload_key: "value" },
-          })}
-        />
-      </Section>
     </Drawer>
   );
 }

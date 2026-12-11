@@ -1,6 +1,6 @@
 """Live camera monitoring API: start and stop a camera, change its alert rules, watch it, feed it.
 
-    POST  /v1/live/sessions                 start (402 if the first minute isn't covered, 409 if 3 are live)
+    POST  /v1/live/sessions                 start (402 if the first minute isn't covered, 409 if 5 are live)
     GET   /v1/live/sessions                 recent sessions
     GET   /v1/live/sessions/{id}            one session with its incidents
     PATCH /v1/live/sessions/{id}            change rules: {"rules": {"zone": {"zone": [x1,y1,x2,y2]}, ...}}
@@ -12,6 +12,7 @@
     WS    /v1/live/sessions/{id}/publish    JPEG frames in (a phone, or scripts/live_feed.py)
     GET   /v1/live/join                     the account's add-a-camera link and QR, for the console
     POST  /v1/live/join                     a phone adds itself (or picks its feed back up), with the link's `j`
+    POST  /v1/live/sample                   add a feed that plays a recorded clip (for when nobody scans)
     GET   /cam/join?j=...                   the phone camera page, adding a new feed
     GET   /cam/{id}?k=...                   the phone camera page for one feed
 """
@@ -25,13 +26,13 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
-from .. import db, live, origin
+from .. import db, live, live_samples, origin
 from ..config import settings
-from .deps import Caller, _console_secret, authenticate, caller_from_token, note_for_log
+from .deps import Caller, _console_secret, authenticate, caller_from_token
 
 router = APIRouter(prefix="/v1/live")
 pages = APIRouter()
@@ -75,7 +76,7 @@ def rules(caller: Caller = Depends(authenticate)):
 
 
 @router.post("/sessions")
-async def start(body: StartBody, request: Request, caller: Caller = Depends(authenticate)):
+async def start(body: StartBody, caller: Caller = Depends(authenticate)):
     from ..billing import ledger
 
     price = live._price_micro()
@@ -83,7 +84,6 @@ async def start(body: StartBody, request: Request, caller: Caller = Depends(auth
     await asyncio.to_thread(_ensure_live_price, caller.account_id)
     s = _create(caller.account_id, name=body.name, source=body.source, rules=body.rules)
     out = {**s.public(), **_links(s, origin.console_url())}
-    note_for_log(request, req=body.model_dump(), resp={"id": s.id, "status": s.status})
     return out
 
 
@@ -96,7 +96,7 @@ def _create(account_id: str, **kw) -> live.Session:
 
 # ---------------------------------------------------------------- add a camera by QR
 # One link per account. Anyone holding it can add a phone as a camera (that's the point: the
-# audience scans it), and the 3-camera cap bounds what it can do. The phone keeps its feed's
+# audience scans it), and the 5-camera cap bounds what it can do. The phone keeps its feed's
 # id and key, so scanning again after going back picks the same feed up instead of adding one.
 
 
@@ -130,7 +130,8 @@ class JoinBody(BaseModel):
 @router.get("/join")
 def join_info(caller: Caller = Depends(authenticate)):
     return {"object": "live_join", "url": _join_url(caller.account_id), "qr_url": "/v1/live/join/qr.svg",
-            "phone_ready": bool(origin.public_url()), "feeds": len(live.live_for(caller.account_id)), "max": live.MAX_FEEDS}
+            "phone_ready": bool(origin.public_url()), "feeds": len(live.live_for(caller.account_id)), "max": live.MAX_FEEDS,
+            "samples": len(live_samples.clips())}
 
 
 @router.get("/join/qr.svg")
@@ -139,7 +140,7 @@ def join_qr(caller: Caller = Depends(authenticate)):
 
 
 @router.post("/join")
-async def join(body: JoinBody, request: Request):
+async def join(body: JoinBody):
     from ..billing import ledger
 
     account_id = _account_of_join(body.j)
@@ -154,8 +155,23 @@ async def join(body: JoinBody, request: Request):
                                              "message": "Out of credit. Top up on the console to add a camera."}) from None
         await asyncio.to_thread(_ensure_live_price, account_id)
         s = _create(account_id, source="phone")
-        note_for_log(request, req={"join": True}, resp={"id": s.id})
     return {"id": s.id, "k": s.publish_token, "name": s.name, "fps": settings.live_fps}
+
+
+@router.post("/sample")
+async def add_sample(caller: Caller = Depends(authenticate)):
+    """A camera that plays a recorded clip, so the wall still has feeds when few people scan the code."""
+    from ..billing import ledger
+
+    clip = live_samples.pick(caller.account_id)
+    if clip is None:
+        raise HTTPException(404, detail={"type": "no_samples", "message": "No sample clips on this server."})
+    await asyncio.to_thread(ledger.require_affordable, caller.account_id, live._price_micro(), what="A minute of live monitoring")
+    await asyncio.to_thread(_ensure_live_price, caller.account_id)
+    clip = live_samples.pick(caller.account_id) or clip  # another click may have taken it while we checked credit
+    s = _create(caller.account_id, source="sample")
+    live_samples.start(s, clip)
+    return s.public()
 
 
 def _qr_svg(url: str) -> Response:

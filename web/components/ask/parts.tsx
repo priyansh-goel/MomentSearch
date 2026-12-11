@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useState, type ReactNode } from "react";
-import { Check, ChevronDown, Download, MessageSquareText, Play, Scissors } from "lucide-react";
+import { Check, ChevronDown, MessageSquareText, Play, Scissors } from "lucide-react";
 import { duration, usd, ago } from "@/lib/format";
 import { useStore } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
@@ -88,7 +88,11 @@ export function MomentCard({
           </div>
           <span className="font-mono text-[11px] text-ink-3">{m.score.toFixed(2)}</span>
         </div>
-        <p className="mt-2 line-clamp-3 text-[12.5px] leading-[17px] text-ink-2">“{highlight(m.transcript.replace(/\[laughs\]/g, "(laughs)"), keywords)}”</p>
+        {(m.observation || m.transcript) && (
+          <p className="mt-2 line-clamp-3 text-[12.5px] leading-[17px] text-ink-2">
+            {m.observation ? highlight(m.observation, keywords) : <>“{highlight(m.transcript.replace(/\[laughs\]/g, "(laughs)"), keywords)}”</>}
+          </p>
+        )}
         <div className="mt-auto flex items-center gap-1 pt-2.5">
           {showKeep ? (
             <label className="flex cursor-pointer select-none items-center gap-1.5 whitespace-nowrap text-[12px] font-medium text-ink-2">
@@ -310,7 +314,7 @@ export function HistoryRail({ activeId, onPick }: { activeId?: string; onPick: (
         <div className="thin-scroll -mx-2 max-h-[calc(100vh-200px)] overflow-y-auto">
           {state.answers.length === 0 && <div className="px-2 py-3 text-[12.5px] leading-[18px] text-ink-3">Your questions show up here.</div>}
           {state.answers.map((a) => (
-            <button key={a.id} onClick={() => onPick(a)} className={cx("block w-full rounded-md px-2 py-2 text-left", a.id === activeId ? "bg-accent-tint" : "hover:bg-wash")}>
+            <button key={a.id} onClick={() => onPick(a)} aria-label={`Open ${a.mode === "answer" ? "answer" : "clips"} for ${a.question}`} className={cx("block w-full rounded-md px-2 py-2 text-left", a.id === activeId ? "bg-accent-tint" : "hover:bg-wash")}>
               <div className="flex items-start gap-2">
                 <span className={cx("mt-[3px] shrink-0", a.id === activeId ? "text-accent" : "text-ink-3")}>
                   {a.mode === "answer" ? <MessageSquareText size={13} /> : <Scissors size={13} />}
@@ -326,13 +330,5 @@ export function HistoryRail({ activeId, onPick }: { activeId?: string; onPick: (
         </div>
       </div>
     </aside>
-  );
-}
-
-export function ExportedNote({ free }: { free: boolean }) {
-  return (
-    <span className="inline-flex items-center gap-1 text-[12px] text-ink-2">
-      <Download size={12} /> {free ? "Already exported today, so this one's free" : "Clip exported"}
-    </span>
   );
 }

@@ -186,7 +186,9 @@ def index_video(video_id: str, on_stage: Callable[[str, float], None]) -> dict:
         t = time.time()
         if wav is not None:
             with _Ticker(on_stage, "transcribing", duration / WHISPER_RTF):
-                tr = transcribe.transcribe(wav, between_windows=lambda: _answer_first(video_id))
+                language = db.kv_get("speech-language/" + video_id)
+                tr = transcribe.transcribe(wav, between_windows=lambda: _answer_first(video_id),
+                                           **({"language": language} if language else {}))
         else:
             tr = {"language": None, "words": [], "text": "", "segments": []}
         timings["transcribe"] = time.time() - t

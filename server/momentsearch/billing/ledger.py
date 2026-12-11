@@ -142,10 +142,6 @@ def balance(account_id: str) -> dict[str, Any]:
     }
 
 
-def estimate_cost_micro(meter: str, value: float) -> float:
-    return float(value) * prices.unit_price_micro(meter)
-
-
 def require_affordable(account_id: str, cost_micro: float, *, what: str = "This action") -> None:
     """Raise InsufficientCredit unless a card is saved or the balance covers `cost_micro`."""
     b = balance(account_id)

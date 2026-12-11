@@ -12,6 +12,7 @@ fails before its first token, we fall back to extractive so the user still gets 
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 import threading
@@ -255,6 +256,8 @@ def _build_messages(question: str, moments: list[dict], frames: dict[int, list],
         for img in frames.get(m["n"], []):
             content.append({"type": "image"})
             images.append(img)
+        if m.get("observation"):
+            content.append({"type":"text","text":f'Indexed visual observation for [{m["n"]}]: {m["observation"]}'})
         t = transcripts.get(m["n"]) or "(no speech)"
         content.append({"type": "text", "text": f'\nTranscript of [{m["n"]}]: "{t}"\n\n'})
     content.append({"type": "text", "text": f"Question: {question}\nAnswer in 2 to 5 sentences. End each sentence with the [n] of the clip it came from."})
@@ -479,6 +482,107 @@ def _drop_cached_buffers() -> None:
         log.debug("couldn't clear the MLX cache", exc_info=True)
 
 
+class _ObjectEnd:
+    """Watches streamed text and reports when the first top-level JSON object has closed."""
+
+    def __init__(self):
+        self.depth, self.quoted, self.escaped, self.started, self.done = 0, False, False, False, False
+
+    def feed(self, text: str) -> bool:
+        for ch in text:
+            if self.done:
+                break
+            if self.quoted:
+                if self.escaped:
+                    self.escaped = False
+                elif ch == "\\":
+                    self.escaped = True
+                elif ch == '"':
+                    self.quoted = False
+            elif ch == '"' and self.started:
+                self.quoted = True
+            elif ch in "{[":
+                self.started = self.started or ch == "{"
+                self.depth += self.started
+            elif ch in "}]" and self.started:
+                self.depth -= 1
+                self.done = self.depth == 0
+        return self.done
+
+
+def _decode_object(text: str) -> dict:
+    """Decode the model's JSON object. If generation stopped early, keep every complete value it wrote:
+    drop an unfinished string (and its key), then close the open brackets."""
+    try:
+        return json.JSONDecoder().raw_decode(text)[0]
+    except json.JSONDecodeError:
+        pass
+
+    def scan(t):
+        stack, opened, escaped = [], None, False
+        for i, ch in enumerate(t):
+            if opened is not None:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"':
+                    opened = None
+            elif ch == '"':
+                opened = i
+            elif ch in "{[":
+                stack.append("}" if ch == "{" else "]")
+            elif ch in "}]" and stack:
+                stack.pop()
+        return stack, opened
+
+    stack, opened = scan(text)
+    if opened is not None:
+        # Drop the unfinished string, and its key if it was a value, then any dangling comma.
+        text = re.sub(r',?\s*"[^"]*"\s*:\s*$', "", text[:opened].rstrip()).rstrip().rstrip(",")
+        stack, opened = scan(text)
+    if not stack:
+        raise json.JSONDecodeError("Model reply has no open structure to close", text, len(text))
+    return json.loads(text + "".join(reversed(stack)))
+
+
+def screen_passages(instructions: str, packet: dict, cancel: threading.Event | None = None) -> list:
+    """Select cited evidence from a bounded packet using the same local model as Ask."""
+    from mlx_vlm import stream_generate
+    from .. import gpu
+
+    model, processor = _load_mlx()
+    messages = [
+        {"role": "system", "content": instructions},
+        {"role": "user", "content": json.dumps(packet, ensure_ascii=False)},
+    ]
+    prompt = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    parts = []
+    with _gen_lock, gpu.answering():
+        if cancel and cancel.is_set():
+            raise InterruptedError("Search cancelled")
+        stream = stream_generate(model, processor, prompt, max_tokens=1500, temperature=0.0,
+                                 enable_thinking=False, skip_special_tokens=True)
+        closed = _ObjectEnd()
+        try:
+            for token in stream:
+                if cancel and cancel.is_set():
+                    raise InterruptedError("Search cancelled")
+                parts.append(token.text or "")
+                # The reply is one JSON object; anything after it closes is repetition.
+                if closed.feed(token.text or ""):
+                    break
+        finally:
+            stream.close()
+            _drop_cached_buffers()
+    text = "".join(parts).strip()
+    result = _decode_object(text[text.index("{"):])
+    items = result["items"]
+    if not isinstance(items, list):
+        raise ValueError("Expected an array of findings")
+    return items
+
+
 def warmup() -> None:
     """Load Qwen3.5 and run one generation with a real-size prompt (5 clips x frames +
     transcripts), so Metal kernels for those shapes are compiled before the first question.
@@ -511,3 +615,44 @@ def warmup() -> None:
 def status() -> dict:
     """For a health endpoint: which backend is live and why MLX isn't, if it isn't."""
     return {"backend": settings.answer_backend, "mlx_loaded": _mlx is not None, "mlx_error": _mlx_error}
+
+
+def describe_alert_frames(video_id: str, end_s: float, cancel=None) -> str:
+    """Observe the saved clip independently of the watch rule that triggered it."""
+    instruction = ("Describe the visible setting, objects and actions for a shift supervisor in one short sentence. "
+                   "Say when an object or action is unclear. Use only what the images show. "
+                   "Do not identify people or infer intent, permission, a crime or a policy violation.")
+    return describe_range(video_id, 0, end_s, instruction, cancel)
+
+
+def describe_range(video_id: str, start_s: float, end_s: float, instruction: str, cancel=None) -> str:
+    """Describe the actual sampled frames at the cited range."""
+    if settings.answer_backend != "mlx":
+        return ""
+    from mlx_vlm import stream_generate
+    from .. import gpu
+
+    frames = _frames_for([{"n": 1, "video_id": video_id, "start_s": start_s, "end_s": end_s}])[1]
+    if not frames:
+        return ""
+    model, processor = _load_mlx()
+    content = [{"type":"image"} for _ in frames] + [{"type":"text","text":instruction}]
+    prompt = processor.apply_chat_template([{"role":"user","content":content}], tokenize=False,
+                                           add_generation_prompt=True, enable_thinking=False)
+    parts = []
+    with _gen_lock, gpu.answering():
+        stream = stream_generate(model, processor, prompt, image=frames, max_tokens=85,
+                                 temperature=0.0, enable_thinking=False, skip_special_tokens=True)
+        closed = _ObjectEnd()
+        try:
+            for token in stream:
+                if cancel and cancel.is_set():
+                    raise InterruptedError("Search cancelled")
+                parts.append(token.text or "")
+                # The reply is one JSON object; anything after it closes is repetition.
+                if closed.feed(token.text or ""):
+                    break
+        finally:
+            stream.close()
+            _drop_cached_buffers()
+    return " ".join("".join(parts).split())[:550]

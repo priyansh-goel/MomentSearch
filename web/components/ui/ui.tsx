@@ -93,15 +93,6 @@ export function MeterDot({ meter, size = 8 }: { meter: MeterKey; size?: number }
   return <span aria-hidden className="inline-block shrink-0 rounded-full" style={{ width: size, height: size, background: METER[meter].color }} />;
 }
 
-export function MeterLabel({ meter, code }: { meter: MeterKey; code?: boolean }) {
-  return (
-    <span className="inline-flex items-center gap-2">
-      <MeterDot meter={meter} />
-      {code ? <span className="font-mono text-[12.5px]">{meter}</span> : METER[meter].label}
-    </span>
-  );
-}
-
 /* ---------------- Copyable ID ---------------- */
 
 export function CopyId({ value, className, display, mono = true }: { value: string; className?: string; display?: string; mono?: boolean }) {

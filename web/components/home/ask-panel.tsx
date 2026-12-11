@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CornerDownLeft } from "lucide-react";
+import { companyForPreset } from "@/lib/company-workspaces";
 import { useStore } from "@/lib/store";
 import { ASK_COST_MICRO, CLIPS_ONLY_COST_MICRO } from "@/lib/meters";
 import { suggestionsFor } from "@/lib/library";
@@ -20,7 +21,10 @@ export function AskPanel() {
   const empty = ready.length === 0;
   const cost = mode === "answer" ? ASK_COST_MICRO : CLIPS_ONLY_COST_MICRO;
   // The first suggestion is the placeholder, so the chips start from the second.
-  const suggestions = suggestionsFor(state.videos, mode, 4);
+  const company = companyForPreset(state.preset);
+  const suggestions = company
+    ? mode === "answer" ? [company.prompts[0], ...company.analysisPrompts.slice(0, 2), company.prompts[1]] : company.prompts
+    : suggestionsFor(state.videos, mode, 4);
 
   const go = (text: string) => {
     const t = text.trim();
@@ -29,14 +33,16 @@ export function AskPanel() {
   };
 
   return (
-    <div className="flex h-full flex-col">
+    <div data-tour="home-ask" className="flex h-full flex-col">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-[15px] font-semibold leading-[22px] text-ink">Ask your library</h2>
           <p className="text-[13px] text-ink-2">
             {empty
               ? "Add a video first. Questions only search footage you've indexed."
-              : `Searches ${plural(ready.length, "video")} and ${hoursMinutes(seconds)} of footage, down to the second.`}
+              : mode === "answer" && company?.documents
+                ? `Search ${plural(ready.length, "video")}, ${company.documents}.`
+                : `Searches ${plural(ready.length, "video")} and ${hoursMinutes(seconds)} of footage, down to the second.`}
           </p>
         </div>
         <Segmented

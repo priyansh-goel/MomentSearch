@@ -94,6 +94,7 @@ export type ApiMoment = {
   score: number;
   signals?: { visual?: number; speech?: number; keyword?: number };
   thumbnail_url?: string | null;
+  observation?: string;
   transcript?: string;
   play_url?: string | null;
   segment_ids?: string[];
@@ -114,12 +115,14 @@ export type Moment = {
   score: number;
   signals: { visual: number; speech: number; keyword: number };
   thumbUrl?: string;
+  observation?: string;
   transcript: string;
   playUrl?: string;
   client?: string | null;
 };
 
 export type AnswerRecord = {
+  analysis?: import("./workspace-types").CorpusAnswer;
   id: string;
   question: string;
   mode: "answer" | "clips";
@@ -186,30 +189,6 @@ export type WebhookEvent = {
   error?: string | null;
 };
 
-export type ApiLog = {
-  id: string;
-  method: "GET" | "POST" | "DELETE";
-  path: string;
-  status: number;
-  at: number;
-  durationMs: number;
-  costMicro: number;
-  idempotencyKey?: string | null;
-  keyName: string;
-  request?: Record<string, unknown> | null;
-  response?: Record<string, unknown> | null;
-};
-
-export type ApiKey = {
-  id: string;
-  name: string;
-  /** masked ("ms_test_…abcd") unless it was just created or rolled */
-  secret: string;
-  createdAt: number;
-  lastUsedAt?: number | null;
-  revokedAt?: number | null;
-};
-
 export type Card = { brand: string; last4: string; exp: string };
 
 export type Account = {
@@ -271,7 +250,7 @@ export type PendingIngest = {
   client?: string;
 };
 
-export type Preset = "demo" | "backup" | "fresh" | "agency" | "business";
+export type Preset = "demo" | "backup" | "fresh" | "agency" | "business" | "reviewer" | "ottplay" | "indigo" | "titan" | "makemytrip";
 
 /** A test-clock fast-forward running on the API (Stripe takes 35-200 s). Times are wall-clock seconds. */
 export type FastForwardStatus = {
@@ -310,8 +289,6 @@ export type State = {
   answers: AnswerRecord[];
   invoices: Invoice[];
   events: WebhookEvent[];
-  logs: ApiLog[];
-  keys: ApiKey[];
   online: boolean;
   credit: { grantsMicro: number; appliedMicro: number; periodCostMicro: number; balanceMicro: number; hasCard: boolean };
   prices: Partial<Record<MeterKey, number>>;
@@ -370,13 +347,13 @@ export type LiveIncident = {
 };
 
 /** The account's add-a-camera link: one QR any phone can scan to become a feed. */
-export type LiveJoin = { object: "live_join"; url: string; qr_url: string; phone_ready: boolean; feeds: number; max: number };
+export type LiveJoin = { object: "live_join"; url: string; qr_url: string; phone_ready: boolean; feeds: number; max: number; samples?: number };
 
 export type LiveSession = {
   id: string;
   object: "live_session";
   name: string;
-  source: "browser" | "phone";
+  source: "browser" | "phone" | "sample"; // sample: a recorded clip played as a camera
   status: "live" | "stopped" | "cut_off";
   stop_reason?: string | null;
   started_at: number;

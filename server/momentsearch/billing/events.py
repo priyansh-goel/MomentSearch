@@ -47,7 +47,6 @@ EVENT_TYPES = [
     "billing.alert.triggered",
     "test_helpers.test_clock.ready",
 ]
-METER_ERROR_TYPES = ("v1.billing.meter.error_report_triggered", "v1.billing.meter.no_meter_found")
 CURSOR_KEY = "stripe_events_cursor"
 V2_CURSOR_KEY = "stripe_v2_events_cursor"
 POLL_OVERLAP_S = 120  # re-read a little history every poll; dedupe makes it free

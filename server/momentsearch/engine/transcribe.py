@@ -72,7 +72,7 @@ class _WindowHook:
         return getattr(self._real, name)
 
 
-def transcribe(wav: Path | np.ndarray, between_windows: Callable[[], None] | None = None) -> dict:
+def transcribe(wav: Path | np.ndarray, between_windows: Callable[[], None] | None = None, *, language: str | None = None) -> dict:
     """{language, words: [{start,end,text}], text, segments: [{start,end,text}]}
 
     `between_windows` runs after each 30 s window; the indexer uses it to let an answer go first."""
@@ -91,6 +91,7 @@ def transcribe(wav: Path | np.ndarray, between_windows: Callable[[], None] | Non
             r = mlx_whisper.transcribe(
                 audio,
                 path_or_hf_repo=local_path(settings.whisper_model),
+                language=language,
                 word_timestamps=WORD_TIMESTAMPS,
                 # Conditioning on previous text is the usual cause of Whisper's repetition
                 # loops on music or silence. Off is safer for a live demo.

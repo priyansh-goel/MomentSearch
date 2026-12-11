@@ -1,11 +1,12 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { METERS, applyPrices, minutesBilled, type MeterKey } from "./meters";
-import { API_BASE, ApiError, apiFetch, apiFetchText, apiUpload, createSession, getSession, onSessionChange, setSession } from "./api";
+import { ApiError, apiFetch, apiFetchText, apiUpload, createSession, isAbort, onSessionChange } from "./api";
 import { toast } from "@/components/ui/toast";
 import { useNow } from "./useNow";
-import type { ApiKey, ConsoleAccount, Invoice, InvoiceLine, LedgerRow, PendingIngest, Preset, State, SyncState, VideoRow } from "./types";
+import type { ConsoleAccount, Invoice, InvoiceLine, LedgerRow, PendingIngest, Preset, State, SyncState, VideoRow } from "./types";
 
 /* ---------------- totals ---------------- */
 
@@ -39,7 +40,6 @@ export type SourcesResult = {
   estimate_usd?: string;
 };
 export type ClipResult = { id: string; url: string; video: string; start_s: number; end_s: number; size_bytes: number; downloads: number; ledger_id: string; reused: boolean; usage?: Record<string, unknown> };
-export type KnownSecret = { id: string; name: string; secret: string };
 
 type AccountsResponse = { data: ConsoleAccount[]; presets: Partial<Record<Preset, string>>; default: string | null };
 
@@ -61,8 +61,6 @@ type Core = {
   canAfford: (costMicro: number) => boolean;
   accounts: ConsoleAccount[];
   presets: Partial<Record<Preset, string>>;
-  /** API keys created or rolled in this tab, with their full secrets (memory only, never stored). */
-  secrets: KnownSecret[];
 
   refresh: () => Promise<void>;
   /** Poll every 400 ms until the returned function is called (while an answer streams). */
@@ -86,9 +84,6 @@ type Core = {
   setOnline: (online: boolean) => Promise<void>;
   applyPreset: (p: Preset) => Promise<boolean>;
   switchAccount: (accountId: string) => Promise<void>;
-  createKey: (name: string) => Promise<ApiKey>;
-  revokeKey: (id: string) => Promise<void>;
-  rollKey: (id: string) => Promise<ApiKey>;
   updateAccount: (patch: { name?: string; email?: string }) => Promise<void>;
   markReconciled: () => Promise<void>;
 };
@@ -155,8 +150,6 @@ function normalize(raw: Record<string, unknown>): Omit<State, "preset"> {
     answers: (r.answers ?? []).map((a) => ({ ...a, moments: Array.isArray(a.moments) ? a.moments : [] })),
     invoices: (r.invoices ?? []).map((i) => ({ ...i, status: (VALID_STATUS.has(i.status) ? i.status : "open") as Invoice["status"], lines: normLines(i.lines) })),
     events: r.events ?? [],
-    logs: r.logs ?? [],
-    keys: r.keys ?? [],
     online: r.online ?? true,
     credit: r.credit ?? { grantsMicro: 0, appliedMicro: 0, periodCostMicro: 0, balanceMicro: 0, hasCard: false },
     prices: r.prices ?? {},
@@ -194,12 +187,18 @@ function announce(prev: Omit<State, "preset"> | null, next: Omit<State, "preset"
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  // The public guide renders without an account. The launcher owns its explicit session choice.
+  if (path === "/demo" || path?.startsWith("/demo/")) return children;
+  return <ConsoleStore>{children}</ConsoleStore>;
+}
+
+function ConsoleStore({ children }: { children: ReactNode }) {
   const [raw, setRaw] = useState<Omit<State, "preset"> | null>(null);
   const [status, setStatus] = useState<Status>("loading");
   const [error, setError] = useState<string | null>(null);
   const [accountsRes, setAccountsRes] = useState<AccountsResponse | null>(null);
   const [pendingIngest, setPendingState] = useState<PendingIngest | undefined>(undefined);
-  const [secrets, setSecrets] = useState<KnownSecret[]>([]);
 
   const rawRef = useRef<Omit<State, "preset"> | null>(null);
   const sigRef = useRef("");
@@ -241,6 +240,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (inflight.current) return inflight.current;
     const p = load()
       .catch((e: unknown) => {
+        if (isAbort(e)) return;
         const err = e instanceof ApiError ? e : new ApiError(0, { error: { message: errorMessage(e) } });
         setError(err.message);
         // Keep the last good state. Only an empty console shows the problem.
@@ -426,7 +426,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       const r = await apiFetch<Record<string, string>>(path, { method: "POST", body });
       const url = pick(r);
-      if (!url) throw new Error("The API didn't return a Stripe link.");
+      if (!url) throw new Error("Couldn't open the payment page. Please try again.");
       window.location.assign(url);
       return true;
     } catch (e) {
@@ -466,9 +466,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   /* ---------- accounts ---------- */
 
-  const adopt = useCallback(
-    async (s: { token: string; account_id: string }) => {
-      setSession(s);
+  const selectAccount = useCallback(
+    async (selection: { account_id?: string }) => {
+      await createSession(selection);
       setPendingIngest(undefined);
       sigRef.current = "";
       await refresh();
@@ -478,11 +478,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const switchAccount = useCallback(
-    async (accountId: string) => {
-      const s = await apiFetch<{ token: string; account_id: string }>("/v1/console/session", { method: "POST", body: { account_id: accountId }, auth: false });
-      await adopt(s);
-    },
-    [adopt],
+    (accountId: string) => selectAccount({ account_id: accountId }),
+    [selectAccount],
   );
 
   const applyPreset = useCallback(
@@ -505,38 +502,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [accountsRes, switchAccount],
   );
 
-  /* ---------- keys, account, network ---------- */
-
-  const createKey = useCallback(
-    async (name: string) => {
-      const k = await apiFetch<{ id: string; name: string; secret: string }>("/v1/console/keys", { method: "POST", body: { name } });
-      setSecrets((cur) => [{ id: k.id, name: k.name, secret: k.secret }, ...cur.filter((x) => x.id !== k.id)]);
-      void refresh();
-      return { id: k.id, name: k.name || name, secret: k.secret, createdAt: Date.now() };
-    },
-    [refresh],
-  );
-
-  const rollKey = useCallback(
-    async (id: string) => {
-      const k = await apiFetch<{ id: string; secret: string }>(`/v1/console/keys/${id}/roll`, { method: "POST" });
-      const existing = rawRef.current?.keys.find((x) => x.id === id);
-      const name = existing?.name ?? "Secret key";
-      setSecrets((cur) => [{ id, name, secret: k.secret }, ...cur.filter((x) => x.id !== id)]);
-      void refresh();
-      return { id, name, secret: k.secret, createdAt: Date.now() };
-    },
-    [refresh],
-  );
-
-  const revokeKey = useCallback(
-    async (id: string) => {
-      await apiFetch(`/v1/console/keys/${id}/revoke`, { method: "POST" });
-      setSecrets((cur) => cur.filter((x) => x.id !== id));
-      await refresh();
-    },
-    [refresh],
-  );
+  /* ---------- account, network ---------- */
 
   const updateAccount = useCallback(
     async (patch: { name?: string; email?: string }) => {
@@ -565,7 +531,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       canAfford,
       accounts: accountsRes?.data ?? [],
       presets: accountsRes?.presets ?? {},
-      secrets,
       refresh,
       holdFastPoll,
       pendingIngest,
@@ -583,9 +548,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setOnline,
       applyPreset,
       switchAccount,
-      createKey,
-      revokeKey,
-      rollKey,
       updateAccount,
       markReconciled: async () => {
         // Ask the API to compare the ledger with Stripe now and refresh the invoice preview.
@@ -601,7 +563,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       derived,
       canAfford,
       accountsRes,
-      secrets,
       refresh,
       holdFastPoll,
       pendingIngest,
@@ -619,9 +580,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setOnline,
       applyPreset,
       switchAccount,
-      createKey,
-      revokeKey,
-      rollKey,
       updateAccount,
     ],
   );
@@ -629,9 +587,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   // Every console page waits for the first snapshot.
   return (
     <Ctx.Provider value={value}>
-      {state ? children : <Waiting status={status} error={error} onCreate={async () => {
+      {state ? children : <Waiting status={status} onCreate={async () => {
         try {
-          await adopt(await createSession());
+          await selectAccount({});
         } catch (e) {
           toastError(e, "Still no account");
         }
@@ -641,7 +599,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 }
 
 /** Before the first snapshot: blank while loading, then a plain note if the API can't be reached. */
-function Waiting({ status, error, onCreate }: { status: Status; error: string | null; onCreate: () => void }) {
+function Waiting({ status, onCreate }: { status: Status; onCreate: () => void }) {
   if (status === "loading") return <div className="min-h-screen bg-canvas" aria-busy="true" />;
   return (
     <div className="flex min-h-screen items-center justify-center bg-canvas px-6">
@@ -650,7 +608,7 @@ function Waiting({ status, error, onCreate }: { status: Status; error: string | 
           <>
             <div className="text-[17px] font-semibold text-ink">No account yet</div>
             <p className="mt-1.5 text-[14px] leading-5 text-ink-2">
-              Stage the demo accounts with <span className="font-mono text-[13px] text-ink">scripts/stage_demo.py</span>, then retry.
+              The sample library is unavailable. Try again in a moment.
             </p>
             <div className="mt-5 flex items-center justify-center gap-2">
               <button onClick={onCreate} className="inline-flex h-8 items-center rounded-md px-3 text-[13.5px] font-medium text-ink-2 shadow-btn hover:text-ink">
@@ -660,11 +618,10 @@ function Waiting({ status, error, onCreate }: { status: Status; error: string | 
           </>
         ) : (
           <>
-            <div className="text-[17px] font-semibold text-ink">Can&apos;t reach the MomentSearch API</div>
+            <div className="text-[17px] font-semibold text-ink">Can&apos;t connect to MomentSearch</div>
             <p className="mt-1.5 text-[14px] leading-5 text-ink-2">
-              Start it at <span className="font-mono text-[13px] text-ink">{API_BASE}</span>. This page reconnects on its own.
+              Check your connection. This page will reconnect automatically.
             </p>
-            {error && <p className="mt-3 font-mono text-[12px] text-ink-3">{error}</p>}
           </>
         )}
       </div>
@@ -695,9 +652,4 @@ export function useStripeSync() {
     const s = state.sync;
     return { stripe: s.stripe, ledger: totals, pending: s.pending, perMeterPending: s.perMeterPending, queued: s.queued, inSync: s.inSync, online: state.online, now, checkedAt: s.checkedAt };
   }, [state.sync, state.online, totals, now]);
-}
-
-/** Session token for a fresh tab (used by the Developers page fallback). */
-export function consoleToken() {
-  return getSession()?.token ?? "";
 }

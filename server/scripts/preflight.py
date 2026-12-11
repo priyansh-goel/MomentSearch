@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from momentsearch import db, origin  # noqa: E402
+from momentsearch import db, live_samples, origin  # noqa: E402
 from momentsearch.billing import ledger  # noqa: E402
 from momentsearch.config import settings  # noqa: E402
 from momentsearch.meters import usd  # noqa: E402
@@ -124,19 +124,22 @@ def phones() -> None:
     print("Phones and Live")
     pub = origin.public_url()
     if not pub:
-        line(False, "no public https link, so phones can't open the camera page", "server/scripts/tailscale_up.sh")
+        line(False, "no public https link, so phones can't open the camera page", "server/scripts/run.sh restart link")
     else:
         c1, _, _ = get(f"{pub}/live", timeout=15)
         c2, _, _ = get(f"{pub}{origin.API_PREFIX}/health", timeout=15)
         line(c1 == 200 and c2 == 200, f"public link works: {pub} (console {c1 or 'no answer'}, API {c2 or 'no answer'})",
-             "server/scripts/tailscale_up.sh, and check Tailscale is connected")
-        line(None, "the link is public: anyone with it can open the console", "server/scripts/tailscale_down.sh after the demo")
+             "server/scripts/run.sh restart link, and check Tailscale is connected")
+        line(None, "the link is public: anyone with it can open the console", "server/scripts/run.sh stop (or stop link) after the demo")
 
     yolo = ROOT / "data" / "models" / "yolo"
     missing = [m for m in MODELS if not (yolo / m).exists()]
     line(not missing, "detection models on disk" if not missing else f"missing models: {', '.join(missing)}",
          "start one feed with scripts/live_feed.py on a scratch account; it downloads them")
     line(bool(shutil.which("ffmpeg")), "ffmpeg found (alert clips)", "brew install ffmpeg")
+    n = len(live_samples.clips())
+    line(n > 0 or None, f"{n} sample clips for \"Add sample feed\"" if n else "no sample clips, so \"Add sample feed\" is hidden",
+         "put .mp4 clips in server/momentsearch/assets/sample_cameras")
 
 
 def accounts() -> None:
@@ -172,13 +175,27 @@ def accounts() -> None:
         clients = db.scalar("SELECT COUNT(*) FROM accounts WHERE parent_account_id=?", (aid,), 0)
         line(clients >= 3, f"agency    {n}: {clients} client Creators", "cd server && uv run python scripts/stage_demo.py agency")
 
-    if r := info("business"):
+    from momentsearch import workspaces
+    from scripts.stage_workspaces import report
+    import json
+    for preset, slug in ((c["preset"], c["slug"]) for c in json.loads(workspaces.PROFILES.read_text())):
+        if not (r := info(preset)):
+            continue
+        _, aid, _, _, credit = r
+        resume = f"cd server && uv run python scripts/stage_workspaces.py --company {slug}"
+        try:
+            view = report(aid, slug, require_ready=True, verbose=False)
+        except Exception as exc:
+            line(False, f"{slug} staging check · {exc}", resume)
+            continue
+        line(credit > 0, f"{slug} · {view['count']} examples, {view['sources']} sources, two cited prior answers, {len(view['saved'])} saved outputs", resume)
+
+    if r := info("reviewer"):
         n, aid, vids, unready, credit = r
         feeds = db.scalar("SELECT COUNT(*) FROM live_sessions WHERE account_id=? AND status='live'", (aid,), 0)
-        alerts = db.scalar("SELECT COUNT(*) FROM live_incidents i JOIN live_sessions s ON s.id=i.session_id WHERE s.account_id=?", (aid,), 0)
-        ok = abs(credit - 5_000_000) < 1 and feeds == 0 and alerts == 0 and vids + unready == 0
-        line(ok, f"business  {n} (Live): ${usd(credit)} credit, {feeds} cameras, {alerts} alerts, {vids + unready} clips",
-             "remove its cameras on /live, or start clean: cd server && uv run python scripts/stage_demo.py business --new")
+        ok = credit >= 2_000_000 and vids >= 20 and feeds == 0
+        line(ok, f"reviewer  {n} (Settings): ${usd(credit)} credit, {vids} videos ready, {feeds} cameras on",
+             "remove its cameras on /live; if credit is low or videos are missing: cd server && uv run python scripts/stage_demo.py reviewer --new")
 
 
 def machine() -> None:

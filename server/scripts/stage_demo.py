@@ -5,6 +5,7 @@
     uv run python scripts/stage_demo.py business  # a business for the live camera demo (Apex Components), $5 credit (--new replaces it)
     uv run python scripts/stage_demo.py backup    # same library, test clock already advanced to a finalized invoice
     uv run python scripts/stage_demo.py agency    # agency + 3 client Creators (reuses the demo's indexed footage; --new for a clean one)
+    uv run python scripts/stage_demo.py reviewer  # the shared account anyone opening the public link lands in (/demo), with room to try things
     uv run python scripts/stage_demo.py status    # what's staged
     uv run python scripts/stage_demo.py hide <account_id>...   # keep test accounts out of the switcher (show to undo)
 
@@ -110,7 +111,7 @@ def wait_for_outbox(account_id: str, timeout_s: float = 300) -> None:
 API = "http://localhost:8000"
 
 
-def ask(account_id: str, question: str, mode: str) -> None:
+def ask(account_id: str, question: str, mode: str, *, video_id: str | None = None) -> None:
     """Ask through the running API when it's up (same path as the product, and the API already
     holds the answer model in memory); otherwise in-process."""
     import httpx
@@ -118,7 +119,7 @@ def ask(account_id: str, question: str, mode: str) -> None:
     try:
         from momentsearch.api.deps import console_token
 
-        with httpx.stream("POST", f"{API}/v1/ask", json={"question": question, "mode": mode},
+        with httpx.stream("POST", f"{API}/v1/ask", json={"question": question, "mode": mode, "video": video_id},
                           headers={"Authorization": f"Bearer {console_token(account_id)}"}, timeout=180) as r:
             if r.status_code == 200:
                 for _ in r.iter_lines():
@@ -126,7 +127,7 @@ def ask(account_id: str, question: str, mode: str) -> None:
                 return
             raise RuntimeError(f"API answered {r.status_code}: {r.read()[:200]!r}")
     except httpx.ConnectError:
-        for _ in actions.ask_events(account_id, question=question, mode=mode):
+        for _ in actions.ask_events(account_id, question=question, mode=mode, video_id=video_id):
             pass
 
 
@@ -263,6 +264,56 @@ def stage_business(name: str, email: str, new: bool = False) -> None:
         hide([old])
 
 
+REVIEWER_CREDIT_MICRO = 20_000_000  # on top of the $5 signup credit: hundreds of questions and hours of Live
+REVIEWER_QUESTIONS = HISTORY_QUESTIONS[:4]
+
+
+def stage_reviewer(name: str, email: str, new: bool = False) -> str:
+    """The account the public link opens for reviewers (people or AI agents) and the guided demo at /demo.
+    Same 22-video library as the demo account (reused, so it takes a minute), plus extra promotional credit
+    so nobody walking through it hits the out-of-credit screen. `new` stages a clean copy and hides the old one."""
+    from momentsearch.billing import ledger
+    from momentsearch.billing.ledger import account_now
+    from momentsearch.billing.provider import get_provider
+    from momentsearch.ids import new_id
+
+    ensure_stripe_setup()
+    old = presets().get("reviewer") if new else None
+    account_id = None if new else presets().get("reviewer")
+    if not account_id:
+        print("Creating the reviewer account...")
+        account_id = create(name, email)
+        acct = db.one("SELECT stripe_customer_id FROM accounts WHERE id=?", (account_id,))
+        g = get_provider().grant_credit(acct["stripe_customer_id"], REVIEWER_CREDIT_MICRO, category="promotional",
+                                        name="Reviewer credit", idempotency_key=f"ms-reviewer-{account_id}",
+                                        metadata={"account_id": account_id, "ms_source": "reviewer"})
+        with db.tx() as c:
+            c.execute("INSERT INTO credit_grants(id, account_id, stripe_credit_grant_id, amount_micro, category, name, created_at) "
+                      "VALUES(?,?,?,?,?,?,?)", (new_id("cg"), account_id, g["id"], g["amount_micro"], "promotional", g["name"],
+                                                account_now(account_id, c)))
+        set_preset("reviewer", account_id)
+    else:
+        print(f"Reviewer account exists: {account_id}")
+    have = {r["external_id"] for r in db.all_("SELECT external_id FROM videos WHERE account_id=? AND external_id IS NOT NULL", (account_id,))}
+    for vid in [v for v in DEMO_VIDEOS if v not in have]:
+        try:
+            out = actions.add_link(account_id, f"https://www.youtube.com/watch?v={vid}")
+            for q in out["queued"]:
+                print(f"  queued {q['title'][:60]}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  skipped {vid}: {e}")
+    wait_for_jobs(account_id)
+    asked = {r["question"] for r in db.all_("SELECT question FROM answers WHERE account_id=? AND mode='answer'", (account_id,))}
+    for q in [q for q in REVIEWER_QUESTIONS if q not in asked]:
+        ask(account_id, q, "answer")
+        print(f"  asked: {q}")
+    wait_for_outbox(account_id)
+    print(f"Reviewer account ready: {account_id}, credit ${usd(ledger.balance(account_id)['balance_micro'])}")
+    if old:
+        hide([old])
+    return account_id
+
+
 def hide(account_ids: list[str], show: bool = False) -> None:
     """Keep test accounts out of the console's account switcher (their clients too). They still work."""
     hidden = set(db.kv_get("console_hidden", []) or [])
@@ -293,7 +344,7 @@ def status() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["demo", "fresh", "business", "agency", "backup", "status", "hide", "show"])
+    ap.add_argument("what", choices=["demo", "fresh", "business", "agency", "backup", "reviewer", "status", "hide", "show"])
     ap.add_argument("ids", nargs="*", help="hide/show: account ids")
     ap.add_argument("--name")
     ap.add_argument("--email")
@@ -310,6 +361,8 @@ def main() -> None:
         stage_fresh(args.name or "New Creator", args.email or "new@momentsearch.test", new=args.new)
     elif args.what == "business":
         stage_business(args.name or "Apex Components", args.email or "floor@apexcomponents.test", new=args.new)
+    elif args.what == "reviewer":
+        stage_reviewer(args.name or "Review Studio (guest)", args.email or "guest@momentsearch.test", new=args.new)
     elif args.what in ("hide", "show"):
         hide(args.ids, show=args.what == "show")
     else:

@@ -17,7 +17,7 @@ from .. import actions, db
 from ..config import settings
 from ..ids import new_id
 from ..meters import METERS, usd
-from .deps import Caller, authenticate, idempotent_replay, idempotent_store, note_for_log, write_log
+from .deps import Caller, authenticate, idempotent_replay, idempotent_store
 
 router = APIRouter(prefix="/v1")
 
@@ -25,36 +25,20 @@ router = APIRouter(prefix="/v1")
 # ---------------------------------------------------------------- SSE plumbing
 
 
-def sse_response(request: Request, caller: Caller, produce: Callable[[threading.Event], Iterator[tuple[str, dict]]],
-                 log_req: dict) -> StreamingResponse:
+def sse_response(request: Request, caller: Caller, produce: Callable[[threading.Event], Iterator[tuple[str, dict]]]) -> StreamingResponse:
     """Run a blocking event generator on a thread and stream it as server-sent events.
 
     If the client disconnects (the Stop button aborts the fetch), `cancel` is set and the
     answer stops without being billed.
     """
-    request.state.skip_log = True
     cancel = threading.Event()
-    t0 = time.time()
-    summary: dict[str, Any] = {"status": 200, "cost": 0.0, "resp": {}}
 
     def run(loop: asyncio.AbstractEventLoop, q: asyncio.Queue) -> None:
         try:
             for event, data in produce(cancel):
-                if event == "retrieval" and data.get("usage"):
-                    summary["cost"] += float(data["usage"]["cost_usd"]) * 1e6
-                    summary["resp"]["retrieval"] = {"moments": len(data.get("moments", [])), "usage": data["usage"]}
-                elif event == "answer.done":
-                    summary["cost"] += float(data["usage"]["cost_usd"]) * 1e6
-                    summary["resp"]["answer"] = {"citations": data.get("citations"), "usage": data["usage"]}
-                elif event in ("answer.cancelled", "answer.error", "error"):
-                    summary["resp"][event] = data.get("message") or "cancelled"
-                    if event == "error":
-                        summary["status"] = data.get("status", 500)
                 loop.call_soon_threadsafe(q.put_nowait, (event, data))
         except Exception as e:  # noqa: BLE001
             status, body = _error_payload(e, caller)
-            summary["status"] = status
-            summary["resp"] = body
             loop.call_soon_threadsafe(q.put_nowait, ("error", {"status": status, **body}))
         finally:
             loop.call_soon_threadsafe(q.put_nowait, None)
@@ -80,10 +64,6 @@ def sse_response(request: Request, caller: Caller, produce: Callable[[threading.
         finally:
             cancel.set()  # no-op if finished; stops the model if the client went away
             await asyncio.shield(fut)
-            write_log(account_id=caller.account_id, method=request.method, path=request.url.path,
-                      status=summary["status"], duration_ms=int((time.time() - t0) * 1000), cost_micro=summary["cost"],
-                      idempotency_key=request.headers.get("idempotency-key"), key_name=caller.key_name,
-                      req=log_req, resp=summary["resp"])
 
     return StreamingResponse(stream(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
@@ -133,24 +113,34 @@ def insufficient_body(e: Any, account_id: str, return_path: str = "/") -> dict:
 class AskBody(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     mode: str = "answer"                 # answer | clips
+    parent_answer_id: str | None = None
+    selected_evidence_id: str | None = None
     index: str | None = None
     video: str | None = None
     limit: int | None = Field(default=None, ge=1, le=50)
 
 
-@router.post("/ask")
+@router.post(
+    "/ask",
+    responses={200: {"description": "Server-sent events: `retrieval` (the moments), `answer.delta` (text pieces), "
+                     "then `answer.done` (text, citations, usage). Structured answers carry analysis.groups and their proof IDs in analysis.citations. Video answers carry numbered moments. "
+                     "With mode=clips the stream is `retrieval` then `done`.",
+                     "content": {"text/event-stream": {}}}},
+)
 def ask(body: AskBody, request: Request, caller: Caller = Depends(authenticate)):
     # Check credit before the stream opens, so a 402 is a real HTTP 402 with a JSON body.
     from ..billing.ledger import require_affordable
 
+    actions.ask_parent(caller.account_id, body.parent_answer_id, body.selected_evidence_id)
     need = actions.price("retrievals") + (actions.price("answers_generated") if body.mode != "clips" else 0)
     require_affordable(caller.account_id, need, what="This question" if body.mode != "clips" else "This search")
 
     def produce(cancel: threading.Event):
         return actions.ask_events(caller.account_id, question=body.question, mode=body.mode, index_id=body.index,
-                                  video_id=body.video, limit=body.limit, cancel=cancel)
+                                  video_id=body.video, limit=body.limit, parent_answer_id=body.parent_answer_id,
+                                  selected_evidence_id=body.selected_evidence_id, cancel=cancel)
 
-    return sse_response(request, caller, produce, body.model_dump())
+    return sse_response(request, caller, produce)
 
 
 class AnswerBody(BaseModel):
@@ -169,7 +159,7 @@ def answer(body: AnswerBody, request: Request, caller: Caller = Depends(authenti
         return actions.ask_events(caller.account_id, question=body.question or "", mode="answer",
                                   from_answer=body.answer_id, keep=body.keep, cancel=cancel)
 
-    return sse_response(request, caller, produce, body.model_dump())
+    return sse_response(request, caller, produce)
 
 
 @router.post("/answers/{answer_id}/cancel")
@@ -190,7 +180,7 @@ def retrieve(body: RetrieveBody, request: Request, caller: Caller = Depends(auth
         return hit
     answer_id = new_id("ans")
     res = actions.retrieve(caller.account_id, body.question, index_id=body.index, video_id=body.video,
-                           limit=body.limit, source_type="retrieve", answer_id=answer_id)
+                           limit=body.limit, source_type="retrieve", answer_id=answer_id, prefer_clips=True)
     # Keep the moments so POST /v1/answer can answer from them later.
     from ..billing.ledger import account_now
 
@@ -203,8 +193,6 @@ def retrieve(body: RetrieveBody, request: Request, caller: Caller = Depends(auth
         )
     out = {"object": "retrieval", "id": answer_id, "question": body.question, "moments": res["moments"],
            "took_ms": res["took_ms"], "usage": actions.usage_obj(res["usage_row"], caller.account_id)}
-    note_for_log(request, req=body.model_dump(), resp={"moments": len(out["moments"]), "usage": out["usage"]},
-                 cost_micro=res["usage_row"]["cost_micro"])
     return idempotent_store(request, caller, 200, out)
 
 
@@ -239,7 +227,6 @@ def create_index(body: IndexBody, request: Request, caller: Caller = Depends(aut
     with db.tx() as c:
         c.execute("INSERT INTO indexes(id, account_id, name, created_at) VALUES(?,?,?,?)", (idx, caller.account_id, body.name, time.time()))
     out = {"object": "index", "id": idx, "name": body.name}
-    note_for_log(request, req=body.model_dump(), resp=out)
     return idempotent_store(request, caller, 200, out)
 
 
@@ -289,14 +276,11 @@ async def add_source(request: Request, caller: Caller = Depends(authenticate)):
         index = form.get("index") or None
         owner = actions.owner_for_ingest(caller.account_id, form.get("client") or None)
         out = await asyncio.to_thread(actions.add_upload, owner, tmp, up.filename or "video.mp4", index)
-        req = {"upload": up.filename, "index": index}
     else:
         body = SourceBody(**(await request.json()))
         owner = actions.owner_for_ingest(caller.account_id, body.client)
         out = await asyncio.to_thread(actions.add_link, owner, body.url.strip(), body.index, body.limit)
-        req = body.model_dump()
     out = {"object": "source", **out}
-    note_for_log(request, req=req, resp=out)
     return idempotent_store(request, caller, 200, out)
 
 
@@ -339,16 +323,14 @@ def video_transcript(video_id: str, caller: Caller = Depends(authenticate)):
 
 
 @router.post("/videos/{video_id}/retry")
-def retry_video(video_id: str, request: Request, caller: Caller = Depends(authenticate)):
+def retry_video(video_id: str, caller: Caller = Depends(authenticate)):
     out = actions.retry_video(caller.account_id, video_id)
-    note_for_log(request, req={"video": video_id}, resp=out)
     return out
 
 
 @router.delete("/videos/{video_id}")
-def delete_video(video_id: str, request: Request, caller: Caller = Depends(authenticate)):
+def delete_video(video_id: str, caller: Caller = Depends(authenticate)):
     out = actions.delete_video(caller.account_id, video_id)
-    note_for_log(request, req={"video": video_id}, resp=out)
     return out
 
 
@@ -368,7 +350,6 @@ def create_clip(body: ClipBody, request: Request, caller: Caller = Depends(authe
         return hit
     res = actions.export_clip(caller.account_id, body.video, body.start_s, body.end_s, body.padding_s)
     out = {**actions.public_clip(res["clip"]), "reused": res["reused"], "usage": res["usage"]}
-    note_for_log(request, req=body.model_dump(), resp=out, cost_micro=0 if res["reused"] else float(res["usage"]["cost_usd"]) * 1e6)
     return idempotent_store(request, caller, 200, out)
 
 
@@ -405,14 +386,13 @@ class TopupBody(BaseModel):
 
 
 @router.post("/topups")
-def topup(body: TopupBody, request: Request, caller: Caller = Depends(authenticate)):
+def topup(body: TopupBody, caller: Caller = Depends(authenticate)):
     from ..billing import checkout
 
     if body.pack_usd not in settings.topup_packs_usd:
         raise actions.BadRequest(f"Packs are ${', $'.join(str(p) for p in settings.topup_packs_usd)}.")
     url = checkout.create_topup_session(caller.account_id, body.pack_usd, _safe_path(body.return_path))
     out = {"object": "topup", "pack_usd": body.pack_usd, "checkout_url": url}
-    note_for_log(request, req=body.model_dump(), resp=out)
     return out
 
 
@@ -421,20 +401,18 @@ class ReturnBody(BaseModel):
 
 
 @router.post("/cards/setup")
-def card_setup(body: ReturnBody, request: Request, caller: Caller = Depends(authenticate)):
+def card_setup(body: ReturnBody, caller: Caller = Depends(authenticate)):
     from ..billing import checkout
 
     url = checkout.create_card_setup_session(caller.account_id, _safe_path(body.return_path))
-    note_for_log(request, req=body.model_dump(), resp={"checkout_url": url})
     return {"object": "card_setup", "checkout_url": url}
 
 
 @router.post("/portal")
-def portal(body: ReturnBody, request: Request, caller: Caller = Depends(authenticate)):
+def portal(body: ReturnBody, caller: Caller = Depends(authenticate)):
     from ..billing import portal as portal_mod
 
     url = portal_mod.create_portal_session(caller.account_id, _safe_path(body.return_path))
-    note_for_log(request, req=body.model_dump(), resp={"url": url})
     return {"object": "portal_session", "url": url}
 
 
@@ -471,7 +449,7 @@ def invoices(caller: Caller = Depends(authenticate)):
 
 
 @router.post("/demo/fast-forward")
-def fast_forward(request: Request, caller: Caller = Depends(authenticate)):
+def fast_forward(caller: Caller = Depends(authenticate)):
     """Start advancing the test clock past period end. Returns at once; Stripe takes 35-200 s.
     Poll GET /v1/demo/fast-forward (or watch `fastForward` in the console state). An agency advances every client too."""
     from ..billing import testclock
@@ -480,7 +458,6 @@ def fast_forward(request: Request, caller: Caller = Depends(authenticate)):
     started = {aid: testclock.start_fast_forward(aid) for aid in ids}
     out = {"object": "fast_forward", "accounts": ids, "state": "running",
            "status": {aid: {k: st.get(k) for k in ("state", "step")} for aid, st in started.items()}}
-    note_for_log(request, req={"accounts": ids}, resp=out)
     return out
 
 

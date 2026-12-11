@@ -1,0 +1,32 @@
+[
+  {
+    "operation_id": "Bengaluru window recording",
+    "label": "Bengaluru apron",
+    "station": "Bengaluru (BLR)",
+    "event": "Stationary view first confirmed",
+    "video_key": "pAB9kaln2aA",
+    "offset_s": 105,
+    "continuous_start_s": 105,
+    "continuous_end_s": 240,
+    "source_ref": "Window recording at 01:45",
+    "raw": {
+      "observation": "Wingtip and terminal jet bridges hold the same alignment.",
+      "interpretation": "These marks bound the verified stationary portion of the published recording."
+    }
+  },
+  {
+    "operation_id": "Bengaluru window recording",
+    "label": "Bengaluru apron",
+    "station": "Bengaluru (BLR)",
+    "event": "Stationary view last confirmed",
+    "video_key": "pAB9kaln2aA",
+    "offset_s": 240,
+    "continuous_start_s": 105,
+    "continuous_end_s": 240,
+    "source_ref": "Window recording at 04:00",
+    "raw": {
+      "observation": "The same jet bridges remain aligned with the wingtip throughout the reviewed interval.",
+      "interpretation": "These marks bound the verified stationary portion of the published recording."
+    }
+  }
+]

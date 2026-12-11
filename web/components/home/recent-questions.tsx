@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { normMoment } from "@/lib/library";
-import { ago } from "@/lib/format";
+import { ago, plural } from "@/lib/format";
 import { useNow } from "@/lib/useNow";
 import { thumbAt } from "@/lib/api";
 import { Thumb } from "@/components/ui/thumb";
@@ -66,7 +66,7 @@ export function RecentQuestions({ limit = 5 }: { limit?: number }) {
                     <p className="mt-0.5 truncate text-[13px] leading-[18px] text-ink-2">
                       {a.mode === "answer" && a.answerText
                         ? snippet(a.answerText)
-                        : `${all.length} moments found${moments[0] ? `, top match in “${moments[0].title}”` : ""}.`}
+                        : `${plural(all.length, "moment")} found${moments[0] ? `, top match in “${moments[0].title}”` : ""}.`}
                     </p>
                   </div>
                   <div className="w-[84px] shrink-0 pt-px text-right text-[12px] text-ink-3">{ago(a.createdAt, now)}</div>

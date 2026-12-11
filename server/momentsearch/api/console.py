@@ -13,14 +13,13 @@ import threading
 import time
 from typing import Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from .. import actions, db
 from ..config import settings
-from ..ids import hash_key, new_api_key, new_id
 from ..meters import METERS, cents_decimal_to_micro
-from .deps import Caller, authenticate, console_token, note_for_log
+from .deps import Caller, authenticate, console_token
 
 router = APIRouter(prefix="/v1/console")
 
@@ -66,7 +65,8 @@ def list_accounts():
             for r in rows
         ],
         "presets": presets,
-        "default": presets.get("demo") or (rows[0]["id"] if rows else None),
+        # The existing Apex workspace is the default for a first visit.
+        "default": presets.get("business") or presets.get("reviewer") or presets.get("demo") or (rows[0]["id"] if rows else None),
     }
 
 
@@ -80,6 +80,8 @@ def session(body: SessionBody):
     account_id = body.account_id
     if not account_id and body.preset:
         account_id = (db.kv_get("console_presets", {}) or {}).get(body.preset)
+    if not account_id and body.preset:
+        raise actions.NotFound("This workspace has not been staged.")
     if not account_id:
         account_id = list_accounts()["default"]
     if not account_id or not db.scalar("SELECT 1 FROM accounts WHERE id=?", (account_id,)):
@@ -108,12 +110,11 @@ class ConfirmBody(BaseModel):
 
 
 @router.post("/checkout/confirm")
-def confirm_checkout(body: ConfirmBody, request: Request, caller: Caller = Depends(authenticate)):
+def confirm_checkout(body: ConfirmBody, caller: Caller = Depends(authenticate)):
     """Checkout's success_url lands here. Fulfils now instead of waiting for the event poller (idempotent)."""
     from ..billing import checkout
 
     out = checkout.fulfill_checkout_session(body.session_id)
-    note_for_log(request, req=body.model_dump(), resp=out)
     return out
 
 
@@ -141,7 +142,7 @@ class ClientBody(BaseModel):
 
 
 @router.post("/clients")
-def add_client(body: ClientBody, request: Request, caller: Caller = Depends(authenticate)):
+def add_client(body: ClientBody, caller: Caller = Depends(authenticate)):
     """Agency: add a client Creator. Each client is its own Stripe customer, with its own credit and invoice."""
     from ..billing import accounts
 
@@ -153,43 +154,7 @@ def add_client(body: ClientBody, request: Request, caller: Caller = Depends(auth
     with db.tx() as c:
         c.execute("UPDATE accounts SET parent_account_id=? WHERE id=?", (caller.account_id, cid))
     out = {"id": cid, "name": body.name.strip(), "customer": res["account"].get("stripe_customer_id"), "index": res["index_id"]}
-    note_for_log(request, req=body.model_dump(), resp=out)
     return out
-
-
-class KeyBody(BaseModel):
-    name: str = Field(default="Secret key", max_length=60)
-
-
-@router.post("/keys")
-def create_key(body: KeyBody, caller: Caller = Depends(authenticate)):
-    key = new_api_key()
-    kid = new_id("key")
-    with db.tx() as c:
-        c.execute("INSERT INTO api_keys(id, account_id, name, hashed_key, prefix, last4, created_at) VALUES(?,?,?,?,?,?,?)",
-                  (kid, caller.account_id, body.name or "Secret key", hash_key(key), "ms_test_", key[-4:], time.time()))
-    return {"id": kid, "name": body.name, "secret": key}
-
-
-@router.post("/keys/{key_id}/revoke")
-def revoke_key(key_id: str, caller: Caller = Depends(authenticate)):
-    with db.tx() as c:
-        n = c.execute("UPDATE api_keys SET revoked_at=? WHERE id=? AND account_id=? AND revoked_at IS NULL",
-                      (time.time(), key_id, caller.account_id)).rowcount
-    if not n:
-        raise actions.NotFound(f"No active key {key_id}")
-    return {"id": key_id, "revoked": True}
-
-
-@router.post("/keys/{key_id}/roll")
-def roll_key(key_id: str, caller: Caller = Depends(authenticate)):
-    key = new_api_key()
-    with db.tx() as c:
-        n = c.execute("UPDATE api_keys SET hashed_key=?, last4=?, created_at=?, last_used_at=NULL WHERE id=? AND account_id=? AND revoked_at IS NULL",
-                      (hash_key(key), key[-4:], time.time(), key_id, caller.account_id)).rowcount
-    if not n:
-        raise actions.NotFound(f"No active key {key_id}")
-    return {"id": key_id, "secret": key}
 
 
 class AccountPatch(BaseModel):
@@ -234,6 +199,33 @@ def _label(row: dict, titles: dict[str, str]) -> str:
     if row["meter"] == "storage_gb_months":
         return row["note"] or "Storage snapshot"
     return row["note"] or row["meter"]
+
+
+ANSWER_QUERY = (
+    "SELECT a.*, COALESCE(search.cost_micro,0) + COALESCE(reply.cost_micro,0) AS recorded_cost "
+    "FROM answers a LEFT JOIN usage_events search ON search.id=a.retrieval_usage_id "
+    "LEFT JOIN usage_events reply ON reply.id=a.answer_usage_id WHERE a.account_id=? "
+)
+
+
+def _console_answer(r):
+    return {
+        "id": r["id"], "question": r["question"], "mode": r["mode"], "moments": json.loads(r["moments_json"] or "[]"),
+        "kept": json.loads(r["kept_json"] or "[]"), "answerText": r["answer_text"] or None,
+        **({"analysis": json.loads(r["analysis_json"])} if r["analysis_json"] else {}),
+        "citations": json.loads(r["cited_json"] or "[]"), "retrievalUsageId": r["retrieval_usage_id"],
+        "answerUsageId": r["answer_usage_id"], "costMicro": r["recorded_cost"], "createdAt": ms(r["created_at"]),
+        "creditAfterMicro": r["credit_after_micro"], "model": r["model"] or None, "firstTokenMs": r["first_token_ms"],
+        "totalMs": r["total_ms"], "cancelled": r["status"] == "cancelled", "status": r["status"],
+    }
+
+
+@router.get("/answers/{answer_id}")
+def history_answer(answer_id: str, caller: Caller = Depends(authenticate)):
+    row = db.one(ANSWER_QUERY + "AND a.id=? AND a.status!='streaming'", (caller.account_id, answer_id))
+    if not row:
+        raise actions.NotFound("This answer is unavailable in this account.")
+    return _console_answer(row)
 
 
 def build_state(account_id: str) -> dict[str, Any]:
@@ -316,18 +308,16 @@ def build_state(account_id: str) -> dict[str, Any]:
         "usageId": c["usage_event_id"], "sizeBytes": c["size_bytes"], "downloads": c["downloads"], "url": f"/clips/{c['id']}.mp4",
     } for c in db.all_(f"SELECT * FROM clips WHERE account_id IN ({','.join('?' * len(scope))}) ORDER BY created_at DESC", tuple(scope))]
 
-    cost_by_usage = {r["id"]: r["cost_micro"] for r in rows}
     answers = []
-    for r in db.all_("SELECT * FROM answers WHERE account_id=? AND status!='streaming' ORDER BY created_at DESC LIMIT 60", (account_id,)):
-        cost = cost_by_usage.get(r["retrieval_usage_id"] or "", 0) + cost_by_usage.get(r["answer_usage_id"] or "", 0)
-        answers.append({
-            "id": r["id"], "question": r["question"], "mode": r["mode"], "moments": json.loads(r["moments_json"] or "[]"),
-            "kept": json.loads(r["kept_json"] or "[]"), "answerText": r["answer_text"] or None,
-            "citations": json.loads(r["cited_json"] or "[]"), "retrievalUsageId": r["retrieval_usage_id"],
-            "answerUsageId": r["answer_usage_id"], "costMicro": cost, "createdAt": ms(r["created_at"]),
-            "creditAfterMicro": r["credit_after_micro"], "model": r["model"] or None, "firstTokenMs": r["first_token_ms"],
-            "totalMs": r["total_ms"], "cancelled": r["status"] == "cancelled", "status": r["status"],
-        })
+    history = db.all_(ANSWER_QUERY + "AND a.status!='streaming' ORDER BY a.created_at DESC LIMIT 60", (account_id,))
+    # Older staged answers stay available in Ask after they leave Home's recent list.
+    archived = set(db.kv_get(f"demo_prior_answers/{account_id}", [])) - {r["id"] for r in history}
+    if archived:
+        placeholders = ",".join("?" for _ in archived)
+        history.extend(db.all_(ANSWER_QUERY + f"AND a.status='done' AND a.id IN ({placeholders}) ORDER BY a.created_at DESC",
+                               (account_id, *archived)))
+    for r in history:
+        answers.append(_console_answer(r))
 
     invoices = []
     for r in db.all_("SELECT * FROM invoices WHERE account_id=? ORDER BY COALESCE(period_end, created_at) DESC", (account_id,)):
@@ -345,21 +335,6 @@ def build_state(account_id: str) -> dict[str, Any]:
         events.append({"id": r["id"], "type": r["type"], "createdAt": ms(r["stripe_created"]), "summary": r["summary"],
                        "thin": r["type"].startswith("v1.") or r["type"].startswith("v2."), "payload": payload,
                        "source": r["source"], "error": r["error"]})
-
-    logs = []
-    for r in db.all_("SELECT * FROM api_logs WHERE account_id=? ORDER BY created_at DESC LIMIT 200", (account_id,)):
-        req = json.loads(r["request_json"]) if r["request_json"] else None
-        key_name = "API"
-        if isinstance(req, dict) and "key_name" in req:
-            key_name = req.get("key_name") or "API"
-            req = req.get("body")
-        logs.append({"id": r["id"], "method": r["method"], "path": r["path"], "status": r["status"], "at": ms(r["created_at"] + offset),
-                     "durationMs": r["duration_ms"], "costMicro": r["cost_micro"], "idempotencyKey": r["idempotency_key"],
-                     "keyName": key_name, "request": req, "response": json.loads(r["response_json"]) if r["response_json"] else None})
-
-    keys = [{"id": k["id"], "name": k["name"], "secret": f"{k['prefix']}…{k['last4']}", "createdAt": ms(k["created_at"]),
-             "lastUsedAt": ms(k["last_used_at"]), "revokedAt": ms(k["revoked_at"])}
-            for k in db.all_("SELECT * FROM api_keys WHERE account_id=? ORDER BY created_at", (account_id,))]
 
     price_rows = {r["meter"]: dict(r) for r in db.all_("SELECT * FROM price_cache")}
     pending_total = db.scalar("SELECT COUNT(*) FROM usage_events WHERE account_id=? AND status='pending'", (account_id,), 0)
@@ -387,8 +362,6 @@ def build_state(account_id: str) -> dict[str, Any]:
         "answers": answers,
         "invoices": invoices,
         "events": events,
-        "logs": logs,
-        "keys": keys,
         "online": not bool(db.kv_get("simulate_offline", False)) and not bool(flusher.get("offline")),
         "credit": {
             "grantsMicro": bal["grants_micro"], "appliedMicro": bal["applied_micro"], "periodCostMicro": bal["period_cost_micro"],

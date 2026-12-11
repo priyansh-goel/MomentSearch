@@ -1,12 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { dateTime, unixSeconds } from "@/lib/format";
+import { dateTime } from "@/lib/format";
 import type { WebhookEvent } from "@/lib/types";
-import { Badge, CopyId, Drawer, KV, Section, Segmented } from "@/components/ui/ui";
-import { CodeBlock, json } from "@/components/ui/code";
+import { CopyId, Drawer, KV, Section, Segmented } from "@/components/ui/ui";
 import { BillingHeader } from "@/components/billing/billing-header";
 
 type Group = "all" | "checkout" | "credit" | "invoice" | "meter" | "account";
@@ -19,8 +17,6 @@ const GROUPS: { value: Group; label: string; test: (t: string) => boolean }[] = 
   { value: "meter", label: "Meter errors", test: (t) => t.startsWith("v1.billing.meter") },
   { value: "account", label: "Customer", test: (t) => t.startsWith("customer.") || t.startsWith("payment_method.") },
 ];
-
-const ENDPOINT = "http://localhost:8000/v1/webhooks/stripe";
 
 export default function EventsPage() {
   const { state } = useStore();
@@ -40,16 +36,12 @@ export default function EventsPage() {
           onChange={setGroup}
           options={GROUPS.map((g) => ({ value: g.value, label: g.label, hint: g.value === "all" ? undefined : state.events.filter((e) => g.test(e.type)).length || undefined }))}
         />
-        <span className="text-[12.5px] text-ink-3">
-          Delivered to <span className="font-mono text-[11.5px]">{ENDPOINT}</span>
-        </span>
       </div>
       <table className="w-full border-collapse">
         <thead>
           <tr className="text-left text-[12px] text-ink-2">
             <th className="h-9 border-b border-line font-medium">Event</th>
             <th className="h-9 border-b border-line px-3 font-medium">Summary</th>
-            <th className="h-9 border-b border-line px-3 font-medium">Delivery</th>
             <th className="h-9 border-b border-line text-right font-medium">Received</th>
           </tr>
         </thead>
@@ -59,15 +51,9 @@ export default function EventsPage() {
               <td className="h-11 w-[330px] border-b border-line pr-3">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[12.5px] text-ink">{e.type}</span>
-                  {e.thin && <Badge tone="info">Thin event</Badge>}
                 </div>
               </td>
               <td className="max-w-[420px] truncate border-b border-line px-3 text-[13px] text-ink-2">{e.summary}</td>
-              <td className="border-b border-line px-3">
-                <Badge tone="ok" icon={<Check size={11} strokeWidth={3} />}>
-                  200 OK
-                </Badge>
-              </td>
               <td className="whitespace-nowrap border-b border-line text-right text-[13px] text-ink-2">{dateTime(e.createdAt, true)}</td>
             </tr>
           ))}
@@ -81,17 +67,6 @@ export default function EventsPage() {
 
 function EventDrawer({ event, onClose }: { event: WebhookEvent | null; onClose: () => void }) {
   if (!event) return null;
-  const envelope = event.thin
-    ? { id: event.id, object: "v2.core.event", type: event.type, created: new Date(event.createdAt).toISOString(), livemode: false, ...event.payload }
-    : {
-        id: event.id,
-        object: "event",
-        api_version: "2026-11-18.acacia",
-        created: unixSeconds(event.createdAt),
-        type: event.type,
-        livemode: false,
-        data: { object: event.payload },
-      };
   return (
     <Drawer
       open
@@ -100,27 +75,16 @@ function EventDrawer({ event, onClose }: { event: WebhookEvent | null; onClose: 
       title={<span className="font-mono text-[15px]">{event.type}</span>}
       subtitle={event.summary}
     >
-      <Section title="Delivery" className="mb-6">
+      <Section title="Event details">
         <div className="border-y border-line">
           <KV
             labelWidth={120}
             rows={[
               ["Event ID", <CopyId key="i" value={event.id} />],
               ["Received", dateTime(event.createdAt, true)],
-              ["Endpoint", <span key="e" className="font-mono text-[12px]">{ENDPOINT}</span>],
-              [
-                "Response",
-                <Badge key="r" tone="ok" icon={<Check size={11} strokeWidth={3} />}>
-                  200 OK in 42 ms
-                </Badge>,
-              ],
-              ["Kind", event.thin ? "Thin event. Fetch the related object for details." : "Snapshot event"],
             ]}
           />
         </div>
-      </Section>
-      <Section title="Payload">
-        <CodeBlock code={json(envelope)} maxHeight={460} />
       </Section>
     </Drawer>
   );

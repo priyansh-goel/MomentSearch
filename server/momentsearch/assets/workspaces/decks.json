@@ -1,0 +1,11 @@
+[
+  {"group":"Allay","title":"Allay · second seed deck","publisher":"Andrew Draper","url":"https://andrewdraper.com/downloads/allay-seed-2.pdf","reference":"https://andrewdraper.com/pitch-decks"},
+  {"group":"Manpacks","title":"Manpacks · investor deck","publisher":"Andrew Draper","url":"https://andrewdraper.com/downloads/manpacks-deck.pdf","reference":"https://andrewdraper.com/pitch-decks"},
+  {"group":"Gijit","title":"Gijit · investor deck","publisher":"Andrew Draper","url":"https://andrewdraper.com/downloads/gijit.pdf","reference":"https://andrewdraper.com/pitch-decks"},
+  {"group":"Openera","title":"Openera · investor deck","publisher":"Andrew Draper","url":"https://andrewdraper.com/downloads/openera.pdf","reference":"https://andrewdraper.com/pitch-decks"},
+  {"group":"Monzo","title":"Monzo · 2018 crowdfunding prospectus introduction","publisher":"Monzo","url":"https://monzo.com/static/docs/crowdfunding-intro-2018.pdf","date":"2018"},
+  {"group":"Cloudera","title":"Cloudera · original 2008 deck","publisher":"Accel","url":"https://www.slideshare.net/slideshow/clouderas-original-pitch-deck-from-2008/75292596","date":"2008"},
+  {"group":"Intercom","title":"Intercom · first pitch deck","publisher":"Intercom","url":"https://www.slideshare.net/slideshow/intercoms-first-pitch-deck/60630417","date":"2011"},
+  {"group":"Mixpanel","title":"Mixpanel · Series B","publisher":"Suhail Doshi","url":"https://www.slideshare.net/slideshow/mixpanel-our-pitch-deck-that-we-used-to-raise-65m/42838849","date":"2014"},
+  {"group":"Mattermark","title":"Mattermark · first Series A deck","publisher":"Danielle Morrill","url":"https://www.slideshare.net/slideshow/mattermark-1st-series-a-deck/42997624","date":"2014"}
+]

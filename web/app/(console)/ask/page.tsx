@@ -1,4 +1,9 @@
 "use client";
+import { AnswerTools } from "@/components/ask/answer-tools";
+import { ImportOperationsLog, TimingReview, useOperationsLogs } from "@/components/ask/operations-log";
+import { AskCorpusResults } from "@/components/workspace/corpus-results";
+import type { CorpusAnswer } from "@/lib/workspace-types";
+import { companyForPreset } from "@/lib/company-workspaces";
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -7,7 +12,7 @@ import { ArrowUp, Copy, History, RotateCcw, Square, X } from "lucide-react";
 import { toastError, useStore } from "@/lib/store";
 import { ASK_COST_MICRO, CLIPS_ONLY_COST_MICRO, TOPUP_PACKS } from "@/lib/meters";
 import { keywordsOf, normMoment, segmentsOf, suggestionsFor } from "@/lib/library";
-import { duration, hoursMinutes, qty, usd } from "@/lib/format";
+import { duration, hoursMinutes, plural, qty, usd } from "@/lib/format";
 import { hex } from "@/lib/ids";
 import { ApiError, apiFetch, isAbort, mediaUrl, streamSSE, thumbAt, usdToMicro, type InsufficientCreditError } from "@/lib/api";
 import type { AnswerRecord, ApiMoment, Moment, VideoRow } from "@/lib/types";
@@ -24,6 +29,7 @@ type Phase = "retrieving" | "watching" | "streaming" | "done" | "cancelled" | "e
 type Run = {
   key: string;
   question: string;
+  analysis?: CorpusAnswer;
   mode: Mode;
   videoFilter?: string;
   phase: Phase;
@@ -65,6 +71,7 @@ function recordOf(r: Run, server?: AnswerRecord): AnswerRecord | undefined {
     moments: [],
     kept: r.answeredFrom,
     answerText: r.text,
+    analysis: r.analysis,
     retrievalUsageId: r.isReanswer ? null : (r.retrievalUsageId ?? "pending"),
     answerUsageId: r.answerUsageId,
     costMicro: (r.retrievalCostMicro ?? 0) + (r.answerCostMicro ?? 0),
@@ -81,9 +88,10 @@ function recordOf(r: Run, server?: AnswerRecord): AnswerRecord | undefined {
 }
 
 export default function AskPage() {
+  const { state } = useStore();
   return (
     <Suspense fallback={null}>
-      <Ask />
+      <Ask key={state.account.id} />
     </Suspense>
   );
 }
@@ -91,6 +99,7 @@ export default function AskPage() {
 function Ask() {
   const store = useStore();
   const { state, balanceMicro, refresh, holdFastPoll } = store;
+  const company = companyForPreset(state.preset);
   const router = useRouter();
   const params = useSearchParams();
 
@@ -98,6 +107,8 @@ function Ask() {
   const [mode, setMode] = useState<Mode>("answer");
   const [videoFilter, setVideoFilter] = useState<string | undefined>();
   const [run, setRun] = useState<Run | null>(null);
+  const logIndex = useOperationsLogs(state.account.id);
+  const operationCount = logIndex?.logs.reduce((n, source) => n + source.records, 0) ?? 0;
   const [blocked, setBlocked] = useState<{ error: InsufficientCreditError; what: string; returnTo: string } | null>(null);
   const [activeN, setActiveN] = useState<number | null>(null);
   const [replay, setReplay] = useState(0);
@@ -112,8 +123,19 @@ function Ask() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const runRef = useRef<Run | null>(null);
   runRef.current = run;
+  const selectedEvidence = useRef<string | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
-  useEffect(() => () => abortRef.current?.abort(), []);
+  const handledLocation = useRef<string | null>(null);
+  const bookmark = useCallback((id: string) => {
+    const search = new URLSearchParams({ history: id }).toString();
+    handledLocation.current = search;
+    window.history.replaceState(null, "", "/ask?" + search);
+  }, []);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; abortRef.current?.abort(); };
+  }, []);
 
   const ready = state.videos.filter((v) => v.status === "ready");
   const totalSeconds = ready.reduce((a, v) => a + v.durationS, 0);
@@ -157,6 +179,7 @@ function Ask() {
                     ...r,
                     answerId: String(data.answer_id ?? ""),
                     moments: list,
+                    analysis: data.analysis as CorpusAnswer | undefined,
                     kept: keepOld ? r.kept : r.mode === "answer" && used ? used : list.map((m) => m.n),
                     answeredFrom: keepOld ? r.answeredFrom : picked,
                     retrievalMs: keepOld ? r.retrievalMs : Number(data.took_ms ?? Date.now() - startedAt),
@@ -173,6 +196,8 @@ function Ask() {
                 update(key, (r) => ({ ...r, phase: "streaming", firstTokenMs: r.firstTokenMs ?? Date.now() - startedAt, text: r.text + String(data.text ?? "") }));
                 break;
               case "answer.done":
+                if (data.answer_id) bookmark(String(data.answer_id));
+                window.dispatchEvent(new Event("workspace:searched"));
                 update(key, (r) => ({
                   ...r,
                   phase: "done",
@@ -198,6 +223,7 @@ function Ask() {
                 break;
               }
               case "done":
+                if (data.answer_id) bookmark(String(data.answer_id));
                 update(key, (r) => ({ ...r, phase: "done", totalMs: Date.now() - startedAt }));
                 break;
             }
@@ -225,12 +251,12 @@ function Ask() {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [holdFastPoll, refresh],
+    [holdFastPoll, refresh, bookmark],
   );
 
   /* ---------- ask ---------- */
   const ask = useCallback(
-    (qIn?: string, modeIn?: Mode, filterIn?: string) => {
+    (qIn?: string, modeIn?: Mode, filterIn?: string, fresh = false) => {
       const q = (qIn ?? question).trim();
       const m = modeIn ?? mode;
       const vf = filterIn !== undefined ? filterIn || undefined : videoFilter;
@@ -239,28 +265,37 @@ function Ask() {
         return;
       }
       setBlocked(null);
+      const previous = runRef.current;
+      const parent = !fresh && !vf && (company || previous?.analysis) && previous?.mode === "answer" && previous.phase === "done" ? previous.answerId : undefined;
+      const selected = selectedEvidence.current;
+      selectedEvidence.current = undefined;
       const base: Run = { key: hex(6), question: q, mode: m, videoFilter: vf, phase: "retrieving", moments: [], kept: [], answeredFrom: [], text: "", createdAt: store.simNow() };
+      runRef.current = base;
       setRun(base);
+      setQuestion("");
       setActiveN(null);
       const returnTo = `/ask?q=${encodeURIComponent(q)}&mode=${m}${vf ? `&video=${vf}` : ""}`;
-      void stream(base, "/v1/ask", { question: q, mode: m, limit: 5, ...(vf ? { video: vf } : {}) }, returnTo, m === "answer" ? "This question" : "This search");
+      void stream(base, "/v1/ask", { question: q, mode: m, limit: 5, ...(vf ? { video: vf } : {}), ...(parent ? {parent_answer_id: parent, selected_evidence_id: selected} : {}) }, returnTo, m === "answer" ? "This question" : "This search");
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [question, mode, videoFilter, stream],
+    [question, mode, videoFilter, stream, company],
   );
+
+  const askFresh = useCallback((q: string) => ask(q, "answer", "", true), [ask]);
 
   const stop = () => {
     const r = runRef.current;
-    if (!r || (r.phase !== "watching" && r.phase !== "streaming")) return;
+    if (!r || !["retrieving", "watching", "streaming"].includes(r.phase)) return;
     const id = r.answerId;
-    setRun({ ...r, phase: "cancelled" });
+    runRef.current = { ...r, phase: "cancelled" };
+    setRun(runRef.current);
     const ctrl = abortRef.current;
     // Tell the API first so it records the stop, then drop the stream.
     (id ? apiFetch(`/v1/answers/${id}/cancel`, { method: "POST" }).catch(() => undefined) : Promise.resolve()).finally(() => {
       ctrl?.abort();
       void refresh();
     });
-    toast({ title: "Answer stopped", description: "Stopped answers aren't billed. Only the search was." });
+    toast({ title: "Search stopped" });
   };
 
   /** Answer again from a set of clips this run already found. Only the answer is billed. */
@@ -285,6 +320,7 @@ function Ask() {
       error: undefined,
       createdAt: store.simNow(),
     };
+    runRef.current = base;
     setRun(base);
     setActiveN(keep[0] ?? null);
     const returnTo = `/ask?history=${r.answerId}`;
@@ -310,40 +346,67 @@ function Ask() {
     );
   };
 
-  /* ---------- URL params: ?q= &mode= &video= (auto-run once) ---------- */
-  const didAuto = useRef(false);
+  /* The command palette, tour and History can navigate within a mounted Ask page. */
+  const locationKey = params.toString();
   useEffect(() => {
-    if (didAuto.current) return;
-    // Deferred so React's dev double-mount can't cancel it: the first schedule is
-    // cleared by the cleanup below, the second one runs.
-    const t = setTimeout(() => autoRun(), 0);
+    if (handledLocation.current === locationKey) return;
+    const t = setTimeout(() => {
+      if (handledLocation.current === locationKey) return;
+      const initial = handledLocation.current === null;
+      handledLocation.current = locationKey;
+      if (initial && !locationKey) {
+        inputRef.current?.focus();
+        return;
+      }
+      autoRun();
+    }, 0);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [locationKey]);
 
   const autoRun = () => {
-    if (didAuto.current) return;
-    didAuto.current = true;
+    abortRef.current?.abort();
+    runRef.current = null;
+    setRun(null);
+    setBlocked(null);
+    setQuestion("");
+    setVideoFilter(undefined);
+    selectedEvidence.current = undefined;
     const topup = params.get("topup");
     const card = params.get("card");
     const hid = params.get("history");
     if (hid) {
       const rec = state.answers.find((a) => a.id === hid);
       if (rec) pickHistory(rec);
+      else void apiFetch<AnswerRecord>("/v1/console/answers/" + encodeURIComponent(hid))
+        .then(a => { if (mounted.current && handledLocation.current === locationKey && !runRef.current) pickHistory(a); }).catch(e => { if (mounted.current) toastError(e, "Could not reopen this answer"); });
       if (topup || card) toast({ tone: "success", title: topup ? "Credit added" : "Card saved", description: "Pick the clips to keep, then re-answer." });
-      router.replace("/ask", { scroll: false });
       return;
     }
-    const q = params.get("q") ?? "";
+    if (company && params.get("evidence")) return;
+    const q = params.get("q") || (company && params.get("view") === "saved" ? "Show my saved work"
+      : company && params.get("view") === "library" ? "Browse the evidence library"
+      : company && params.get("example") === "1" ? company.example : "");
     const m = (params.get("mode") === "clips" ? "clips" : "answer") as Mode;
     const v = params.get("video") ?? "";
     if (v) setVideoFilter(v);
     setMode(m);
     if (q) {
       setQuestion(q);
+      const guided = params.get("tour") === "1";
+      if (guided) {
+        const previous = state.answers.find(a =>
+          a.question === q && a.mode === m && !a.cancelled && a.status !== "failed" &&
+          (a.moments.length > 0 || !!a.analysis) && (m === "clips" || a.answerText) &&
+          (!params.get("review") || a.analysis?.search_question)
+        );
+        if (previous) {
+          pickHistory(previous);
+          return;
+        }
+      }
       if (topup || card) toast({ tone: "success", title: topup ? "Credit added" : "Card saved", description: "Running your question now." });
-      ask(q, m, v);
-      router.replace("/ask" + (v ? `?video=${v}` : ""), { scroll: false });
+      ask(q, m, v, true);
     } else {
       setTimeout(() => inputRef.current?.focus(), 50);
     }
@@ -351,14 +414,18 @@ function Ask() {
 
   const pickHistory = (a: AnswerRecord) => {
     abortRef.current?.abort();
+    setVideoFilter(undefined);
     setBlocked(null);
     const list = a.moments.map(normMoment);
     const used = a.kept?.length ? a.kept : list.slice(0, 5).map((m) => m.n);
-    setQuestion(a.question);
+    selectedEvidence.current = undefined;
+    setQuestion("");
+    bookmark(a.id);
     setMode(a.mode);
     setRun({
       key: hex(6),
       question: a.question,
+      analysis: a.analysis,
       mode: a.mode,
       phase: a.cancelled ? "cancelled" : a.status === "failed" ? "error" : "done",
       moments: list,
@@ -409,19 +476,21 @@ function Ask() {
   const keptChanged = run && run.mode === "answer" && run.phase === "done" && (run.kept.length !== run.answeredFrom.length || run.kept.some((n) => !run.answeredFrom.includes(n)));
 
   return (
-    <div className="flex gap-8">
+    <div data-ask-console className="flex gap-8">
       <div className="min-w-0 flex-1">
         {/* Header */}
         <div className="mb-5 flex items-end justify-between gap-6">
           <div>
             <h1 className="text-[26px] font-semibold leading-8 tracking-[-0.01em] text-ink">Ask</h1>
             <p className="mt-1 text-[14px] text-ink-2">
-              {ready.length > 0 ? (
+              {operationCount > 0 ? (
+                <>Search {qty(operationCount)} operations records{ready.length > 0 && <> and {qty(ready.length)} indexed {ready.length === 1 ? "video" : "videos"}</>}. Open a source to check its timestamps or footage.</>
+              ) : ready.length > 0 ? (
                 <>
                   Ask about {qty(ready.length)} {ready.length === 1 ? "video" : "videos"} ({hoursMinutes(totalSeconds)}). Search covers what&apos;s said, what&apos;s on screen, and exact words.
                 </>
               ) : (
-                <>Add a video to your library first. Then ask it anything.</>
+                <>Add a video or import an operations log to ask about your evidence.</>
               )}
             </p>
           </div>
@@ -431,7 +500,7 @@ function Ask() {
         </div>
 
         {/* Composer */}
-        <div className="rounded-xl bg-white shadow-[0_0_0_1px_var(--color-line-2),0_2px_6px_-2px_rgb(26_29_43/0.08)] focus-within:shadow-[0_0_0_1px_var(--color-accent),0_0_0_4px_rgb(85_70_255/0.12)]">
+        <div data-tour="workspace-query" className="rounded-xl bg-white shadow-[0_0_0_1px_var(--color-line-2),0_2px_6px_-2px_rgb(26_29_43/0.08)] focus-within:shadow-[0_0_0_1px_var(--color-accent),0_0_0_4px_rgb(85_70_255/0.12)]">
           {filterVideo && (
             <div className="flex items-center gap-2 px-4 pt-3">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-wash-2 py-0.5 pl-2 pr-1 text-[12.5px] text-ink-2">
@@ -445,6 +514,7 @@ function Ask() {
           <textarea
             ref={inputRef}
             rows={2}
+            aria-label="Question"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             onKeyDown={(e) => {
@@ -453,21 +523,23 @@ function Ask() {
                 if (!busy) ask();
               }
             }}
-            placeholder={mode === "answer" ? "Ask anything about your videos" : "Describe the moment you want, like “every time I laughed on camera”"}
+            placeholder={mode === "answer" ? run ? "Ask a follow-up or a new question" : "Ask a question about your library" : "Describe the moment you want, like “every time I laughed on camera”"}
             className="block w-full resize-none bg-transparent px-4 pb-1 pt-3.5 text-[16px] leading-6 text-ink outline-none placeholder:text-ink-3 focus-visible:outline-none"
           />
           <div className="flex items-center gap-3 px-3 pb-3 pt-1">
-            <Segmented<Mode>
-              size="sm"
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: "answer", label: "Answer" },
-                { value: "clips", label: "Clips only" },
-              ]}
-            />
+            <div data-tour="ask-mode">
+              <Segmented<Mode>
+                size="sm"
+                value={mode}
+                onChange={setMode}
+                options={[
+                  { value: "answer", label: "Answer" },
+                  { value: "clips", label: "Clips only" },
+                ]}
+              />
+            </div>
             <span className="hidden text-[12.5px] text-ink-3 lg:inline">
-              {mode === "answer" ? "Finds 5 moments, then writes an answer that cites them" : "Finds the 5 best moments. No written answer"}
+              {mode === "answer" ? "Answers from the scenes and sources that support your question" : "Finds playable moments"}
             </span>
             <div className="ml-auto flex items-center gap-3">
               {!state.account.hasCard && balanceMicro < cost ? (
@@ -475,7 +547,7 @@ function Ask() {
               ) : (
                 <span className="text-[12.5px] tnum text-ink-3">{usd(cost)}</span>
               )}
-              {busy && run?.mode === "answer" && run.phase !== "retrieving" ? (
+              {busy && run?.mode === "answer" ? (
                 <Button variant="secondary" size="md" icon={<Square size={12} fill="currentColor" />} onClick={stop}>
                   Stop
                 </Button>
@@ -498,13 +570,16 @@ function Ask() {
         )}
 
         {/* Idle: suggestions */}
-        {!run && !blocked && (
+        {company && !run && params.get("evidence") && <div className="mt-6"><AnswerTools company={company} tool="library" evidenceId={params.get("evidence")!} onAsk={askFresh} /></div>}
+        {!run && !blocked && !params.get("evidence") && (
           <div className="mt-7">
             <div className="mb-2 text-[13px] font-medium text-ink-2">{mode === "answer" ? "Try asking" : "Try finding"}</div>
             <div className="flex flex-col items-start">
-              {suggestionsFor(state.videos, mode).map((s) => (
+              {((company && (mode === "answer" ? [...company.analysisPrompts, ...company.prompts] : company.prompts)) ?? suggestionsFor(state.videos, mode)).map((s) => (
                 <button
                   key={s}
+                  data-testid={company && (company.prompts.includes(s) ? "prompt-" + company.prompts.indexOf(s) : "analysis-prompt-" + company.analysisPrompts.indexOf(s))}
+                  data-tour={company && s === company.example ? "workspace-prompt" : undefined}
                   onClick={() => {
                     setQuestion(s);
                     ask(s);
@@ -518,17 +593,46 @@ function Ask() {
           </div>
         )}
 
+        {company && !busy && <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-accent">
+          <button type="button" onClick={() => ask("Show my saved work", "answer", "", true)}>Saved work</button>
+          <button type="button" onClick={() => ask("Browse the evidence library", "answer", "", true)}>Browse evidence</button>
+          {company.pitches && <>
+            <button type="button" onClick={() => ask("Add a pitch", "answer", "", true)}>Add a pitch</button>
+            <button type="button" onClick={() => ask("Show my saved theses", "answer", "", true)}>Saved theses</button>
+            <button type="button" onClick={() => ask("Browse Shark Tank India episodes", "answer", "", true)}>Pitch episodes</button>
+          </>}
+        </div>}
+
+        {!busy && <ImportOperationsLog key={state.account.id} />}
+
         {/* Results */}
         {run && (
           <div className="mt-8">
             <div className="mb-3 flex items-start justify-between gap-4">
               <h2 className="text-[19px] font-semibold leading-7 tracking-[-0.005em] text-ink">{run.question}</h2>
+              {!busy && <button type="button" className="shrink-0 text-[13px] font-medium text-accent hover:underline"
+                onClick={() => { setQuestion(run.question); inputRef.current?.focus(); }}>Edit question</button>}
               {run.fromHistory && <Badge tone="neutral">From history · not billed again</Badge>}
             </div>
 
+            {run.analysis?.kind === "clarification" ? (
+              <section data-tour="ask-answer" data-testid="ask-clarification" role="status">
+                <h3 className="text-[15px] font-semibold text-ink">{run.analysis.title}</h3>
+                <p className="mt-1 text-[14px] text-ink-2">{run.analysis.headline}</p>
+              </section>
+            ) : run.analysis?.kind === "timing_review" ? <div data-tour="ask-answer"><TimingReview key={run.key} report={run.analysis} onSelect={id => { selectedEvidence.current = id; }} />{settled && record && <div data-tour="ask-receipt" className="mt-5"><Receipt record={record} cancelled={run.phase === "cancelled"} /></div>}</div> : run.analysis && company ? (
+              <div data-tour="ask-answer">
+                {run.analysis.tool ? <AnswerTools key={run.key} company={company} tool={run.analysis.tool} onAsk={askFresh} /> :
+                  <div data-tour="ask-moments"><AskCorpusResults key={run.key} report={run.analysis} company={company} onSelect={id => { selectedEvidence.current = id; }} /></div>
+                }
+                {run.error && <p role="alert" className="text-bad">{run.error}</p>}
+                {run.phase === "cancelled" && <p role="status">Answer stopped.</p>}
+                {settled && record && <div data-tour="ask-receipt" className="mt-5"><Receipt record={record} cancelled={run.phase === "cancelled"} /></div>}
+              </div>
+            ) : (<>
             <RetrievalLine run={run} segments={segments} videos={ready.length} />
 
-            <div className="mt-3 grid grid-cols-5 gap-3">
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" data-tour="ask-moments">
               {run.phase === "retrieving"
                 ? Array.from({ length: 5 }, (_, i) => <MomentSkeleton key={i} i={i} />)
                 : run.moments.map((m, i) => (
@@ -554,7 +658,7 @@ function Ask() {
             )}
 
             {run.mode === "answer" ? (
-              <div className="mt-7 grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-7">
+              <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
                 <div className="min-w-0">
                   <div className="mb-3 flex items-center gap-2.5">
                     <h3 className="text-[15px] font-semibold text-ink">Answer</h3>
@@ -565,14 +669,16 @@ function Ask() {
                   {run.phase === "retrieving" && <div className="text-[14px] text-ink-3">Waiting for clips…</div>}
                   {run.phase === "watching" && <Watching moments={run.moments.filter((m) => run.answeredFrom.length === 0 || run.answeredFrom.includes(m.n))} />}
                   {(run.phase === "streaming" || run.phase === "done" || run.phase === "cancelled" || (run.phase === "error" && run.text)) && (
-                    <AnswerText
-                      text={run.text}
-                      streaming={run.phase === "streaming"}
-                      onCite={playN}
-                      onHover={setHoverN}
-                      active={activeN}
-                      available={run.moments.map((m) => m.n)}
-                    />
+                    <div data-tour={run.phase === "done" ? "ask-answer" : undefined}>
+                      <AnswerText
+                        text={run.text}
+                        streaming={run.phase === "streaming"}
+                        onCite={playN}
+                        onHover={setHoverN}
+                        active={activeN}
+                        available={run.moments.map((m) => m.n)}
+                      />
+                    </div>
                   )}
                   {run.phase === "cancelled" && <p className="mt-2 text-[13px] text-ink-3">Stopped. The partial answer isn&apos;t billed.</p>}
                   {run.phase === "error" && <p className="mt-2 text-[13.5px] leading-5 text-bad">{run.error}</p>}
@@ -606,7 +712,7 @@ function Ask() {
                         </Button>
                       </div>
                       {record && (
-                        <div className="mt-5">
+                        <div className="mt-5" data-tour="ask-receipt">
                           <Receipt record={record} cancelled={run.phase === "cancelled"} />
                         </div>
                       )}
@@ -630,7 +736,11 @@ function Ask() {
                   {activeMoment ? <ClipPanel moment={activeMoment} video={state.videos.find((v) => v.id === activeMoment.videoId)} replay={replay} onExport={() => exportMoment(activeMoment)} /> : <div />}
                   <div>
                     {run.phase === "error" && <p className="mb-3 text-[13.5px] leading-5 text-bad">{run.error}</p>}
-                    {record && <Receipt record={record} />}
+                    {record && (
+                      <div data-tour="ask-receipt">
+                        <Receipt record={record} />
+                      </div>
+                    )}
                     {run.moments.length > 0 && run.answerId && (
                     <div className="mt-4 rounded-lg border border-line px-4 py-3.5">
                       <div className="text-[13.5px] font-semibold text-ink">Want a written answer?</div>
@@ -646,6 +756,7 @@ function Ask() {
                 </div>
               )
             )}
+            </>)}
           </div>
         )}
       </div>
@@ -688,7 +799,7 @@ function RetrievalLine({ run, segments, videos }: { run: Run; segments: number; 
       ) : (
         <>
           <span className="text-ink">
-            {run.moments.length} moments
+            {plural(run.moments.length, "moment")}
             {run.retrievalMs !== undefined && !run.fromHistory && <span className="text-ink-2"> in {(run.retrievalMs / 1000).toFixed(2)}s</span>}
           </span>
           {run.videoFilter && (
@@ -775,7 +886,12 @@ function ClipPanel({ moment, video, replay, onExport }: { moment: Moment; video?
           Export clip
         </Button>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-3 border-t border-line pt-3">
+      {moment.observation ? (
+        <div className="mt-3 border-t border-line pt-3">
+          <h3 className="text-[11.5px] font-medium text-ink-3">On screen</h3>
+          <p className="mt-1 text-[13px] leading-5 text-ink-2">{moment.observation}</p>
+        </div>
+      ) : <div className="mt-3 grid grid-cols-3 gap-3 border-t border-line pt-3">
         {(
           [
             ["On screen", moment.signals.visual],
@@ -793,7 +909,7 @@ function ClipPanel({ moment, video, replay, onExport }: { moment: Moment; video?
             </div>
           </div>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }

@@ -4,7 +4,7 @@ Last updated: Dec 10, 2026 (Live added)
 
 ## TL;DR
 
-MomentSearch is a self-hosted video intelligence database for Creators and media agencies. Paste a link or drop a file, then ask a question. MomentSearch retrieves the exact moments and writes an answer that cites them. Every action is metered live into Stripe and lands on a real usage invoice.
+MomentSearch is a self-hosted video intelligence database for anyone with more video than time to watch it: Creators and media agencies with years of uploads, and businesses with cameras on a shop floor, warehouse, or factory line. Paste a link or drop a file, then ask a question, or point a camera at the floor and get alerts. MomentSearch retrieves the exact moments and writes an answer that cites them. Every action is metered live into Stripe and lands on a real usage invoice.
 
 - **Pitch line:** Ctrl+F for video, billed like electricity.
 - **Hero demo:** a Creator asks "what camera did I start with, and why did I switch?" The matching clips appear in about a second, then a written answer streams in with citations that jump to the exact second.
@@ -62,7 +62,8 @@ P2 items aren't started.
 - Agency search runs as one query across every client, because scores from separate searches can't be compared.
 - The API keeps the answer model warm in memory with a 190 ms read every 15 seconds. Without it, macOS swapped the model out while the worker indexed, and the next answer took about 12 seconds to start.
 - Paid credit arrives three ways: the webhook, an events poller, and the Checkout success page. The Checkout Session ID dedupes them, so top-ups work without a public webhook URL.
-- The console pages are Home, Ask, Library, Clips, Live, Billing (overview, usage ledger, invoices, events), Developers, Clients for agencies, and Settings with the demo presets.
+- The console pages are Home, Ask, Library, Clips, Live, Billing (overview, usage ledger, invoices, events), Clients for agencies, and Settings with the demo presets.
+- The Developers section (API keys, API docs, request logs) and the top bar Docs link are gone from the console. The `/v1` API still takes bearer keys.
 - Signup is gone. Accounts are staged with `stage_demo.py` and picked from the account switcher or Settings. `POST /v1/accounts` and `POST /v1/console/signup` were removed.
 
 **Staged for the demo** (`server/scripts/stage_demo.py`)
@@ -86,10 +87,10 @@ Every rehearsal question on the demo account spends $0.022 of its credit. Run `u
 - [ ] Rehearse the script 5 times with a timer.
 - [ ] Make the architecture and pricing slides.
 - [ ] Re-stage the demo account with `demo --new` the morning of the final.
-- [ ] Start the stack with `server/scripts/run.sh demo` (production console: no dev badge, every page ready on the first click), then run `uv run python scripts/preflight.py` from `server/` until it says all clear. It's read-only and spends nothing.
-- [ ] Rehearse the Live beat at the venue with real phones: run `server/scripts/tailscale_up.sh`, scan the code with your phone, then have 4 more phones join from the full-screen code, on mobile data. Check the wall stays at about 8 fps per camera.
+- [ ] Start the stack with `server/scripts/run.sh demo` (production console: no dev badge, every page ready on the first click, public link up), then run `uv run python scripts/preflight.py` from `server/` until it says all clear. It's read-only and spends nothing.
+- [ ] Rehearse the Live beat at the venue with real phones: check `run.sh status` shows the link, scan the code with your phone, then have 4 more phones join from the full-screen code, on mobile data. Check the wall stays at about 8 fps per camera. Know where "Add sample feed" is in case the room is slow to scan.
 - [ ] Bring a hotspot for the Mac, and keep the watch list empty on Apex.
-- [ ] Turn the public link off after judging: `server/scripts/tailscale_down.sh`.
+- [ ] Turn the public link off after judging: `server/scripts/run.sh stop` (or `run.sh stop link` to keep the stack up).
 
 ## Live camera monitoring (added Dec 10)
 
@@ -98,6 +99,7 @@ The same stack, pointed at a live camera instead of a video library. It's for an
 **How it works**
 
 - Up to 5 cameras ("feeds") per account: the presenter plus a few audience phones. The Live page shows one add-a-camera QR code, and "Add a camera" puts it full screen for a room to scan, with a bar that fills as phones join. Any phone that scans it becomes a feed (Camera 1 to 5) and is told which one ("You're Camera 3, look for it on the big screen"). A feed stays until someone removes it: if the phone goes back or locks, the feed waits (unbilled), and scanning again picks the same feed back up. A 6th phone is told all 5 are in use. The Mac's own camera isn't used.
+- "Add sample feed" adds a camera that plays a short recorded clip on a loop, one camera per click, for when fewer people scan than hoped. On the wall it looks and behaves like any phone: same rules, alerts, clips, and per-minute billing, and it plays until removed. Each click picks a clip the wall isn't already showing: a man at a desk picking up his phone (Phone use, every few seconds), a workshop coffee (Drink in view), a hand texting (Phone use), a backpack (Bag in view). The clips are free Pexels stock footage (`server/momentsearch/assets/sample_cameras`, credits in its CREDITS.md); drop another .mp4 in that folder to add one.
 - The wall shows the selected camera large with the others around it (two beside it, a row of three under it). Every catch is heard and seen: each new alert plays its own chime (alerts that land together play 0.18 s apart, through a limiter so a pile-up gets loud without distorting) and flashes the edge of the whole screen. Flashes stay at least 400 ms apart, under the 3-a-second line where flashing can trigger seizures, and don't show with reduced motion. "Sound off" mutes the chimes; the flashes stay.
 - Each camera streams JPEG frames over a WebSocket. A new camera copies Camera 1's rules, apart from its restricted area.
 - Every alert is saved with its snapshot, camera, and how long it lasted. The Live page lists the cameras and keeps an alert log (filter by camera, download as CSV).
@@ -111,13 +113,13 @@ The same stack, pointed at a live camera instead of a video library. It's for an
 | Rule | Fires when |
 | --- | --- |
 | Phone use | A phone is in view (40% confidence or more). Says when it's in someone's hand |
-| Person in restricted area | A person overlaps an area you drag on the picture by 30% or more |
-| Too many people | More people than the limit, 3 by default. Off by default: an audience scanning the code is a crowd |
+| Person in restricted area | A person overlaps an area you drag on the picture by 30% or more (off by default) |
+| Too many people | More people than the limit, 3 by default |
 | Left unattended | Nobody in view for a while (off by default, 10 seconds) |
 | Drink in view | Bottles, cups, or glasses |
 | Bag in view | Backpacks, handbags, or suitcases |
 | Blade in view | Knives or scissors, 60% confidence or more |
-| Watch list | Anything you type, up to 6 words |
+| Watch list | Anything you type, up to 6 words (off by default) |
 
 **Billing**
 
@@ -128,11 +130,11 @@ The same stack, pointed at a live camera instead of a video library. It's for an
 
 **Capacity** (measured Dec 10 on this Mac, an M5 Pro, with real phone footage firing alerts and saving clips): 5 cameras held 8 frames a second each, locally and through the public link, with 17 ms detection and about 50% API CPU. One detection runs at a time for all cameras, so the ceiling is about 7 cameras at full speed; past that each camera gets fewer frames (choppier boxes, alerts a beat later), nothing breaks. The real limit on stage is the network: each phone uploads about 2 to 4 Mbps, so 5 phones send 10 to 20 Mbps into the Mac. Ask the audience to use mobile data, and put the Mac on its own hotspot. Watch words run a model about 6 times slower and every new camera copies them, so keep the watch list empty when the audience joins.
 
-**Public link.** `server/scripts/tailscale_up.sh` shares the console through Tailscale Funnel at `https://priyanshs-macbook-pro.tail28e146.ts.net`, with the API under `/api` on the same origin. Phones need https to open the camera, so this is also what makes the phone QR code work from anywhere. The link is public while it's on, and internet scanners find it within minutes. Turn it off with `tailscale_down.sh`.
+**Public link.** `server/scripts/run.sh start` (and `demo`) always shares the console through Tailscale Funnel at `https://priyanshs-macbook-pro.tail28e146.ts.net`, with the API under `/api` on the same origin. Phones need https to open the camera, so this is also what makes the phone QR code work from anywhere. The link is public while it's on, and internet scanners find it within minutes. A full `run.sh stop` takes it down with the stack; `run.sh stop link` turns off just the link.
 
 **Demo beat: the factory floor (about 60 seconds, after the Stripe beat or as its own pitch).** Load the business preset (Apex Components, a parts maker). The Live page opens on a big QR code: scan it with your phone, which becomes Camera 1, the line camera. Click "Add a camera" to put the code full screen and ask the audience to scan it: their phones fill the wall as Cameras 2 to 5, and each phone says which camera it is. Hold up a phone in front of the line camera: the box goes red, the banner reads "Phone use, 1 phone in view, in someone's hand", and the chime plays. Out in the room, any audience phone that sees a phone flashes red on its own screen. A bottle or a bag sets off "Drink in view" or "Bag in view". Then point at the meter: watched time, minutes billed, and usage rows sent to Stripe, the same meters and credit as the video product. Open an alert: its clip plays, it's already in the Library, and "Find moments like this" searches every camera in Ask. Remove a camera, and show the Live line on the Billing page's upcoming invoice.
 
-**Fallback.** `server/scripts/live_feed.py --preset business --video <file>` streams a video into a session as if it were a camera.
+**Fallback.** If few people scan, click "Add sample feed" once per empty slot: four sample cameras fire about 10 alerts in 40 seconds between them, enough for the noise wall. `server/scripts/live_feed.py --preset business --video <file>` still streams any video file into a session from the command line.
 
 ## Hackathon context
 
@@ -158,7 +160,7 @@ MomentSearch is a personal entry in the Usage-Based track at the [Stripe x The P
 
 ## Problem and why this doesn't exist yet
 
-Video is the biggest pile of data most Creators and media agencies own, and it's almost impossible to search. Editors still scrub timelines by hand to find a 10-second moment for a Short, a sponsor reel, or a client campaign.
+Video is the biggest pile of data most Creators, media agencies, and camera-heavy businesses own, and it's almost impossible to search. Editors still scrub timelines by hand to find a 10-second moment for a Short, a sponsor reel, or a client campaign.
 
 - **Agencies feel it most.** They hold footage from many Creators and get briefs like "every time any of our Creators unboxed a phone."
 - **Hosted video AI is a black box.** It's closed, cloud-only, and hard to predict what one question will cost.
@@ -199,7 +201,7 @@ P0 is the full product the demo runs on. P1 adds depth once P0 is solid, and P2 
 13. Every API response shows its own cost, using prices read from Stripe.
 14. A test clock fast-forwards to a finalized invoice, with credits applied, and a hosted invoice link.
 15. The Customer Portal handles invoices and payment methods.
-16. API keys and a docs page with curl examples, Stripe-style.
+16. A Stripe-style REST API with bearer API keys.
 
 **P1: depth**
 
@@ -301,7 +303,7 @@ The engine does five things: ingest, index, retrieve, answer, and clip. Each fin
 
 **Console**
 
-- Pages: Home, Ask, Library, Clips, Billing (overview, usage ledger, invoices, events), Developers (API keys, docs with a "Send request" form, request logs), Clients for agencies, and Settings with the demo presets.
+- Pages: Home, Ask, Library, Clips, Billing (overview, usage ledger, invoices, events), Clients for agencies, and Settings with the demo presets.
 - A meter strip runs across the top of every page. It shows live counts for all 5 meters, month-to-date dollars, and credit left.
 
 **Non-functional**
@@ -411,7 +413,7 @@ Everything runs on one 24 GB Mac: a Next.js console, a Python API and worker, Qd
 ```mermaid
 flowchart TB
   subgraph Mac["MacBook, 24 GB"]
-    UI["Console (Next.js)<br/>Library, Ask, Clips, Billing, Developers<br/>live meter strip and credit balance"]
+    UI["Console (Next.js)<br/>Library, Ask, Clips, Live, Billing<br/>live meter strip and credit balance"]
     API["API (FastAPI)<br/>ask, retrieve, answer, clips, credits<br/>402 when credit runs out"]
     WK["Worker<br/>download, segment, embed, index<br/>flushes the ledger to Stripe"]
     SQL[("SQLite<br/>ledger, jobs, accounts, credits, answers")]
@@ -537,7 +539,7 @@ Qdrant holds the video: one `segments` collection shared by all accounts through
 | `live_sessions` | id, account_id, name, source (browser, phone), status, rules_json, active_s, billed_s | One row per live camera session |
 | `live_incidents` | id, session_id, rule, title, detail, severity, started_at, ended_at, peak_conf, snapshot, video_id | Each alert with its snapshot and its clip (`videos.source_kind='live'`) |
 
-Also built: `invoices` (mirror of Stripe invoices), `stripe_events` (the event log, from webhooks and the poller), `reconcile` (ledger vs Stripe checks), `idempotency` (stored responses for `Idempotency-Key`), `api_logs` (request log for the Developers page), and `kv` (demo presets and flags). Agency clients are accounts with a `parent_account_id`.
+Also built: `invoices` (mirror of Stripe invoices), `stripe_events` (the event log, from webhooks and the poller), `reconcile` (ledger vs Stripe checks), `idempotency` (stored responses for `Idempotency-Key`), and `kv` (demo presets and flags). Agency clients are accounts with a `parent_account_id`.
 
 ## Build order
 
@@ -548,7 +550,7 @@ flowchart TB
   M1["M1: Prove it<br/>3 models on Mac, test clock, demo footage"] --> G1{{"Gate 1: models fast enough, invoice shows usage"}}
   G1 --> M2["M2: Engine<br/>ingest, retrieve, answer, Ask page"] --> G2{{"Gate 2: link in, cited answer out"}}
   G2 --> M3["M3: Billing<br/>meters, credits, 402 cap, top-ups"] --> G3{{"Gate 3: all usage in Stripe, 402 and top-up work"}}
-  G3 --> M4["M4: Console<br/>Billing page, receipts, Portal, API docs"] --> G4{{"Gate 4: script runs end to end"}}
+  G3 --> M4["M4: Console<br/>Billing page, receipts, Portal"] --> G4{{"Gate 4: script runs end to end"}}
   G4 --> M5["M5: Demo<br/>staged account, P1, recording, 5 rehearsals"] --> F(["Final, Dec 12: two clean runs plus a recording"])
 ```
 
@@ -581,13 +583,12 @@ Each gate is a test, not a date. M1 comes first because it proves the riskiest p
 - [x] Live credit balance, the 402 spend cap, and Checkout top-ups. Verified with a real test-card payment.
 - [x] Webhook handler for Checkout, invoices, and meter errors, plus an events poller so nothing depends on a public URL.
 
-**M4: console and developer experience**
+**M4: console**
 
 - [x] Billing page: ledger vs Stripe, invoice preview, credits, and event log.
 - [x] Meter strip across the top of every page.
 - [x] Receipt under every answer, with prices read from Stripe.
 - [x] Fast-forward button, hosted invoice link, and Customer Portal.
-- [x] API keys and a docs page with curl examples for ask, retrieve, and answer.
 
 **M5: demo hardening, then P1**
 
@@ -630,7 +631,7 @@ Depth of Stripe usage is the criterion most teams will underplay, so that's wher
 | Originality | Ask hours of video a question on a laptop, see the clips it used, and see what the answer cost | The Ask page: clips, then a cited answer, then its receipt |
 | Depth of Stripe usage | 5 meters, credit grants, Checkout top-ups, an idempotent ledger with reconciliation, invoice preview, prices read from Stripe, webhooks, Portal, and a test clock invoice | The 402 and top-up moment, "In sync" on the Billing page, then the finalized invoice with credits applied |
 | Working demo | Live ask, retrieve, and answer, live metering, and only Stripe needs the network | Citations that play clips at the exact second |
-| Real-world use | Creators and media agencies already pay editors to find moments by hand | The 100-hour Creator bill, and per-client invoices for agencies in P1 |
+| Real-world use | Creators and media agencies already pay editors to find moments by hand, and factories and shops pay people to watch camera feeds | The 100-hour Creator bill, and per-client invoices for agencies in P1 |
 
 ## Open questions
 

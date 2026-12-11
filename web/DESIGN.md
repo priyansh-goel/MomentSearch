@@ -67,7 +67,7 @@ Text never uses a meter color. Show a colored dot beside the label instead.
 
 ```
 ┌──────────────┬──────────────────────────────────────────────────────────┐
-│ Account  ▾   │  Search or ask…  ⌘K                                Docs  │  top bar 56px
+│ Account  ▾   │  Search or ask…  ⌘K                                      │  top bar 56px
 │              ├──────────────────────────────────────────────────────────┤
 │ Home         │ Credit $0.039 [Top up] │ Index │ Storage │ Retr │ Ans │ Clips │ Live │ MTD │  meter strip 60px (white)
 │ Ask          ├──────────────────────────────────────────────────────────┤
@@ -75,7 +75,6 @@ Text never uses a meter color. Show a colored dot beside the label instead.
 │ Clips        │  Tabs                                                     │
 │ Live         │  content (left aligned, max 1200px, 32px side padding)   │
 │ Billing      │                                                           │
-│ Developers   │                                                           │
 │ Settings     │                                                           │
 └──────────────┴──────────────────────────────────────────────────────────┘
   sidebar 232px
@@ -87,7 +86,7 @@ The Live nav item shows a red pulse dot and "N alerts" while a camera has open a
 
 ## Components (in `components/ui`)
 
-`Button` (primary, secondary, ghost, danger; sizes sm/md), `Badge` (status pills), `StripeTag` and `Tip` (hover or focus notes), `Tabs`, `Table` helpers, `Drawer` (right side panel), `Modal`, `toast()`, `Odometer`, `Frame` (generated video thumbnail), `Player` (mock clip player with captions and playhead), `CodeBlock` (JSON/curl with highlighting), `CopyId`, `MeterDot`, `Money`, `PageHeader`, `Section`, `EmptyState`, `Segmented`, `Kbd`, `Skeleton`.
+`Button` (primary, secondary, ghost, danger; sizes sm/md), `Badge` (status pills), `StripeTag` and `Tip` (hover or focus notes), `Tabs`, `Table` helpers, `Drawer` (right side panel), `Modal`, `toast()`, `Odometer`, `Frame` (generated video thumbnail), `Player` (mock clip player with captions and playhead), `CodeBlock` (JSON with highlighting), `CopyId`, `MeterDot`, `Money`, `PageHeader`, `Section`, `EmptyState`, `Segmented`, `Kbd`, `Skeleton`.
 
 ## Copy
 

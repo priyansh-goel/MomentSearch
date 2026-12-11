@@ -30,6 +30,7 @@ export function normMoment(m: ApiMoment): Moment {
     score: Number(m.score) || 0,
     signals: { visual: s.visual ?? 0, speech: s.speech ?? 0, keyword: s.keyword ?? 0 },
     thumbUrl: mediaUrl(m.thumbnail_url),
+    observation: m.observation,
     transcript: m.transcript ?? "",
     playUrl: mediaUrl(m.play_url),
     client: m.client ?? null,

@@ -2,13 +2,12 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Check, CircleAlert, Info } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import { METER, METERS, type MeterKey } from "@/lib/meters";
 import { useStore, useStripeSync } from "@/lib/store";
-import { dateTime, qty, unixSeconds, usd } from "@/lib/format";
+import { dateTime, qty, usd } from "@/lib/format";
 import type { LedgerRow } from "@/lib/types";
-import { Badge, Button, CopyId, Drawer, KV, MeterDot, Section, Segmented, StatusDot, StripeTag, cx } from "@/components/ui/ui";
-import { CodeBlock, json } from "@/components/ui/code";
+import { Button, CopyId, Drawer, KV, MeterDot, Section, Segmented, StatusDot, cx } from "@/components/ui/ui";
 import { BillingHeader } from "@/components/billing/billing-header";
 import { LedgerStatusBadge, reportedTime, rowState, sentTime, type RowState } from "@/components/billing/ledger-status";
 
@@ -74,9 +73,6 @@ function Ledger() {
 
       <div className="mb-5 flex items-center justify-between gap-4 text-[13px]">
         <span className="flex min-w-0 items-center gap-3">
-          <StripeTag tip="Each row is sent to Stripe as a meter event with the row ID as its identifier. A retry reuses the same ID, so Stripe never counts it twice. Click a row to see the exact request.">
-            Meter events
-          </StripeTag>
           <span className="truncate text-ink-2">
             <span className="font-medium tnum text-ink">{periodRows.length.toLocaleString()}</span> rows this period ·{" "}
             <span className="font-medium tnum text-ink">{usd(ledgerTotal, { decimals: 3 })}</span> in the ledger ·{" "}
@@ -212,33 +208,11 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 function RowDrawer({ row, onClose, customerId, state }: { row: LedgerRow | null; onClose: () => void; customerId: string; state: RowState }) {
   if (!row) return null;
   const m = METER[row.meter];
-  const body = {
-    event_name: row.meter,
-    identifier: row.id,
-    timestamp: unixSeconds(row.occurredAt),
-    payload: { stripe_customer_id: customerId, value: String(row.value) },
-  };
   const sent = sentTime(row);
   const reported = reportedTime(row);
   const failed = row.status === "failed";
-  const response = failed
-    ? { error: { type: "invalid_request_error", message: row.error ?? "Stripe refused this meter event." } }
-    : row.status === "pending"
-      ? row.error
-        ? { error: { type: "api_connection_error", message: "Could not reach api.stripe.com. The outbox will retry with the same identifier." } }
-        : null
-      : {
-          object: "billing.meter_event",
-          created: unixSeconds(sent ?? row.occurredAt),
-          event_name: row.meter,
-          identifier: row.id,
-          livemode: false,
-          payload: body.payload,
-          timestamp: body.timestamp,
-        };
-
   const steps: { label: string; at?: number; done: boolean; detail: string }[] = [
-    { label: "Written to the ledger", at: row.occurredAt, done: true, detail: "Saved in the same SQLite transaction as the work it bills for." },
+    { label: "Written to the ledger", at: row.occurredAt, done: true, detail: "Usage recorded for this billing period." },
     {
       label: "Sent to Stripe",
       at: row.status === "sent" ? sent : undefined,
@@ -247,9 +221,9 @@ function RowDrawer({ row, onClose, customerId, state }: { row: LedgerRow | null;
         ? `Stripe refused it after ${row.attempts} ${row.attempts === 1 ? "attempt" : "attempts"}. It isn't billed.`
         : row.status === "pending"
           ? row.attempts > 0
-            ? `Attempt ${row.attempts} failed. Retrying with backoff.`
-            : "Waiting for the next outbox flush."
-          : `Attempt ${row.attempts} returned 200.`,
+            ? `Attempt ${row.attempts} failed. Will retry automatically.`
+            : "Waiting to send."
+          : "Usage received.",
     },
     {
       label: "In Stripe's meter summaries",
@@ -282,12 +256,6 @@ function RowDrawer({ row, onClose, customerId, state }: { row: LedgerRow | null;
         <div className="mb-5 flex gap-2.5 rounded-lg border border-line bg-wash px-3.5 py-3 text-[13px] leading-5 text-ink-2">
           <Info size={15} className="mt-0.5 shrink-0 text-accent" />
           {row.note}
-        </div>
-      )}
-      {row.error && row.status !== "sent" && (
-        <div className="mb-5 flex gap-2.5 rounded-lg border border-[#f3d3a6] bg-[#fffaf2] px-3.5 py-3 text-[13px] leading-5 text-ink-2">
-          <CircleAlert size={15} className="mt-0.5 shrink-0 text-warn" />
-          {row.error}
         </div>
       )}
 
@@ -331,18 +299,6 @@ function RowDrawer({ row, onClose, customerId, state }: { row: LedgerRow | null;
         </div>
       </Section>
 
-      <Section title="Request" className="mb-5">
-        <CodeBlock title="POST /v1/billing/meter_events" code={json(body)} />
-      </Section>
-      <Section title="Response">
-        {response ? (
-          <CodeBlock title={failed ? "400 Bad request" : row.error && row.status === "pending" ? "Network error" : "200 OK"} code={json(response)} />
-        ) : (
-          <div className="rounded-lg border border-dashed border-line-2 px-4 py-5 text-[13px] text-ink-3">
-            Not sent yet. <Badge tone="warn">Queued</Badge>
-          </div>
-        )}
-      </Section>
     </Drawer>
   );
 }

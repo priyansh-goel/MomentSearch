@@ -29,10 +29,6 @@ export function withParam(path: string, key: string, value: string) {
   return `${p}${sep}${key}=${encodeURIComponent(value)}${hash ? `#${hash}` : ""}`;
 }
 
-export function monthName(ms: number) {
-  return new Date(ms).toLocaleString("en-US", { month: "long", year: "numeric" });
-}
-
 export function periodLabel(start: number, end: number) {
   const s = new Date(start);
   const e = new Date(end - 1);

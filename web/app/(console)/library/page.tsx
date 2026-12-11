@@ -1,11 +1,14 @@
 "use client";
 
+import { LibraryLogs, useOperationsLogs } from "@/components/ask/operations-log";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Cctv, Clapperboard, Plus, Upload } from "lucide-react";
 import { errorMessage, useStore } from "@/lib/store";
 import { segmentsOf } from "@/lib/library";
-import { ApiError, mediaUrl, posterOf } from "@/lib/api";
+import { companyForPreset } from "@/lib/company-workspaces";
+import Link from "next/link";
+import { apiFetch, ApiError, mediaUrl, posterOf } from "@/lib/api";
 import { METER } from "@/lib/meters";
 import { bytes, dateShort, duration, hoursMinutes, ago, usd } from "@/lib/format";
 import type { VideoRow } from "@/lib/types";
@@ -24,7 +27,8 @@ export default function LibraryPage() {
   );
 }
 
-type Tab = "all" | "cameras" | "indexing" | "failed";
+type LibraryDocument = { title: string; publisher: string; edition: string; kind: string; pages: number; first_page: string };
+type Tab = "logs" | "documents" | "all" | "cameras" | "indexing" | "failed";
 
 function hostOf(v: VideoRow) {
   if (v.origin === "live") return `${v.channel}, alert clip`;
@@ -40,7 +44,20 @@ function Library() {
   const { state, startIngest, retryVideo, pendingIngest } = useStore();
   const router = useRouter();
   const params = useSearchParams();
-  const [tab, setTab] = useState<Tab>("all");
+  const [tab, setTab] = useState<Tab>(params.get("view") === "logs" ? "logs" : params.get("view") === "documents" ? "documents" : "all");
+  const logIndex = useOperationsLogs(state.account.id);
+  const logs = logIndex?.logs ?? [];
+  const [documents, setDocuments] = useState<LibraryDocument[]>([]);
+  const [documentError, setDocumentError] = useState("");
+  useEffect(() => {
+    let active = true;
+    setDocuments([]);
+    setDocumentError("");
+    if (companyForPreset(state.preset)) apiFetch<{documents: LibraryDocument[]}>("/v1/workspace/documents")
+      .then(d => { if (active) setDocuments(d.documents); })
+      .catch(e => { if (active) setDocumentError(e.message); });
+    return () => { active = false; };
+  }, [state.account.id, state.preset]);
   const [addOpen, setAddOpen] = useState(false);
   const [resumePending, setResumePending] = useState(false);
   const [addMode, setAddMode] = useState<"link" | "upload">("link");
@@ -141,7 +158,7 @@ function Library() {
         }
       />
 
-      {videos.length === 0 && business ? (
+      {videos.length === 0 && !logs.length && tab !== "logs" && business ? (
         <EmptyState
           icon={<Cctv size={22} />}
           title="Camera clips land here"
@@ -152,7 +169,7 @@ function Library() {
             </Button>
           }
         />
-      ) : videos.length === 0 ? (
+      ) : videos.length === 0 && !logs.length && tab !== "logs" ? (
         <EmptyState
           icon={<Clapperboard size={22} />}
           title="Add your first video"
@@ -176,16 +193,26 @@ function Library() {
             tabs={[
               { value: "all", label: "All", count: videos.length },
               ...(cameras.length ? [{ value: "cameras" as Tab, label: "Camera clips", count: cameras.length }] : []),
+              ...(logs.length || tab === "logs" ? [{ value: "logs" as Tab, label: "Operations logs", count: logs.length }] : []),
+              ...(documents.length || tab === "documents" ? [{ value: "documents" as Tab, label: "Documents & photos", count: documents.length }] : []),
               { value: "indexing", label: "Indexing", count: active.length },
               { value: "failed", label: "Failed", count: failed.length },
             ]}
           />
-          {rows.length === 0 ? (
+          {tab === "logs" ? <>{logIndex?.error && <p role="alert">{logIndex.error}</p>}<LibraryLogs key={state.account.id} logs={logs} /></> : tab === "documents" ? (
+            <div data-testid="library-documents" className="divide-y divide-line">
+              {documents.map(d => <Link key={d.first_page} href={"/ask?evidence=" + d.first_page} className="flex items-center justify-between gap-4 py-4 text-sm hover:text-accent">
+                <span><strong>{d.title}</strong><span className="mt-1 block text-xs text-ink-2">{d.publisher} · {d.edition}</span></span>
+                <span className="shrink-0 text-xs text-ink-2">{d.pages} {d.kind === "image" ? "photos" : "indexed pages"}</span>
+              </Link>)}
+              {!documents.length && <p role="status" className="py-6 text-sm text-ink-2">{documentError || "No indexed documents or photos in this account."}</p>}
+            </div>
+          ) : rows.length === 0 ? (
             <div className="py-12 text-center text-[13.5px] text-ink-3">
               {tab === "indexing" ? "Nothing is indexing right now." : tab === "cameras" ? "No camera clips yet." : "No failed videos. Every link downloaded fine."}
             </div>
           ) : (
-            <table className="w-full table-fixed border-collapse">
+            <table className="w-full table-fixed border-collapse" data-tour="library-list">
               <colgroup>
                 <col />
                 <col className="w-[84px]" />

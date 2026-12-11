@@ -61,7 +61,6 @@ CREATE TABLE IF NOT EXISTS api_keys (
   prefix TEXT NOT NULL,                      -- ms_test_
   last4 TEXT NOT NULL,
   created_at REAL NOT NULL,
-  last_used_at REAL,
   revoked_at REAL
 );
 
@@ -236,21 +235,6 @@ CREATE TABLE IF NOT EXISTS reconcile (
   PRIMARY KEY (account_id, meter)
 );
 
-CREATE TABLE IF NOT EXISTS api_logs (
-  id TEXT PRIMARY KEY,                       -- req_...
-  account_id TEXT,
-  method TEXT NOT NULL,
-  path TEXT NOT NULL,
-  status INTEGER NOT NULL,
-  duration_ms INTEGER NOT NULL,
-  cost_micro REAL NOT NULL DEFAULT 0,
-  idempotency_key TEXT,
-  request_json TEXT,
-  response_json TEXT,
-  created_at REAL NOT NULL
-);
-CREATE INDEX IF NOT EXISTS api_logs_account ON api_logs(account_id, created_at);
-
 CREATE TABLE IF NOT EXISTS idempotency (
   account_id TEXT NOT NULL,
   key TEXT NOT NULL,
@@ -267,7 +251,7 @@ CREATE TABLE IF NOT EXISTS live_sessions (
   id TEXT PRIMARY KEY,                       -- live_<ulid>
   account_id TEXT NOT NULL REFERENCES accounts(id),
   name TEXT NOT NULL DEFAULT '',             -- the camera, e.g. "Line 2"
-  source TEXT NOT NULL DEFAULT 'browser',    -- browser | phone
+  source TEXT NOT NULL DEFAULT 'browser',    -- browser | phone | sample
   status TEXT NOT NULL DEFAULT 'live',       -- live | stopped | cut_off
   stop_reason TEXT,
   rules_json TEXT NOT NULL DEFAULT '{}',
@@ -323,8 +307,11 @@ def conn() -> sqlite3.Connection:
 def init() -> None:
     c = conn()
     c.executescript(SCHEMA)
+    from pathlib import Path
+    c.executescript(Path(__file__).with_name("workspaces.sql").read_text())
     # Columns added after a table first shipped (CREATE TABLE IF NOT EXISTS won't add them).
-    for table, col, decl in (("live_incidents", "video_id", "TEXT"),):
+    for table, col, decl in (("live_incidents", "video_id", "TEXT"), ("workspace_sources", "duration_s", "REAL NOT NULL DEFAULT 0"),
+                             ("answers", "analysis_json", "TEXT"), ("workspace_evidence", "sequence_name", "TEXT NOT NULL DEFAULT ''")):
         if col not in {r[1] for r in c.execute(f"PRAGMA table_info({table})")}:
             c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
     row = c.execute("SELECT value FROM kv WHERE key='schema_version'").fetchone()

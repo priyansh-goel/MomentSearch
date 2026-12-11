@@ -56,7 +56,6 @@ export default function SettingsPage() {
   const [removeOpen, setRemoveOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [section, setSection] = useState("account");
-  const [indexDetails, setIndexDetails] = useState(false);
 
   useEffect(() => setName(account.name), [account.name]);
 
@@ -91,6 +90,7 @@ export default function SettingsPage() {
       name: "Month closed",
       body: `${stagedName("backup", "Review Studio (backup)")}: the same library with last month already invoiced and paid by credit. Use it if a live fast-forward runs long.`,
     },
+    { id: "reviewer", name: "Reviewer library", body: "Open the shared reviewer account and its existing library." },
     { id: "fresh", name: "New Creator", body: "A brand-new Creator account with an empty library and the $5.00 free credit." },
     { id: "agency", name: "Agency", body: `${stagedName("agency", "Northstar Media")}, managing three Creators. Each Creator gets their own invoice.` },
     {
@@ -204,33 +204,15 @@ export default function SettingsPage() {
               labelWidth={180}
               rows={[
                 ["Name", account.indexName],
-                ["Index ID", <CopyId key="i" value={account.indexId} />],
                 ["Contents", `${ready.length} ${ready.length === 1 ? "video" : "videos"}, ${segments.toLocaleString()} segments`],
               ]}
             />
-            <button type="button" onClick={() => setIndexDetails((v) => !v)} className="mt-2 text-[13px] font-medium text-accent hover:text-accent-ink">
-              {indexDetails ? "Hide how search works" : "Show how search works"}
-            </button>
-            {indexDetails && (
-            <KV
-              labelWidth={180}
-              rows={[
-                ["Segment length", "8 seconds"],
-                ["Frames per segment", "8"],
-                ["Embedding model", "EmbeddingGemma 2, 768 dimensions"],
-                ["Transcripts", "Whisper large-v3 turbo, with word timestamps"],
-                ["Search", "Visual and speech embeddings plus keyword match, fused with reciprocal rank fusion"],
-                ["Merging", "Hits 4 seconds apart or less merge into one moment, up to 3 per video"],
-                ["Collection", <span key="q" className="font-mono text-[12.5px]">segments, tenant key account_id</span>],
-              ]}
-            />
-            )}
           </Block>
 
           <Block
             id="spend-cap"
             title="Spend cap"
-            description="Credit pays first. Without a saved card, anything that would cost more than your credit left is refused with HTTP 402 and a top-up link, and nothing is charged."
+            description="Your credit pays for usage first. If it runs low and you haven’t saved a card, you’ll be asked to top up before continuing."
           >
             <div className="flex items-center gap-4 rounded-lg border border-line px-4 py-3.5">
               <span className={cx("flex h-9 w-9 shrink-0 items-center justify-center rounded-md", account.hasCard ? "bg-ok-bg text-ok" : "bg-warn-bg text-warn")}>
@@ -337,7 +319,7 @@ export default function SettingsPage() {
         open={removeOpen}
         onClose={() => setRemoveOpen(false)}
         title="Remove this card?"
-        description="Cards are removed in the Stripe customer portal. Once it's gone, the spend cap turns back on and billable actions stop with HTTP 402 when credit runs out."
+        description="Cards are removed in the Stripe customer portal. Once it's gone, the spend cap turns back on and billable actions stop when credit runs out."
         footer={
           <>
             <Button onClick={() => setRemoveOpen(false)}>Cancel</Button>

@@ -9,7 +9,7 @@ const code = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], weigh
 
 export const metadata: Metadata = {
   title: { default: "MomentSearch", template: "%s · MomentSearch" },
-  description: "Search and question your video library. Every action metered through Stripe.",
+  description: "Find moments in your videos, ask questions with playable citations, and watch for live camera alerts.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, CircleHelp, Search } from "lucide-react";
+import { CircleHelp, Search } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { Kbd } from "@/components/ui/ui";
 import { openPalette } from "./command-palette";
@@ -23,9 +23,6 @@ export function Topbar() {
         {!state.online && (
           <span className="mr-2 inline-flex h-6 items-center gap-1.5 rounded-full bg-bad-bg px-2.5 text-[12px] font-medium text-bad">Network off</span>
         )}
-        <Link href="/developers/docs" className="flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] font-medium text-ink-2 hover:bg-wash hover:text-ink">
-          <BookOpen size={15} /> Docs
-        </Link>
         <Link href="/settings" className="flex h-8 w-8 items-center justify-center rounded-md text-ink-2 hover:bg-wash hover:text-ink" aria-label="Help and settings">
           <CircleHelp size={16} />
         </Link>

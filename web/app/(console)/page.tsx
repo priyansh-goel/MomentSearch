@@ -13,7 +13,7 @@ export default function HomePage() {
   const { state, balanceMicro } = useStore();
   const { account } = state;
   const active = state.videos.filter((v) => v.status === "queued" || v.status === "downloading" || v.status === "indexing").length;
-  const showOnboarding = state.preset !== "demo" && state.preset !== "agency" && account.kind !== "agency" && !(state.videos.some((v) => v.status === "ready") && state.answers.length > 0 && state.invoices.length > 0);
+  const showOnboarding = state.preset !== "demo" && state.preset !== "reviewer" && state.preset !== "agency" && account.kind !== "agency" && !(state.videos.some((v) => v.status === "ready") && state.answers.length > 0 && state.invoices.length > 0);
 
   const notes: string[] = [];
   if (state.videos.length === 0) notes.push("Add your first video to start asking it questions.");

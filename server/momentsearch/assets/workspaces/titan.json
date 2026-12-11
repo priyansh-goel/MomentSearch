@@ -1,0 +1,3116 @@
+[
+  {
+    "id": "dlLKDANTjKM",
+    "title": "Shark Anupam को क्यों लगी EZO के Business की पूरी दाल काली? | Shark Tank India S4 | Full Pitch",
+    "publisher": "Sony LIV",
+    "entity": "EZO",
+    "context": "Historical public pitch · Season 4 · Episode 13 · First aired 2025-01-22",
+    "edition": "Shark Tank India · standalone pitch",
+    "moments": [
+      {
+        "at": 90,
+        "range": [
+          89,
+          92
+        ],
+        "observation": "The founder holds up a printed receipt from the handheld billing device for small Indian retailers.",
+        "basis": "Demonstrated",
+        "entity": "EZO",
+        "tags": "point of sale merchant kirana shops invoices order taking retail India b2b tech product retail tech",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "b2b",
+            "retail tech"
+          ]
+        }
+      },
+      {
+        "at": 150,
+        "range": [
+          149,
+          153
+        ],
+        "basis": "Opening ask",
+        "observation": "The ask is for 0.33% equity. The amount graphic uses inconsistent units, so the rupee figure needs confirmation.",
+        "pitch_fact": {
+          "kind": "ask",
+          "equity_pct": 0.33
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 534,
+        "range": [
+          533,
+          537
+        ],
+        "basis": "Reported sales",
+        "observation": "EZO reports ₹12 crore of FY2023–24 sales, up from ₹4 crore in FY2022–23.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2023–24"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 606,
+        "range": [
+          605,
+          609
+        ],
+        "basis": "Reported traction",
+        "observation": "The pitch reports 35,000 retailers onboarded.",
+        "pitch_fact": {
+          "kind": "traction"
+        },
+        "tags": "traction"
+      },
+      {
+        "at": 504,
+        "range": [
+          503,
+          507
+        ],
+        "basis": "Reported distribution",
+        "observation": "The customer buys a printer with a one-year software subscription. The pitch identifies the buyer as a retailer.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "business customers"
+          ]
+        },
+        "tags": "business customers channel business customers"
+      }
+    ],
+    "published": "2025-02-16",
+    "duration": 1282,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/revolutionizing-lives-and-businesses-1090431259"
+  },
+  {
+    "id": "9MaybdmRk1E",
+    "title": "'Skippi' के Fun Ice Pops ने Sharks को Investment करने पर किया मजबूर | Shark Tank India | Pitches",
+    "publisher": "Sony LIV",
+    "entity": "Skippi",
+    "context": "Historical public pitch · Season 1 · Episode 6 · First aired 2021-12-27",
+    "edition": "Shark Tank India · standalone pitch",
+    "moments": [
+      {
+        "at": 125,
+        "range": [
+          122,
+          128.8
+        ],
+        "observation": "Skippi displays the packaged ice pops in retail packaging on the product stand.",
+        "basis": "Demonstrated",
+        "entity": "Skippi",
+        "tags": "packaged food brands frozen snack India physical product desserts",
+        "original_range": [
+          117,
+          120
+        ],
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "desserts"
+          ]
+        }
+      },
+      {
+        "at": 168,
+        "range": [
+          167,
+          171
+        ],
+        "basis": "Opening ask",
+        "observation": "₹45 lakh for 5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 4500000,
+          "equity_pct": 5
+        },
+        "tags": "ask"
+      }
+    ],
+    "published": "2024-02-20",
+    "duration": 927,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/new-week-new-ideas-1000151689",
+    "speech_language": "en"
+  },
+  {
+    "id": "MnmqYxuU5SA",
+    "title": "Shark Deepinder ने ‘Kiko Live’ को किया ‘Zomato’ से Compare | Shark Tank India S3 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "entity": "Kiko Live",
+    "context": "Historical public pitch · Season 3 · Episode 47 · First aired 2024-03-26",
+    "edition": "Shark Tank India · standalone pitch",
+    "moments": [
+      {
+        "at": 370,
+        "range": [
+          369,
+          372
+        ],
+        "observation": "The Kiko Live founder shows the retailer storefront and product list on the order-taking screen.",
+        "basis": "Demonstrated",
+        "entity": "Kiko Live",
+        "tags": "small Indian retailers digital commerce merchant shops ordering India order taking b2b retail tech product retail tech",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "b2b",
+            "retail tech"
+          ]
+        }
+      },
+      {
+        "at": 156,
+        "range": [
+          155,
+          159
+        ],
+        "basis": "Opening ask",
+        "observation": "₹1 crore for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 10000000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 816,
+        "range": [
+          815,
+          819
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch reports ₹25 lakh in sales for FY2022–23, following ₹6 lakh in FY2021–22.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2022–23"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 108,
+        "range": [
+          101,
+          116
+        ],
+        "basis": "Reported distribution",
+        "observation": "The target-customer graphic names kirana stores, pharmacies and electronic-goods vendors. Kiko provides the storefront to these merchants.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "business customers"
+          ]
+        },
+        "tags": "business customers channel business customers"
+      }
+    ],
+    "published": "2024-03-28",
+    "duration": 1018,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/entrepreneurs-in-action-1000270289"
+  },
+  {
+    "id": "UCB2JCbk06c",
+    "title": "AI Influencer Kyra की बात को Vineeta ने क्यों नहीं माना सच?|Ep 47| Full Episode | Shark Tank India 3",
+    "publisher": "SET India",
+    "edition": "Shark Tank India · Season 3 · Episode 47",
+    "context": "Historical full episode · First aired 2024-03-26",
+    "entity": "Season 3 · Episode 47",
+    "moments": [
+      {
+        "at": 390,
+        "range": [
+          389,
+          392
+        ],
+        "observation": "A merchant catalog and item list appear beside the presenter.",
+        "basis": "Demonstrated",
+        "entity": "Kiko Live",
+        "tags": "merchant ordering retailers India"
+      },
+      {
+        "at": 1740,
+        "range": [
+          1739,
+          1742
+        ],
+        "observation": "The panel discusses the astrology app with a phone screen inset.",
+        "basis": "Recorded pitch",
+        "entity": "Melooha",
+        "tags": "astrology mobile"
+      },
+      {
+        "at": 2040,
+        "range": [
+          2039,
+          2042
+        ],
+        "observation": "The founders present beside the illuminated FUTR Studios sign.",
+        "basis": "Recorded pitch",
+        "entity": "FUTR Studios",
+        "tags": "virtual influencer studio"
+      },
+      {
+        "at": 1770,
+        "range": [
+          1769,
+          1773
+        ],
+        "basis": "Demonstrated",
+        "observation": "An inset of Melooha’s app shows a typed career question and its generated response beside the panel.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "software",
+            "consumer apps"
+          ]
+        },
+        "tags": "software consumer apps product consumer apps",
+        "entity": "Melooha"
+      },
+      {
+        "at": 1278,
+        "range": [
+          1277,
+          1281
+        ],
+        "basis": "Opening ask",
+        "observation": "₹80 lakh for 2% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 8000000,
+          "equity_pct": 2
+        },
+        "tags": "ask",
+        "entity": "Melooha"
+      },
+      {
+        "at": 1572,
+        "range": [
+          1571,
+          1575
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch labels Melooha pre-revenue at the time of filming.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "at the pitch",
+          "status": "pre-revenue"
+        },
+        "tags": "sales",
+        "entity": "Melooha"
+      }
+    ],
+    "published": "2024-05-06",
+    "duration": 3119,
+    "chapters": [
+      [
+        "Kiko Live",
+        60,
+        1010
+      ],
+      [
+        "Melooha",
+        1140,
+        1830
+      ],
+      [
+        "FUTR Studios",
+        2040,
+        2940
+      ]
+    ],
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/entrepreneurs-in-action-1000270289",
+    "speech_language": "en"
+  },
+  {
+    "id": "7qFkPDoCO7Y",
+    "title": "'Skippi' Ice Pops खाते ही Sharks को आई Bachpan की याद! | Shark Tank India S1 | Full Episode 6",
+    "publisher": "Shark Tank India",
+    "edition": "Shark Tank India · Season 1 · Episode 6",
+    "context": "Historical full episode · First aired 2021-12-27",
+    "entity": "Season 1 · Episode 6",
+    "moments": [
+      {
+        "at": 240,
+        "range": [
+          239,
+          242
+        ],
+        "observation": "The founder speaks beside the ice-pop stand.",
+        "basis": "Recorded pitch",
+        "entity": "Skippi",
+        "tags": "frozen dessert snack"
+      },
+      {
+        "at": 1290,
+        "range": [
+          1289,
+          1292
+        ],
+        "observation": "Printed educational comics stand beside the founders.",
+        "basis": "Demonstrated",
+        "entity": "Menstrupedia",
+        "tags": "education comic"
+      },
+      {
+        "at": 2040,
+        "range": [
+          2039,
+          2042
+        ],
+        "observation": "A garment display stands beside the Hecoll sign.",
+        "basis": "Demonstrated",
+        "entity": "Hecoll",
+        "tags": "textiles sustainable clothing"
+      }
+    ],
+    "published": "2026-11-18",
+    "duration": 2447,
+    "chapters": [
+      [
+        "Skippi",
+        180,
+        950
+      ],
+      [
+        "Menstrupedia",
+        1080,
+        1730
+      ],
+      [
+        "Hecoll",
+        1860,
+        2400
+      ]
+    ],
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/new-week-new-ideas-1000151689"
+  },
+  {
+    "id": "YNAOXokK--o",
+    "title": "DoorDash at YC Summer 2013 Demo Day",
+    "publisher": "Y Combinator",
+    "entity": "DoorDash",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 115,
+        "range": [
+          114,
+          117
+        ],
+        "observation": "The founder presents a line chart describing DoorDash growth.",
+        "basis": "Founder claim",
+        "entity": "DoorDash",
+        "tags": "delivery restaurants logistics"
+      }
+    ],
+    "published": "2020-12-09",
+    "duration": 160
+  },
+  {
+    "id": "Rzlr2tNSl0U",
+    "title": "DoorDash's Application Video for YC S13",
+    "publisher": "Y Combinator",
+    "entity": "DoorDash",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 41,
+        "range": [
+          40,
+          43
+        ],
+        "observation": "The DoorDash founding team explains its delivery service to the camera.",
+        "basis": "Founder claim",
+        "entity": "DoorDash",
+        "tags": "restaurant delivery logistics"
+      }
+    ],
+    "published": "2020-12-09",
+    "duration": 89
+  },
+  {
+    "id": "HmrDjvv_ENQ",
+    "title": "GitLab Y Combinator Demo Day Winter 2015",
+    "publisher": "GitLab Unfiltered",
+    "entity": "GitLab",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 66,
+        "range": [
+          65,
+          68
+        ],
+        "observation": "The projected slide compares the two GitLab editions.",
+        "basis": "Founder claim",
+        "entity": "GitLab",
+        "tags": "software collaboration development tools code"
+      }
+    ],
+    "published": "2019-10-15",
+    "duration": 141
+  },
+  {
+    "id": "MgDFJ_q-PfU",
+    "title": "Retool YC Demo Day (W17) - Build internal tools fast",
+    "publisher": "Startup Pitches",
+    "entity": "Retool",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 68,
+        "range": [
+          67,
+          70
+        ],
+        "observation": "The presenter projects a slide describing pre-built components for internal tools.",
+        "basis": "Founder claim",
+        "entity": "Retool",
+        "tags": "business software internal developer tools"
+      }
+    ],
+    "published": "2024-07-06",
+    "duration": 145
+  },
+  {
+    "id": "9bkiMTdTIiY",
+    "title": "Contrario (YC W25) Demo Day",
+    "publisher": "Contrario",
+    "entity": "Contrario",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 29,
+        "range": [
+          28,
+          31
+        ],
+        "observation": "The founder explains Contrario onstage with a microphone.",
+        "basis": "Founder claim",
+        "entity": "Contrario",
+        "tags": "recruitment hiring talent"
+      }
+    ],
+    "published": "2025-03-16",
+    "duration": 63
+  },
+  {
+    "id": "IpaTJVbt_tg",
+    "title": "Proof - YC Demo Day (W18) - Y Combinator",
+    "publisher": "Proof",
+    "entity": "Proof",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 61,
+        "range": [
+          60,
+          63
+        ],
+        "observation": "The presenter shows a numeric traction slide on the stage screen.",
+        "basis": "Founder claim",
+        "entity": "Proof",
+        "tags": "marketing social proof software"
+      }
+    ],
+    "published": "2019-02-18",
+    "duration": 130
+  },
+  {
+    "id": "gsu3Vlkkx5g",
+    "title": "My Y Combinator Demo Day Pitch (Raised $5,000,000) | W22 Batch | Anja Health",
+    "publisher": "Kathryn Cross",
+    "entity": "Anja Health",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 16,
+        "range": [
+          15,
+          18
+        ],
+        "observation": "The founder presents Anja Health beside an inset pitch slide.",
+        "basis": "Founder claim",
+        "entity": "Anja Health",
+        "tags": "healthcare cord blood banking"
+      }
+    ],
+    "published": "2025-07-15",
+    "duration": 35
+  },
+  {
+    "id": "8MdVFF5HU0g",
+    "title": "Embark Trucks' Application Video for YC W16",
+    "publisher": "Y Combinator",
+    "entity": "Embark Trucks",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 25,
+        "range": [
+          24,
+          27
+        ],
+        "observation": "Three Embark founders speak outdoors holding a steering wheel.",
+        "basis": "Founder claim",
+        "entity": "Embark Trucks",
+        "tags": "autonomous trucks freight"
+      }
+    ],
+    "published": "2021-11-11",
+    "duration": 55
+  },
+  {
+    "id": "Ipf247AmhiI",
+    "title": "Teespring (YC W2013) Application Video",
+    "publisher": "YC Video",
+    "entity": "Teespring",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 22,
+        "range": [
+          21,
+          24
+        ],
+        "observation": "Two founders describe Teespring while seated at a table.",
+        "basis": "Founder claim",
+        "entity": "Teespring",
+        "tags": "custom apparel commerce"
+      }
+    ],
+    "published": "2015-02-19",
+    "duration": 47
+  },
+  {
+    "id": "N8IqncdXM78",
+    "title": "GiveMeTap Demo Day Pitch (Y Combinator W15)",
+    "publisher": "Edwin Broni-Mensah",
+    "entity": "GiveMeTap",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 35,
+        "range": [
+          34,
+          37
+        ],
+        "observation": "A rising line chart is projected behind the GiveMeTap presenter.",
+        "basis": "Founder claim",
+        "entity": "GiveMeTap",
+        "tags": "drinking water reusable bottles"
+      }
+    ],
+    "published": "2015-04-03",
+    "duration": 163
+  },
+  {
+    "id": "ScDKs8m3CdU",
+    "title": "YC Demo Day Pitch (Official) -- Goodybag, Jay Panchal",
+    "publisher": "Om Panchal",
+    "entity": "Goodybag",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 80,
+        "range": [
+          79,
+          82
+        ],
+        "observation": "The presenter explains a rising line graph on a red slide.",
+        "basis": "Founder claim",
+        "entity": "Goodybag",
+        "tags": "catering office meals"
+      }
+    ],
+    "published": "2016-03-24",
+    "duration": 172
+  },
+  {
+    "id": "B-IYi-t6D_c",
+    "title": "Ep 13 | Namita ने मांगी Kanvas की Owner से रिश्वत | Shark Tank India S4 | Full Episode",
+    "publisher": "Sony LIV",
+    "group": "Season 4 · Episode 13",
+    "edition": "Shark Tank India · Season 4 · Episode 13",
+    "context": "Historical full episode · First aired 2025-01-22",
+    "entity": "Season 4 · Episode 13",
+    "moments": [
+      {
+        "at": 540,
+        "range": [
+          539,
+          542
+        ],
+        "observation": "A prosthetic foot is shown in close-up on its display stand.",
+        "basis": "Demonstrated",
+        "entity": "Fupro",
+        "tags": "prosthetics mobility medical device Flipro"
+      },
+      {
+        "at": 1590,
+        "range": [
+          1589,
+          1592
+        ],
+        "observation": "The camera shows a close-up of patterned footwear.",
+        "basis": "Demonstrated",
+        "entity": "Kanvas",
+        "tags": "shoes fashion"
+      },
+      {
+        "at": 3390,
+        "range": [
+          3389,
+          3392
+        ],
+        "observation": "Three EZO presenters face the panel in matching red vests.",
+        "basis": "Recorded pitch",
+        "entity": "EZO",
+        "tags": "billing retailers"
+      }
+    ],
+    "published": "2025-03-22",
+    "duration": 3941,
+    "chapters": [
+      [
+        "Fupro",
+        100,
+        1490
+      ],
+      [
+        "Kanvas",
+        1590,
+        2510
+      ],
+      [
+        "EZO",
+        2590,
+        3750
+      ]
+    ],
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/revolutionizing-lives-and-businesses-1090431259"
+  },
+  {
+    "id": "RQq_8iMqzNg",
+    "title": "क्या कोई Shark बनेगा 'Kanvas' की Founder का 'Solemate'? | Shark Tank India S4 | Pitches",
+    "publisher": "Sony LIV",
+    "group": "Kanvas",
+    "entity": "Kanvas",
+    "context": "Historical public pitch · Season 4 · Episode 13 · First aired 2025-01-22",
+    "edition": "Shark Tank India · standalone pitch",
+    "moments": [
+      {
+        "at": 489.75,
+        "range": [
+          488.55,
+          490.0
+        ],
+        "observation": "The presenter stands beside a screen showing the footwear collection.",
+        "basis": "Demonstrated",
+        "entity": "Kanvas",
+        "tags": "shoes accessories fashion footwear product",
+        "original_range": [
+          492,
+          495
+        ],
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "fashion",
+            "footwear"
+          ]
+        }
+      },
+      {
+        "at": 126,
+        "range": [
+          125,
+          129
+        ],
+        "basis": "Opening ask",
+        "observation": "₹60 lakh for 6% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 6000000,
+          "equity_pct": 6
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 696,
+        "range": [
+          695,
+          699
+        ],
+        "basis": "Reported sales",
+        "observation": "The chart reports FY2023–24 sales of ₹77 lakh, after ₹69 lakh in FY2022–23.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2023–24"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 462,
+        "range": [
+          449,
+          467
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founders describe moving from marketplaces to their own website after 2019. They report the website share rising from 23% to 46%.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces"
+          ]
+        },
+        "tags": "marketplaces channel own website",
+        "original_range": [
+          461,
+          465
+        ]
+      },
+      {
+        "at": 570,
+        "range": [
+          569,
+          573
+        ],
+        "basis": "Reported traction",
+        "observation": "The producer’s graphic labels year-on-year customer retention as 23%.",
+        "pitch_fact": {
+          "kind": "traction"
+        },
+        "tags": "traction"
+      }
+    ],
+    "published": "2025-03-20",
+    "duration": 1049,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/revolutionizing-lives-and-businesses-1090431259"
+  },
+  {
+    "id": "fyCp6cMclfY",
+    "title": "New! Shark Tank India S3 | “Futr Studios” की AI Kyra ने किया Aman से Flirt | Ep 47 | 26 Mar 2024",
+    "publisher": "Sony LIV",
+    "group": "FUTR Studios",
+    "entity": "FUTR Studios",
+    "context": "Historical public pitch · Season 3 · Episode 47 · First aired 2024-03-26",
+    "edition": "Shark Tank India · publisher pitch excerpt",
+    "moments": [
+      {
+        "at": 44,
+        "range": [
+          43,
+          46
+        ],
+        "observation": "A digitally rendered face is displayed during the FUTR Studios pitch.",
+        "basis": "Demonstrated",
+        "entity": "FUTR Studios",
+        "tags": "virtual influencer production creative AI b2b media software product",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "b2b",
+            "media",
+            "software"
+          ]
+        }
+      },
+      {
+        "at": 145,
+        "range": [
+          139,
+          152
+        ],
+        "basis": "Opening ask",
+        "observation": "₹1 crore for 2.5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 10000000,
+          "equity_pct": 2.5
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 114,
+        "range": [
+          113,
+          117
+        ],
+        "basis": "Reported traction",
+        "observation": "The pitch shows Kyra’s Instagram follower count as more than 2.5 lakh. This is an audience measure.",
+        "pitch_fact": {
+          "kind": "traction"
+        },
+        "tags": "traction"
+      }
+    ],
+    "published": "2024-04-02",
+    "duration": 202,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/entrepreneurs-in-action-1000270289"
+  },
+  {
+    "id": "9NCCGDsfUr4",
+    "title": "Namita ने इस Pitcher से पूछा Spirituality और Superstition में फर्क | Shark Tank India S5 |Full Pitch",
+    "publisher": "Sony LIV",
+    "group": "Japam",
+    "entity": "Japam",
+    "context": "Historical public pitch · Season 5",
+    "edition": "Shark Tank India · standalone pitch",
+    "moments": [
+      {
+        "at": 819.75,
+        "range": [
+          818.55,
+          820.5
+        ],
+        "observation": "The panel listens during the Japam spiritual-wearables pitch.",
+        "basis": "Recorded pitch",
+        "entity": "Japam",
+        "tags": "spiritual wearables",
+        "original_range": [
+          821,
+          824
+        ],
+        "original_entity": "Melooha"
+      },
+      {
+        "at": 156,
+        "range": [
+          155,
+          159
+        ],
+        "basis": "Demonstrated",
+        "observation": "The close-up shows beaded bracelets and labelled crystals on Japam’s jewellery stand.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "fashion",
+            "jewellery"
+          ]
+        },
+        "tags": "fashion jewellery product"
+      },
+      {
+        "at": 180,
+        "range": [
+          179,
+          183
+        ],
+        "basis": "Opening ask",
+        "observation": "₹1.5 crore for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 15000000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 648,
+        "range": [
+          647,
+          651
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch reports ₹12 crore net sales in FY2023–24 and ₹88 lakh in FY2022–23.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2023–24"
+        },
+        "tags": "sales"
+      }
+    ],
+    "published": "2026-04-18",
+    "duration": 1143,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/entrepreneurs-in-action-1000270289",
+    "previous_entity": "Melooha"
+  },
+  {
+    "id": "6IxhVv1aQVM",
+    "title": "'Hecoll' की 1 Crore For 1% Equity मांग से खुश हुए Shark Aman | Shark Tank India | Pitches",
+    "publisher": "Sony LIV",
+    "group": "Hecoll",
+    "entity": "Hecoll",
+    "context": "Historical public pitch · Season 1 · Episode 6 · First aired 2021-12-27",
+    "edition": "Shark Tank India · standalone pitch",
+    "moments": [
+      {
+        "at": 353,
+        "range": [
+          352,
+          355
+        ],
+        "observation": "The founder discusses Hecoll textiles during the panel conversation.",
+        "basis": "Founder claim",
+        "entity": "Hecoll",
+        "tags": "materials textile clothing"
+      },
+      {
+        "at": 102,
+        "range": [
+          101,
+          105
+        ],
+        "basis": "Demonstrated",
+        "observation": "A rack holds bright pink, turquoise and green shirts from Hecoll’s textile range.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "fashion",
+            "textiles",
+            "apparel"
+          ]
+        },
+        "tags": "fashion textiles apparel product"
+      },
+      {
+        "at": 138,
+        "range": [
+          137,
+          141
+        ],
+        "basis": "Opening ask",
+        "observation": "₹1 crore for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 10000000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      }
+    ],
+    "published": "2024-02-21",
+    "duration": 753,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/new-week-new-ideas-1000151689",
+    "speech_language": "hi"
+  },
+  {
+    "id": "RTHaFMKgC9Y",
+    "title": "Namita Invests 50 Lakhs In \"Menstrupedia\" | Shark Tank India | Education Stalwarts",
+    "publisher": "Sony LIV",
+    "group": "Menstrupedia",
+    "entity": "Menstrupedia",
+    "context": "Historical public pitch · Season 1 · Episode 6 · First aired 2021-12-27",
+    "edition": "Shark Tank India · standalone pitch",
+    "moments": [
+      {
+        "at": 150.25,
+        "range": [
+          150.0,
+          151.5
+        ],
+        "observation": "The camera shows the Menstrupedia comic books on the stand.",
+        "basis": "Demonstrated",
+        "entity": "Menstrupedia",
+        "tags": "health education print publishing product",
+        "original_range": [
+          153,
+          156
+        ],
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "education",
+            "publishing"
+          ]
+        }
+      },
+      {
+        "at": 144,
+        "range": [
+          143,
+          147
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 10% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 10
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 366,
+        "range": [
+          360,
+          369
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch shows ₹115 lakh of revenue for the preceding year.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "previous year"
+        },
+        "tags": "sales"
+      }
+    ],
+    "published": "2023-01-27",
+    "duration": 702,
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/new-week-new-ideas-1000151689"
+  },
+  {
+    "id": "o50SfXa-0ys",
+    "title": "8 sleep (Luna) YC Demo Day Pitch",
+    "publisher": "Startup Pitches",
+    "group": "Eight Sleep",
+    "entity": "Eight Sleep",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 69,
+        "range": [
+          68,
+          71
+        ],
+        "observation": "A units slide is projected in the smart mattress pitch.",
+        "basis": "Founder claim",
+        "entity": "Eight Sleep",
+        "tags": "sleep mattress sensor"
+      }
+    ],
+    "published": "2024-06-22",
+    "duration": 147
+  },
+  {
+    "id": "VYM-lvMI5QY",
+    "title": "Apten - YC S24 Founder Video (Accepted)",
+    "publisher": "Apten",
+    "group": "Apten",
+    "entity": "Apten",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 21,
+        "range": [
+          20,
+          23
+        ],
+        "observation": "The two founders introduce the company in a split-screen call.",
+        "basis": "Founder claim",
+        "entity": "Apten",
+        "tags": "customer communication sales"
+      }
+    ],
+    "published": "2024-05-01",
+    "duration": 46
+  },
+  {
+    "id": "R6G8GrDSPTU",
+    "title": "[ACCEPTED] Lumona's YC W24 Application Video",
+    "publisher": "Lumona",
+    "group": "Lumona",
+    "entity": "Lumona",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 27,
+        "range": [
+          26,
+          29
+        ],
+        "observation": "Four founders present their application in front of a Scout US sign.",
+        "basis": "Founder claim",
+        "entity": "Lumona",
+        "tags": "product discovery search"
+      }
+    ],
+    "published": "2023-10-15",
+    "duration": 59
+  },
+  {
+    "id": "J3Ij_OOiUYc",
+    "title": "Payflow YC Demo Day Pitch (S21)",
+    "publisher": "Startup Pitches",
+    "group": "Payflow",
+    "entity": "Payflow",
+    "context": "Historical public pitch",
+    "edition": "YC Demo Day",
+    "moments": [
+      {
+        "at": 31,
+        "range": [
+          30,
+          33
+        ],
+        "observation": "The founder describes Payflow from an office.",
+        "basis": "Founder claim",
+        "entity": "Payflow",
+        "tags": "earned wage access payroll fintech"
+      }
+    ],
+    "published": "2024-06-25",
+    "duration": 66
+  },
+  {
+    "id": "RdAAvfIs1W8",
+    "title": "Sendif Y Combinator YC W24 Application",
+    "publisher": "Sendif",
+    "group": "Sendif",
+    "entity": "Sendif",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 30,
+        "range": [
+          29,
+          32
+        ],
+        "observation": "Two founders explain Sendif in their application recording.",
+        "basis": "Founder claim",
+        "entity": "Sendif",
+        "tags": "founder application"
+      }
+    ],
+    "published": "2023-10-12",
+    "duration": 64
+  },
+  {
+    "id": "8UR4NMlxsDc",
+    "title": "Merse (YC S24) Application Video [Accepted]",
+    "publisher": "Mark Rachapoom TH",
+    "group": "Merse",
+    "entity": "Merse",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 36,
+        "range": [
+          35,
+          38
+        ],
+        "observation": "Both founders speak to camera in matching shirts.",
+        "basis": "Founder claim",
+        "entity": "Merse",
+        "tags": "illustrated storytelling"
+      }
+    ],
+    "published": "2024-05-09",
+    "duration": 77
+  },
+  {
+    "id": "BxjmoN6LhqM",
+    "title": "Keywords AI YC Application Video (Accepted W24)",
+    "publisher": "Respan",
+    "group": "Keywords AI",
+    "entity": "Keywords AI",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 25,
+        "range": [
+          24,
+          27
+        ],
+        "observation": "The founders sit in front of a monitor displaying the Keywords AI name.",
+        "basis": "Founder claim",
+        "entity": "Keywords AI",
+        "tags": "developer tools evaluation observability large language models"
+      }
+    ],
+    "published": "2024-08-07",
+    "duration": 55
+  },
+  {
+    "id": "Krb96Gaun0o",
+    "title": "Y Combinator Startup Application Video Accepted in 2016 (Indian Founders)",
+    "publisher": "Rohit Mittal",
+    "group": "Stilt",
+    "entity": "Stilt",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 31,
+        "range": [
+          30,
+          33
+        ],
+        "observation": "The founding pair describes the lending business in an application video.",
+        "basis": "Founder claim",
+        "entity": "Stilt",
+        "tags": "immigrant lending finance"
+      }
+    ],
+    "published": "2021-01-02",
+    "duration": 66
+  },
+  {
+    "id": "dkOpG3kqmy4",
+    "title": "Clearspace (YC W23) Application Video (Accepted)",
+    "publisher": "Clearspace",
+    "group": "Clearspace",
+    "entity": "Clearspace",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 23,
+        "range": [
+          22,
+          25
+        ],
+        "observation": "The founders introduce their screen-time app on camera.",
+        "basis": "Founder claim",
+        "entity": "Clearspace",
+        "tags": "screen time digital wellbeing consumer app"
+      }
+    ],
+    "published": "2023-08-03",
+    "duration": 50
+  },
+  {
+    "id": "VGXkghBFtL0",
+    "title": "Remembrall YC Application (W24) - Accepted",
+    "publisher": "Raunak Does Dev",
+    "group": "Remembrall",
+    "entity": "Remembrall",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 35,
+        "range": [
+          34,
+          37
+        ],
+        "observation": "Two founders present in a split-screen application video.",
+        "basis": "Founder claim",
+        "entity": "Remembrall",
+        "tags": "developer tools memory artificial intelligence"
+      }
+    ],
+    "published": "2023-10-03",
+    "duration": 75
+  },
+  {
+    "id": "Esj5FmQj-uQ",
+    "title": "YC application video (YC S24) Zaymo (Accepted)",
+    "publisher": "Zaymo",
+    "group": "Zaymo",
+    "entity": "Zaymo",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 28,
+        "range": [
+          27,
+          30
+        ],
+        "observation": "Three founders appear together in the application recording.",
+        "basis": "Founder claim",
+        "entity": "Zaymo",
+        "tags": "ecommerce interactive email"
+      }
+    ],
+    "published": "2024-08-27",
+    "duration": 60
+  },
+  {
+    "id": "M-w7XJphqTo",
+    "title": "Nozomio (YC S25) Application Video - ACCEPTED",
+    "publisher": "arlan",
+    "group": "Nozomio",
+    "entity": "Nozomio",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 29,
+        "range": [
+          28,
+          31
+        ],
+        "observation": "The founder introduces Nozomio in a recorded application.",
+        "basis": "Founder claim",
+        "entity": "Nozomio",
+        "tags": "developer tools context code"
+      }
+    ],
+    "published": "2025-09-10",
+    "duration": 62
+  },
+  {
+    "id": "s20_vM9clp8",
+    "title": "Nua YC (S26) founder video (Accepted)",
+    "publisher": "Nua",
+    "group": "Nua",
+    "entity": "Nua",
+    "context": "Historical public pitch",
+    "edition": "YC founder application",
+    "moments": [
+      {
+        "at": 41,
+        "range": [
+          40,
+          43
+        ],
+        "observation": "Two founders present the Nua application together.",
+        "basis": "Founder claim",
+        "entity": "Nua",
+        "tags": "founder application"
+      }
+    ],
+    "published": "2026-06-01",
+    "duration": 89
+  },
+  {
+    "id": "Am2uNUm_8OI",
+    "title": "क्या \"FUPRO\" के Nobel Initiative को मिलेगी All Shark Deal? | Shark Tank India S4 | Pitches",
+    "publisher": "Sony LIV",
+    "group": "Fupro",
+    "entity": "Fupro",
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch · Season 4 · Episode 13 · First aired 2025-01-22",
+    "duration": 1486,
+    "published": "2025-03-20",
+    "moments": [
+      {
+        "at": 595,
+        "range": [
+          594.8,
+          596.5
+        ],
+        "entity": "Fupro",
+        "basis": "Demonstrated",
+        "observation": "The demonstration cuts to hands holding the lower-leg assembly at the ankle and foot.",
+        "tags": "prosthetic foot mobility prostheses medical device product demonstration healthcare devices",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "healthcare",
+            "devices"
+          ]
+        }
+      },
+      {
+        "at": 174,
+        "range": [
+          168,
+          177
+        ],
+        "basis": "Opening ask",
+        "observation": "₹60 lakh for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 6000000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 948,
+        "range": [
+          947,
+          951
+        ],
+        "basis": "Reported sales",
+        "observation": "The chart reports ₹2.5 crore of FY2023–24 sales and ₹2.16 crore for FY2022–23.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2023–24"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 918,
+        "range": [
+          917,
+          921
+        ],
+        "basis": "Reported distribution",
+        "observation": "The pitch identifies doctors as the customers for the prosthetics business.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "business customers"
+          ]
+        },
+        "tags": "business customers channel business customers"
+      }
+    ],
+    "reference": "https://www.sonyliv.com/shows/shark-tank-india-1700000741/revolutionizing-lives-and-businesses-1090431259"
+  },
+  {
+    "id": "A34PVSHpB4E",
+    "title": "Raise और Invest में हुए  Pitcher Confuse! | Shark Tank India | Beyond Snack | Season 1 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-03-04",
+    "duration": 770,
+    "entity": "Beyond Snack",
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch · Season 1",
+    "reference": "",
+    "moments": [
+      {
+        "at": 38,
+        "range": [
+          37,
+          39
+        ],
+        "observation": "A tall pyramid of yellow snack packages sits above a display of green bananas on the pitch set.",
+        "basis": "Demonstrated"
+      },
+      {
+        "at": 192,
+        "range": [
+          191,
+          193
+        ],
+        "observation": "A close-up shows bunches of green bananas in a wooden display.",
+        "basis": "Demonstrated"
+      },
+      {
+        "at": 346,
+        "range": [
+          345,
+          347
+        ],
+        "observation": "The founder stands next to stacked packs of Kerala banana chips and a costumed performer.",
+        "basis": "Demonstrated",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "snacks"
+          ]
+        },
+        "tags": "food snacks product"
+      },
+      {
+        "at": 228,
+        "range": [
+          227,
+          231
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 2.5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 2.5
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 396,
+        "range": [
+          391,
+          401
+        ],
+        "basis": "Reported sales",
+        "observation": "The founder reports sales of ₹20.6 lakh in the month before the pitch.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "latest month"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 469,
+        "range": [
+          463,
+          472
+        ],
+        "basis": "Reported economics",
+        "observation": "The founder quotes gross margins of 55% online and 48% in retail.",
+        "pitch_fact": {
+          "kind": "economics"
+        },
+        "tags": "economics"
+      }
+    ]
+  },
+  {
+    "id": "yusTHTneDXI",
+    "title": "\"Hammer\" को लेके Aman और Anupam में क्यों छिड़ी War? | Shark Tank India Season 1 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-08-03",
+    "duration": 973,
+    "entity": "Hammer",
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch · Season 1",
+    "reference": "",
+    "moments": [
+      {
+        "at": 48,
+        "range": [
+          47,
+          49
+        ],
+        "observation": "The founders stand beside a lit purple display of consumer electronics.",
+        "basis": "Demonstrated"
+      },
+      {
+        "at": 243,
+        "range": [
+          242,
+          244
+        ],
+        "observation": "A seated investor holds up a pair of dark over-ear headphones during the pitch.",
+        "basis": "Demonstrated",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "electronics",
+            "wearables"
+          ]
+        },
+        "tags": "electronics wearables product"
+      },
+      {
+        "at": 55,
+        "range": [
+          51,
+          61
+        ],
+        "basis": "Opening ask",
+        "observation": "₹30 lakh for 3% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 3000000,
+          "equity_pct": 3
+        },
+        "tags": "ask"
+      }
+    ]
+  },
+  {
+    "id": "IPXnkuXFU5k",
+    "title": "\"Kaju Katli\" समझ कर Sharks खाने वाले थे 'Soaps'! | Shark Tank India",
+    "publisher": "Shark Tank India",
+    "published": "2023-07-19",
+    "duration": 2793,
+    "entity": "The Sass Bar",
+    "edition": "Shark Tank India · opening pitch in a compilation",
+    "context": "Historical public pitch · reviewed opening segment",
+    "reference": "",
+    "moments": [
+      {
+        "at": 20,
+        "range": [
+          19,
+          21
+        ],
+        "observation": "The camera frames the purple display labeled THE SASS BAR.",
+        "basis": "Demonstrated"
+      },
+      {
+        "at": 128,
+        "range": [
+          127,
+          129
+        ],
+        "observation": "A panelist opens a light-colored sample box and looks inside.",
+        "basis": "Demonstrated"
+      },
+      {
+        "at": 760,
+        "range": [
+          759,
+          761
+        ],
+        "observation": "The entrepreneur and panelists stand together beside the purple product display.",
+        "basis": "Demonstrated"
+      },
+      {
+        "at": 30,
+        "range": [
+          29,
+          33
+        ],
+        "basis": "Demonstrated",
+        "observation": "Pastel, dessert-shaped soaps sit on a tiered stand next to The Sass Bar’s boxes. The products are personal care.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "beauty",
+            "personal care"
+          ]
+        },
+        "tags": "beauty personal care product personal care"
+      },
+      {
+        "at": 108,
+        "range": [
+          107,
+          111
+        ],
+        "basis": "Opening ask",
+        "observation": "₹40 lakh for 8% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 4000000,
+          "equity_pct": 8
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 357,
+        "range": [
+          353,
+          363
+        ],
+        "basis": "Reported sales",
+        "observation": "The founder reports about ₹30 lakh of sales in the current year at the time of filming.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "year to pitch"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 372,
+        "range": [
+          365,
+          377
+        ],
+        "basis": "Reported economics",
+        "observation": "The founder quotes approximately 65% gross margin and 55% net margin.",
+        "pitch_fact": {
+          "kind": "economics"
+        },
+        "tags": "economics"
+      }
+    ],
+    "speech_ranges": [
+      [
+        18,
+        760
+      ]
+    ]
+  },
+  {
+    "id": "3KeZdOVWSRQ",
+    "entity": "TagZ Foods",
+    "title": "Sharks के लिए Special Flavored Chips Launch करेगा #Tagz! | Shark Tank India Season 1 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-06-23",
+    "duration": 1060,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 240,
+        "range": [
+          239,
+          243
+        ],
+        "basis": "Demonstrated",
+        "observation": "Rows of TagZ popped-potato-chip bags sit on the display rack between the founders and the panel.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "snacks"
+          ]
+        },
+        "tags": "food snacks product"
+      },
+      {
+        "at": 204,
+        "range": [
+          203,
+          207
+        ],
+        "basis": "Opening ask",
+        "observation": "₹70 lakh for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 7000000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 315,
+        "range": [
+          309,
+          321
+        ],
+        "basis": "Reported sales",
+        "observation": "The founders describe a ₹7 crore annual revenue run rate at the time of the pitch.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "annual run rate"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 328,
+        "range": [
+          319,
+          336
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founders put their own website at about 40% of sales and online channels together at 66%.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces"
+          ]
+        },
+        "tags": "own website marketplaces channel own website"
+      }
+    ]
+  },
+  {
+    "id": "xCAlqB_FyDQ",
+    "entity": "The Healthy Binge",
+    "title": "‘The Healthy Binge’ का स्वाद नहीं छोड़ पाया कोई खास असर | Shark Tank India S2 | Food Pitches",
+    "publisher": "Shark Tank India",
+    "published": "2025-04-22",
+    "duration": 965,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 120,
+        "range": [
+          119,
+          123
+        ],
+        "basis": "Demonstrated",
+        "observation": "The camera moves across purple Healthy Binge snack pouches. The panel can inspect the packaged crisps.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "snacks"
+          ]
+        },
+        "tags": "food snacks product"
+      },
+      {
+        "at": 149,
+        "range": [
+          144,
+          152
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 5
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 390,
+        "range": [
+          386,
+          393
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch displays ₹56 lakh in lifetime sales and ₹11 lakh in the most recent month.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "lifetime and latest month"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 138,
+        "range": [
+          134,
+          142
+        ],
+        "basis": "Reported distribution",
+        "observation": "The pitch lists retail stores in 13 cities and e-commerce platforms.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "retail",
+            "marketplaces"
+          ]
+        },
+        "tags": "retail marketplaces channel"
+      },
+      {
+        "at": 430,
+        "range": [
+          422,
+          440
+        ],
+        "basis": "Reported economics",
+        "observation": "The founders say they are burning about ₹5 lakh a month while discussing the economics of a ₹40 pack.",
+        "pitch_fact": {
+          "kind": "economics"
+        },
+        "tags": "economics"
+      }
+    ]
+  },
+  {
+    "id": "Qu-AcGbF3v4",
+    "entity": "TeaFit",
+    "title": "'Tea Fit' के फ़ायदे सुनकर Sharks रह गए हैरान और काफी प्रभावित | Shark Tank India S2 | Food Pitches",
+    "publisher": "Shark Tank India",
+    "published": "2025-04-14",
+    "duration": 1037,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 138,
+        "range": [
+          137,
+          141
+        ],
+        "basis": "Demonstrated",
+        "observation": "Rows of white TeaFit drink bottles stand in front of the boxed range, with one large bottle above the display.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "beverages",
+            "tea"
+          ]
+        },
+        "tags": "food beverages tea product"
+      },
+      {
+        "at": 174,
+        "range": [
+          173,
+          177
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 3% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 3
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 588,
+        "range": [
+          587,
+          591
+        ],
+        "basis": "Reported sales",
+        "observation": "The FY2021–22 graphic reports ₹15.5 lakh in sales and ₹78,000 in profit.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2021–22"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 164,
+        "range": [
+          159,
+          169
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founder names Amazon, Flipkart and BigBasket among the brand’s online retail platforms.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "marketplaces"
+          ]
+        },
+        "tags": "marketplaces channel"
+      },
+      {
+        "at": 156,
+        "range": [
+          155,
+          159
+        ],
+        "basis": "Reported traction",
+        "observation": "The pitch graphic reports more than 20,000 customers since the 2021 start.",
+        "pitch_fact": {
+          "kind": "traction"
+        },
+        "tags": "traction"
+      }
+    ]
+  },
+  {
+    "id": "2bD31TwhOOU",
+    "entity": "Theka Coffee",
+    "title": "Theka Coffee ने सभी Sharks को बनाया अपना \"लट्टू\" | Shark Tank India | Pitches",
+    "publisher": "SET India",
+    "published": "2022-03-02",
+    "duration": 590,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 120,
+        "range": [
+          119,
+          123
+        ],
+        "basis": "Demonstrated",
+        "observation": "A panelist drinks from the clear cold-brew coffee bottle handed around for tasting.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "beverages",
+            "coffee"
+          ]
+        },
+        "tags": "food beverages coffee product"
+      },
+      {
+        "at": 90,
+        "range": [
+          89,
+          93
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 10% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 10
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 216,
+        "range": [
+          215,
+          219
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch graphic puts sales in FY2018–19 at ₹120 lakh.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2018–19"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 230,
+        "range": [
+          224,
+          234
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founder describes relaunching the coffee business through three carts after the COVID disruption.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "retail"
+          ]
+        },
+        "tags": "retail channel"
+      }
+    ]
+  },
+  {
+    "id": "dFgxb2Oyb5E",
+    "entity": "VS Mani & Co",
+    "title": "Shark Anupam हुए 'VS Mani & Co' की Deal से Out! | Shark Tank India Season 2 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-06-24",
+    "duration": 1037,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 114,
+        "range": [
+          113,
+          117
+        ],
+        "basis": "Demonstrated",
+        "observation": "The presentation cuts to boxes marked Banana Chips and Pavakka Chips beside the filter-coffee range.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "snacks",
+            "beverages",
+            "coffee"
+          ]
+        },
+        "tags": "food snacks beverages coffee product"
+      },
+      {
+        "at": 138,
+        "range": [
+          137,
+          141
+        ],
+        "basis": "Opening ask",
+        "observation": "₹60 lakh for 1.5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 6000000,
+          "equity_pct": 1.5
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 444,
+        "range": [
+          443,
+          447
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch graphic reports ₹63 lakh in sales for September 2022.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "September 2022"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 629,
+        "range": [
+          623,
+          634
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founders put online channels at 85% of revenue. This excerpt does not break out an owned website.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "online"
+          ]
+        },
+        "tags": "online channel"
+      }
+    ]
+  },
+  {
+    "id": "rZfmiy3XqX0",
+    "entity": "Flatheads",
+    "title": "Down, But Not Out! | Shark Tank India | Season 2 | Flatheads | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-02-09",
+    "duration": 1413,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 102,
+        "range": [
+          101,
+          105
+        ],
+        "basis": "Demonstrated",
+        "observation": "The founder lifts a turquoise lace-up sneaker and turns its white sole toward the panel.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "fashion",
+            "footwear"
+          ]
+        },
+        "tags": "fashion footwear product"
+      },
+      {
+        "at": 150,
+        "range": [
+          149,
+          153
+        ],
+        "basis": "Opening ask",
+        "observation": "₹75 lakh for 3% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 7500000,
+          "equity_pct": 3
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 426,
+        "range": [
+          425,
+          429
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch reports ₹3.4 crore in sales in FY2021–22.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2021–22"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 126,
+        "range": [
+          125,
+          129
+        ],
+        "basis": "Reported distribution",
+        "observation": "The pitch lists the brand’s own website and marketplaces as sales channels for its shoes.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces"
+          ]
+        },
+        "tags": "own website marketplaces channel own website"
+      }
+    ],
+    "speech_language": "en"
+  },
+  {
+    "id": "-YKPurvIpuY",
+    "entity": "Bummer",
+    "title": "\"Bummer\" पे Sharks हुए Bummed Out | Shark Tank India| Pitches",
+    "publisher": "SET India",
+    "published": "2022-02-04",
+    "duration": 983,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 84,
+        "range": [
+          83,
+          87
+        ],
+        "basis": "Demonstrated",
+        "observation": "A close-up shows brightly patterned briefs and boxers pinned beneath the Bummer brand name.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "fashion",
+            "apparel"
+          ]
+        },
+        "tags": "fashion apparel product"
+      },
+      {
+        "at": 744,
+        "range": [
+          743,
+          747
+        ],
+        "basis": "Opening ask",
+        "observation": "₹75 lakh for 4% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 7500000,
+          "equity_pct": 4
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 182,
+        "range": [
+          177,
+          186
+        ],
+        "basis": "Reported sales",
+        "observation": "The founder reports ₹15 lakh of sales in the month before the pitch.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "latest month"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 189,
+        "range": [
+          181,
+          198
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founder says those sales came entirely through bummer.in and that the brand had yet to enter marketplaces or offline retail.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website"
+          ]
+        },
+        "tags": "own website channel own website"
+      },
+      {
+        "at": 309,
+        "range": [
+          302,
+          314
+        ],
+        "basis": "Reported traction",
+        "observation": "The founder reports a 30% repeat rate.",
+        "pitch_fact": {
+          "kind": "traction"
+        },
+        "tags": "traction"
+      }
+    ]
+  },
+  {
+    "id": "C46kvAEzcNo",
+    "entity": "Nasher Miles",
+    "title": "‘Nasher Miles’ ने रखी 3 Crores की Ask | Shark Tank India S3 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2024-02-14",
+    "duration": 1077,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 66,
+        "range": [
+          65,
+          69
+        ],
+        "basis": "Demonstrated",
+        "observation": "The lineup puts a white suitcase, a yellow-and-black rolling case and a patterned blue suitcase side by side.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "travel",
+            "luggage"
+          ]
+        },
+        "tags": "travel luggage product"
+      },
+      {
+        "at": 132,
+        "range": [
+          131,
+          135
+        ],
+        "basis": "Opening ask",
+        "observation": "₹3 crore for 0.75% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 30000000,
+          "equity_pct": 0.75
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 294,
+        "range": [
+          293,
+          297
+        ],
+        "basis": "Reported sales",
+        "observation": "The annual-sales chart shows ₹52.9 crore for FY2022–23, following ₹23.7 crore in FY2021–22.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2022–23"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 564,
+        "range": [
+          563,
+          567
+        ],
+        "basis": "Reported distribution",
+        "observation": "The team describes grouping customers by the pincodes of orders placed on its website over 18 months.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website"
+          ]
+        },
+        "tags": "own website channel own website"
+      }
+    ]
+  },
+  {
+    "id": "MxY8qoeBFTk",
+    "entity": "P-TAL",
+    "title": "Authentic Kitchenware Brand ‘P-TAL’ ने Close की All-Shark Deal | Shark Tank India S3 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2024-04-04",
+    "duration": 1025,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 12,
+        "range": [
+          11,
+          15
+        ],
+        "basis": "Demonstrated",
+        "observation": "A close-up shows hammered copper-coloured pots, serving bowls and brass-coloured handles.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "home",
+            "kitchenware"
+          ]
+        },
+        "tags": "home kitchenware product"
+      },
+      {
+        "at": 120,
+        "range": [
+          119,
+          123
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 546,
+        "range": [
+          545,
+          549
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch reports ₹3.98 crore in FY2022–23 sales, following ₹2.76 crore in FY2021–22.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2022–23"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 732,
+        "range": [
+          728,
+          738
+        ],
+        "basis": "Reported distribution",
+        "observation": "The sales-split graphic attributes 45% to the Indian website and 10% to the international website.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces"
+          ]
+        },
+        "tags": "own website marketplaces channel own website"
+      }
+    ]
+  },
+  {
+    "id": "b0OLZSNBZBQ",
+    "entity": "The Yarn Bazaar",
+    "title": "‘The Yarn Bazaar’ ने की Shark Tank की सबसे Rare Deal पक्की | Shark Tank India | Tech Geniuses",
+    "publisher": "SET India",
+    "published": "2023-02-06",
+    "duration": 756,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 138,
+        "range": [
+          137,
+          141
+        ],
+        "basis": "Demonstrated",
+        "observation": "The Yarn Bazaar presents a phone screen with a trading conversation during the walkthrough of its yarn marketplace.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "b2b",
+            "textiles",
+            "marketplace"
+          ]
+        },
+        "tags": "b2b textiles marketplace product"
+      },
+      {
+        "at": 594,
+        "range": [
+          593,
+          597
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 2% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 2
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 161,
+        "range": [
+          152,
+          168
+        ],
+        "basis": "Reported traction",
+        "observation": "The founder reports ₹212 crore of transactions since July 2019. The figure measures traded value rather than marketplace revenue.",
+        "pitch_fact": {
+          "kind": "traction"
+        },
+        "tags": "traction"
+      },
+      {
+        "at": 36,
+        "range": [
+          32,
+          46
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founder describes a business-to-business yarn marketplace connecting participants in the textile industry.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "business customers"
+          ]
+        },
+        "tags": "business customers channel business customers"
+      },
+      {
+        "at": 183,
+        "range": [
+          176,
+          192
+        ],
+        "basis": "Reported economics",
+        "observation": "The founder puts the marketplace commission at 0.5% to 1.5%, depending on order quality and quantity.",
+        "pitch_fact": {
+          "kind": "economics"
+        },
+        "tags": "economics"
+      }
+    ]
+  },
+  {
+    "id": "eFF0TYsqaBA",
+    "entity": "The State Plate",
+    "title": "Final Offer | 'The State Plate' की Valuation ने किया Sharks को Confuse | Shark Tank India | Pitches",
+    "publisher": "SET India",
+    "published": "2023-03-25",
+    "duration": 843,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 84,
+        "range": [
+          83,
+          87
+        ],
+        "basis": "Demonstrated",
+        "observation": "A yellow State Plate bag sits beside jars and snack packets from different brands.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "marketplace",
+            "regional foods"
+          ]
+        },
+        "tags": "marketplace regional foods product regional foods"
+      },
+      {
+        "at": 120,
+        "range": [
+          119,
+          123
+        ],
+        "basis": "Opening ask",
+        "observation": "₹65 lakh for 2% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 6500000,
+          "equity_pct": 2
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 258,
+        "range": [
+          257,
+          261
+        ],
+        "basis": "Reported sales",
+        "observation": "The graphic labels ₹40 lakh as current average monthly sales at the time of the pitch.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "average month"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 76,
+        "range": [
+          72,
+          89
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founders describe an e-commerce marketplace that brings regional food products from different Indian states onto one website.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "marketplace operator"
+          ]
+        },
+        "tags": "marketplace operator channel marketplace operator"
+      },
+      {
+        "at": 309,
+        "range": [
+          302,
+          318
+        ],
+        "basis": "Reported economics",
+        "observation": "The founders say private-label goods accounted for 20% of sales over the preceding two months.",
+        "pitch_fact": {
+          "kind": "economics"
+        },
+        "tags": "economics"
+      }
+    ]
+  },
+  {
+    "id": "NnXvYBx0LDU",
+    "entity": "Get-A-Whey",
+    "title": "Business Mummies | Get-A-Whey Ice Cream Bags A Blockbuster Deal From Sharks | Shark Tank India",
+    "publisher": "SET India",
+    "published": "2023-01-21",
+    "duration": 970,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 84,
+        "range": [
+          83,
+          87
+        ],
+        "basis": "Demonstrated",
+        "observation": "The camera shows stacked ice-cream tubs labelled Belgian Chocolate and Alphonso Mango.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "desserts"
+          ]
+        },
+        "tags": "food desserts product"
+      },
+      {
+        "at": 156,
+        "range": [
+          155,
+          159
+        ],
+        "basis": "Opening ask",
+        "observation": "₹1 crore for 8% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 10000000,
+          "equity_pct": 8
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 372,
+        "range": [
+          371,
+          375
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch shows ₹50 lakh of FY2019–20 ice-cream sales.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2019–20"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 523,
+        "range": [
+          513,
+          533
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founders report 70% online distribution, including the brand’s website and aggregators such as Swiggy and Zomato.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces",
+            "retail"
+          ]
+        },
+        "tags": "own website marketplaces retail channel own website"
+      }
+    ]
+  },
+  {
+    "id": "q8zbw9lH_Ik",
+    "entity": "Ariro",
+    "title": "\"Ariro\" के Kids Product पे छिड़ी Sharks में Bidding War | Shark Tank India | Pitches",
+    "publisher": "SET India",
+    "published": "2022-02-09",
+    "duration": 798,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 66,
+        "range": [
+          65,
+          69
+        ],
+        "basis": "Demonstrated",
+        "observation": "The display pairs a wooden rocking climber with a small climbing ladder and slide.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "home",
+            "toys"
+          ]
+        },
+        "tags": "home toys product"
+      },
+      {
+        "at": 108,
+        "range": [
+          107,
+          111
+        ],
+        "basis": "Opening ask",
+        "observation": "₹50 lakh for 2.5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 5000000,
+          "equity_pct": 2.5
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 306,
+        "range": [
+          298,
+          312
+        ],
+        "basis": "Reported sales",
+        "observation": "The founders report monthly sales of ₹25–30 lakh at the time of filming.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "monthly sales at pitch"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 310,
+        "range": [
+          303,
+          315
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founders say about 80% of sales come through their own DTC website.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website"
+          ]
+        },
+        "tags": "own website channel own website"
+      }
+    ]
+  },
+  {
+    "id": "TqNu_1l4IHY",
+    "entity": "Blue Tea",
+    "title": "Sharks को पसंद आया Ayurvedic 'Blue Tea' का Taste! | Shark Tank India Season 2 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-04-28",
+    "duration": 1018,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 174,
+        "range": [
+          173,
+          177
+        ],
+        "basis": "Demonstrated",
+        "observation": "A packet labelled Butterfly Pea Tea stands beside a cup and potted plant on the set.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "beverages",
+            "tea"
+          ]
+        },
+        "tags": "food beverages tea product"
+      },
+      {
+        "at": 120,
+        "range": [
+          119,
+          123
+        ],
+        "basis": "Opening ask",
+        "observation": "₹75 lakh for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 7500000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 474,
+        "range": [
+          473,
+          477
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch graphic reports ₹10 crore of FY2021–22 sales.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2021–22"
+        },
+        "tags": "sales"
+      }
+    ]
+  },
+  {
+    "id": "BpG42nDJCio",
+    "entity": "Snitch",
+    "title": "'Snitch' ने किया सभी Sharks को Invest करने पर मजबूर | Shark Tank India Season 2 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-06-29",
+    "duration": 962,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 48,
+        "range": [
+          47,
+          51
+        ],
+        "basis": "Demonstrated",
+        "observation": "The studio display shows lavender and pink menswear tops on hangers under the T-shirts label.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "fashion",
+            "apparel"
+          ]
+        },
+        "tags": "fashion apparel product"
+      },
+      {
+        "at": 120,
+        "range": [
+          119,
+          123
+        ],
+        "basis": "Opening ask",
+        "observation": "₹1.5 crore for 0.5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 15000000,
+          "equity_pct": 0.5
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 528,
+        "range": [
+          527,
+          531
+        ],
+        "basis": "Reported sales",
+        "observation": "The pitch reports ₹9 crore of sales for the previous month.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "latest month"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 84,
+        "range": [
+          83,
+          87
+        ],
+        "basis": "Reported distribution",
+        "observation": "The brand identifies its own website and app as channels for its menswear.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "own app"
+          ]
+        },
+        "tags": "own website app channel own website own app"
+      }
+    ]
+  },
+  {
+    "id": "NseeSNbZPY0",
+    "entity": "Zoff",
+    "title": "'Zoff' के Founders ने Present की एक मसालेदार Pitch l Shark Tank India S2 l Pitches",
+    "publisher": "SET India",
+    "published": "2023-05-13",
+    "duration": 1079,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 126,
+        "range": [
+          125,
+          129
+        ],
+        "basis": "Demonstrated",
+        "observation": "Labelled sacks of bay leaves, red chilli and cinnamon illustrate the Zoff spice range.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "spices"
+          ]
+        },
+        "tags": "food spices product"
+      },
+      {
+        "at": 168,
+        "range": [
+          167,
+          171
+        ],
+        "basis": "Opening ask",
+        "observation": "₹1 crore for 0.5% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 10000000,
+          "equity_pct": 0.5
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 384,
+        "range": [
+          383,
+          387
+        ],
+        "basis": "Reported sales",
+        "observation": "The previous month’s ₹7 crore sales split into ₹4.5 crore online and ₹2.5 crore offline.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "latest month"
+        },
+        "tags": "sales"
+      },
+      {
+        "at": 144,
+        "range": [
+          143,
+          147
+        ],
+        "basis": "Reported distribution",
+        "observation": "The availability graphic lists the brand’s own website, marketplaces, 10,000 retail stores and HoReCa.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces",
+            "retail",
+            "hospitality"
+          ]
+        },
+        "tags": "own website marketplaces retail hospitality channel own website"
+      }
+    ],
+    "speech_language": "en"
+  },
+  {
+    "id": "L79UP7Nf70M",
+    "entity": "Paradyes",
+    "title": "India’s first Semi-Permanent Hair Color Brand | Paradyes | Shark Tank India | Season 2 | Full Pitch",
+    "publisher": "Shark Tank India",
+    "published": "2023-02-25",
+    "duration": 1390,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 126,
+        "range": [
+          125,
+          129
+        ],
+        "basis": "Demonstrated",
+        "observation": "The founders show boxed hair-highlighting kits in different shades beside bottles of toner.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "beauty",
+            "haircare"
+          ]
+        },
+        "tags": "beauty haircare product"
+      },
+      {
+        "at": 156,
+        "range": [
+          155,
+          159
+        ],
+        "basis": "Opening ask",
+        "observation": "₹65 lakh for 1% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 6500000,
+          "equity_pct": 1
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 120,
+        "range": [
+          119,
+          123
+        ],
+        "basis": "Reported distribution",
+        "observation": "The pitch lists the brand’s own website and marketplaces for online sales of its hair colour.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces"
+          ]
+        },
+        "tags": "own website marketplaces channel own website"
+      },
+      {
+        "at": 462,
+        "range": [
+          452,
+          465
+        ],
+        "basis": "Reported sales",
+        "observation": "The founders report ₹3.5 crore in FY2021–22 sales.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "FY2021–22"
+        },
+        "tags": "sales",
+        "original_range": [
+          461,
+          465
+        ]
+      }
+    ],
+    "speech_language": "en"
+  },
+  {
+    "id": "flGka2lYeDI",
+    "entity": "Beyond Water",
+    "title": "क्या Aman को पसंद आएंगे \"Beyond Water\" के Flavours? | Shark Tank India | Pitches",
+    "publisher": "SET India",
+    "published": "2022-02-16",
+    "duration": 801,
+    "edition": "Shark Tank India · standalone pitch",
+    "context": "Historical public pitch",
+    "moments": [
+      {
+        "at": 102,
+        "range": [
+          101,
+          105
+        ],
+        "basis": "Demonstrated",
+        "observation": "The display shows small white bottles of water flavouring in different colours above the Beyond Water logo.",
+        "pitch_fact": {
+          "kind": "product",
+          "sectors": [
+            "food",
+            "beverages"
+          ]
+        },
+        "tags": "food beverages product"
+      },
+      {
+        "at": 150,
+        "range": [
+          149,
+          153
+        ],
+        "basis": "Opening ask",
+        "observation": "₹75 lakh for 4% equity in the opening pitch.",
+        "pitch_fact": {
+          "kind": "ask",
+          "amount_inr": 7500000,
+          "equity_pct": 4
+        },
+        "tags": "ask"
+      },
+      {
+        "at": 138,
+        "range": [
+          132,
+          144
+        ],
+        "basis": "Reported distribution",
+        "observation": "The founders say Beyond Water is available on their own website and on Amazon.",
+        "pitch_fact": {
+          "kind": "channel",
+          "routes": [
+            "own website",
+            "marketplaces"
+          ]
+        },
+        "tags": "own website marketplaces channel"
+      },
+      {
+        "at": 330,
+        "range": [
+          323,
+          335
+        ],
+        "basis": "Reported sales",
+        "observation": "The founder reports approximately ₹10–12 lakh in sales in the year before the pitch.",
+        "pitch_fact": {
+          "kind": "sales",
+          "period": "preceding year"
+        },
+        "tags": "sales"
+      }
+    ],
+    "speech_language": "en"
+  }
+]

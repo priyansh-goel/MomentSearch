@@ -9,7 +9,7 @@ import type { FastForwardStatus } from "@/lib/types";
 import { Badge, Button, Modal, Progress, Spinner, cx } from "@/components/ui/ui";
 import { previewFromTotals, periodLabel } from "./helpers";
 
-type Step = { key: string; title: string; detail: string; code?: string };
+type Step = { key: string; title: string; detail: string };
 
 /** Where the API's fast-forward is, as an index into the steps below. */
 function stepIndex(step: string | null | undefined) {
@@ -90,17 +90,16 @@ export function FastForwardModal({ open, onClose }: { open: boolean; onClose: ()
   const clientsDone = clientRuns.filter((c) => c.state === "done").length;
 
   const steps: Step[] = [
-    { key: "drain", title: "Send queued usage to Stripe", detail: "Anything still queued goes first, so it lands on this invoice.", code: "POST /v1/billing/meter_events" },
+    { key: "drain", title: "Send queued usage to Stripe", detail: "Anything still queued goes first, so it lands on this invoice." },
     {
       key: "clock",
       title: `Advance the test clock past ${dateLong(periodEnd)}`,
       detail: "Stripe moves the customer's time past the end of the billing period. This takes 35 seconds to about 3 minutes.",
-      code: `POST /v1/test_helpers/test_clocks/${testClockId || "{id}"}/advance`,
     },
-    { key: "invoice", title: "Invoice created and finalized", detail: "One line per meter from the summed meter events. Credit pays for usage first.", code: "invoice.created → invoice.finalized" },
+    { key: "invoice", title: "Invoice created and finalized", detail: "One line per meter from the summed meter events. Credit pays for usage first." },
     willBePaid
-      ? { key: "paid", title: "Invoice paid", detail: preview.amountDueMicro === 0 ? "Credit covers the full amount." : "Charged to the saved card.", code: "invoice.paid" }
-      : { key: "open", title: "Invoice sent", detail: "No card is saved, so the invoice stays open until it's paid.", code: "invoice.sent" },
+      ? { key: "paid", title: "Invoice paid", detail: preview.amountDueMicro === 0 ? "Credit covers the full amount." : "Charged to the saved card." }
+      : { key: "open", title: "Invoice sent", detail: "No card is saved, so the invoice stays open until it's paid." },
   ];
   const stepIdx = phase === "done" ? steps.length : stepIndex(ff.step);
 
@@ -214,7 +213,6 @@ export function FastForwardModal({ open, onClose }: { open: boolean; onClose: ()
                 <div className={cx("min-w-0 flex-1", !done && !active && "opacity-50")}>
                   <div className="text-[14px] font-medium text-ink">{s.title}</div>
                   <div className="text-[13px] text-ink-2">{s.detail}</div>
-                  {s.code && <div className="mt-0.5 font-mono text-[11.5px] text-ink-3">{s.code}</div>}
                   {s.key === "clock" && active && (
                     <div className="mt-2 flex w-[300px] items-center gap-3">
                       <Progress value={0} indeterminate />

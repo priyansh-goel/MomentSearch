@@ -1,0 +1,584 @@
+[
+  {
+    "id": "LOSyp2-crUY",
+    "title": "How To Use A Mitutoyo Digital Caliper",
+    "publisher": "Mitutoyo America Corporation",
+    "moments": [
+      {
+        "at": 49,
+        "range": [
+          48,
+          51
+        ],
+        "observation": "The metrology instructor presents a digital caliper at the inspection bench.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 170,
+        "range": [
+          169,
+          172
+        ],
+        "observation": "The instructor lowers the measuring tool onto the wooden worktop.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "How To Use A Mitutoyo Digital Caliper",
+    "context": "Public training recording",
+    "published": "2016-11-14",
+    "duration": 223
+  },
+  {
+    "id": "n0tO0XNIptU",
+    "title": "How To Use A Digital Micrometer From Mitutoyo",
+    "publisher": "Mitutoyo America Corporation",
+    "moments": [
+      {
+        "at": 61,
+        "range": [
+          60,
+          63
+        ],
+        "observation": "The presenter holds an outside micrometer between both hands.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "How To Use A Digital Micrometer From Mitutoyo",
+    "context": "Public training recording",
+    "published": "2016-11-11",
+    "duration": 131
+  },
+  {
+    "id": "52NS_K4SFxw",
+    "title": "How-To Perform Measurements Correctly | Mitutoyo Double Column Height Gauges",
+    "publisher": "Mitutoyo Europe",
+    "moments": [
+      {
+        "at": 40,
+        "range": [
+          39,
+          42
+        ],
+        "observation": "A hand positions a red workpiece beside the upright height gauge.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 131,
+        "range": [
+          130,
+          133
+        ],
+        "observation": "A digital indicator and laptop stand together on the inspection bench.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "How-To Perform Measurements Correctly",
+    "context": "Public training recording",
+    "published": "2022-02-17",
+    "duration": 183
+  },
+  {
+    "id": "Xrr1XKCNFQo",
+    "title": "How to Set Up Your Dial Indicator / Mitutoyo Dial Indicator for VDAS® | Quick & Correct Guide",
+    "publisher": "TecQuipment - Engineering Teaching & Lab Equipment",
+    "moments": [
+      {
+        "at": 66,
+        "range": [
+          65,
+          68
+        ],
+        "observation": "The dial indicator shows its zero reading.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 101,
+        "range": [
+          100,
+          103
+        ],
+        "observation": "Fingers press the control under the indicator display.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "How to Set Up Your Dial Indicator / Mitutoyo Dial Indicator for VDAS®",
+    "context": "Public training recording",
+    "published": "2025-08-14",
+    "duration": 141
+  },
+  {
+    "id": "2lOOl3VxOtE",
+    "title": "Gage Block Wringing - Why?",
+    "publisher": "Young Solutions, Inc.",
+    "moments": [
+      {
+        "at": 26,
+        "range": [
+          25,
+          28
+        ],
+        "observation": "Two separate rectangular gauge blocks are held up for inspection.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 86,
+        "range": [
+          85,
+          88
+        ],
+        "observation": "The operator slides the two gauge blocks together by hand.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Gage Block Wringing - Why?",
+    "context": "Public training recording",
+    "published": "2017-07-07",
+    "duration": 120
+  },
+  {
+    "id": "Bup30r-n43Q",
+    "title": "Gage Block Introduction - How To Use and Calibrate Gage Blocks",
+    "publisher": "Mitutoyo America Corporation",
+    "moments": [
+      {
+        "at": 224,
+        "range": [
+          223,
+          226
+        ],
+        "observation": "An operator sorts rectangular gauge blocks of different sizes on a black mat.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 735.75,
+        "range": [
+          735.5,
+          737.0
+        ],
+        "observation": "Two hands wipe a gauge block with a cloth.",
+        "basis": "Visual observation",
+        "original_range": [
+          733,
+          736
+        ]
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Gage Block Introduction - How To Use and Calibrate Gage Blocks",
+    "context": "Public training recording",
+    "published": "2018-08-06",
+    "duration": 1020
+  },
+  {
+    "id": "PAev56PoNts",
+    "title": "How To Read A Mitutoyo Dial Caliper",
+    "publisher": "Mitutoyo America Corporation",
+    "moments": [
+      {
+        "at": 39,
+        "range": [
+          38,
+          41
+        ],
+        "observation": "The operator measures a part by closing the dial caliper jaws and reading the dial.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "How To Read A Mitutoyo Dial Caliper",
+    "context": "Public training recording",
+    "published": "2016-11-15",
+    "duration": 84
+  },
+  {
+    "id": "5r-WY2IMQNk",
+    "title": "Bore Gage Use - Mitutoyo America Demo -  Bore Gauge Measurement",
+    "publisher": "Mitutoyo America Corporation",
+    "moments": [
+      {
+        "at": 80.25,
+        "range": [
+          79.05,
+          81.75
+        ],
+        "observation": "A finger traces a highlighted line on the bore gauge inspection chart.",
+        "basis": "Visual observation",
+        "original_range": [
+          83,
+          86
+        ]
+      },
+      {
+        "at": 180,
+        "range": [
+          179,
+          182
+        ],
+        "observation": "The operator turns the bore gauge dial towards the viewer.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Bore Gage Use - Mitutoyo America Demo -  Bore Gauge Measurement",
+    "context": "Public training recording",
+    "published": "2013-06-04",
+    "duration": 383
+  },
+  {
+    "id": "GrhtjZjDmUs",
+    "title": "Mitutoyo Metrology Class | How to Measure Surface Roughness with the Surftest SJ-210",
+    "publisher": "Mitutoyo Europe",
+    "moments": [
+      {
+        "at": 75.25,
+        "range": [
+          74.05,
+          76.0
+        ],
+        "observation": "A handheld surface tester rests on a dark sample.",
+        "basis": "Visual observation",
+        "original_range": [
+          76,
+          79
+        ]
+      },
+      {
+        "at": 165,
+        "range": [
+          164,
+          167
+        ],
+        "observation": "A measurement menu appears next to the surface roughness tester.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Mitutoyo Metrology Class",
+    "context": "Public training recording",
+    "published": "2019-10-14",
+    "duration": 353
+  },
+  {
+    "id": "ikARjdCeraM",
+    "title": "Barcode Scanning, Weighing, and Sorting Line",
+    "publisher": "Gurki Packaging Machinery",
+    "moments": [
+      {
+        "at": 4,
+        "range": [
+          3,
+          6
+        ],
+        "observation": "An overview shows orange sorting conveyors on the packing floor.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 15,
+        "range": [
+          14,
+          17
+        ],
+        "observation": "Flat parcels and a fluorescent garment lie on the line.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Barcode Scanning, Weighing, and Sorting Line",
+    "context": "Public training recording",
+    "published": "2025-12-12",
+    "duration": 22
+  },
+  {
+    "id": "WrplxkOIB_M",
+    "title": "Pick, Pack, and Ship Process - Demo with iOS Wireless Barcode Scanners [Step-By-Step]",
+    "publisher": "Blue Link ERP",
+    "moments": [
+      {
+        "at": 41,
+        "range": [
+          40,
+          43
+        ],
+        "observation": "A worker reads the picking screen on a handheld scanner.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 88,
+        "range": [
+          87,
+          90
+        ],
+        "observation": "The picker reaches into shelves on the warehouse aisle.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 136,
+        "range": [
+          135,
+          138
+        ],
+        "observation": "The picker carries the order towards the packing area.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Pick, Pack, and Ship Process - Demo with iOS Wireless Barcode Scanners [Step-By-Step]",
+    "context": "Public training recording",
+    "published": "2018-11-28",
+    "duration": 189
+  },
+  {
+    "id": "5S-DqFlDN_Y",
+    "title": "Matrix 320™ | Packing Bench Solution",
+    "publisher": "Datalogic",
+    "moments": [
+      {
+        "at": 47,
+        "range": [
+          46,
+          49
+        ],
+        "observation": "An industrial barcode reader is mounted beside a machine enclosure.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 72,
+        "range": [
+          71,
+          74
+        ],
+        "observation": "An operator leans over the station to handle a package.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Matrix 320™",
+    "context": "Public training recording",
+    "published": "2022-02-22",
+    "duration": 101
+  },
+  {
+    "id": "vJdcbhGa7Jk",
+    "title": "Probing basics: How a touch trigger probe works",
+    "publisher": "Renishaw",
+    "moments": [
+      {
+        "at": 11,
+        "range": [
+          10,
+          13
+        ],
+        "observation": "A vertical probe approaches the flat edge of a white component.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 23,
+        "range": [
+          22,
+          25
+        ],
+        "observation": "A circular machined flange is centered on the probe stage.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 36,
+        "range": [
+          35,
+          38
+        ],
+        "observation": "The coordinate readout appears beside the inspection probe.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "Probing basics: How a touch trigger probe works",
+    "context": "Public training recording",
+    "published": "2020-06-18",
+    "duration": 50
+  },
+  {
+    "id": "BYPW7ffKpMo",
+    "title": "[Official] Renishaw PH20 5-axis touch-trigger system transforms measuring performance (CMM)",
+    "publisher": "Renishaw",
+    "moments": [
+      {
+        "at": 15,
+        "range": [
+          14,
+          17
+        ],
+        "observation": "The measuring head moves over a clamped metal component on the coordinate measuring machine.",
+        "basis": "Visual observation"
+      }
+    ],
+    "edition": "Metrology and packing training",
+    "entity": "[Official] Renishaw PH20 5-axis touch-trigger system transforms measuring performance (CMM)",
+    "context": "Public training recording",
+    "published": "2010-05-03",
+    "duration": 33
+  },
+  {
+    "id": "1-desk-phone.mp4",
+    "entity": "Desk camera",
+    "title": "Desk camera",
+    "publisher": "Pexels",
+    "url": "https://www.pexels.com/video/a-man-using-his-mobile-phone-7125838/",
+    "edition": "Sample camera cut",
+    "context": "Stock footage · sample camera",
+    "exportable": 1,
+    "moments": [
+      {
+        "at": 4,
+        "range": [
+          3,
+          6
+        ],
+        "observation": "A seated worker is holding a mobile phone at the workstation.",
+        "basis": "Visual observation",
+        "tags": "workstation phone"
+      }
+    ]
+  },
+  {
+    "id": "2-workshop-coffee.mp4",
+    "entity": "Workshop camera",
+    "title": "Workshop camera",
+    "publisher": "Pexels",
+    "url": "https://www.pexels.com/video/a-man-drinks-his-coffee-while-drawing-his-design-4957781/",
+    "edition": "Sample camera cut",
+    "context": "Stock footage · sample camera",
+    "exportable": 1,
+    "moments": [
+      {
+        "at": 6,
+        "range": [
+          5,
+          8
+        ],
+        "observation": "A cup is beside the drawings on the workbench as the operator pauses over the plans.",
+        "basis": "Visual observation",
+        "tags": "drink beside drawings"
+      }
+    ]
+  },
+  {
+    "id": "3-hand-phone.mp4",
+    "entity": "Hand camera",
+    "title": "Hand camera",
+    "publisher": "Pexels",
+    "url": "https://www.pexels.com/video/a-person-using-a-smartphone-8165696/",
+    "edition": "Sample camera cut",
+    "context": "Stock footage · sample camera",
+    "exportable": 1,
+    "moments": [
+      {
+        "at": 7,
+        "range": [
+          6,
+          9
+        ],
+        "observation": "A hand operates a smartphone in close-up. The workstation is outside the frame.",
+        "basis": "Visual observation",
+        "tags": "phone close-up"
+      }
+    ]
+  },
+  {
+    "id": "4-backpack.mp4",
+    "entity": "Entrance camera",
+    "title": "Entrance camera",
+    "publisher": "Pexels",
+    "url": "https://www.pexels.com/video/person-walking-with-backpack-5099101/",
+    "edition": "Sample camera cut",
+    "context": "Stock footage · sample camera",
+    "exportable": 1,
+    "moments": [
+      {
+        "at": 4,
+        "range": [
+          3,
+          6
+        ],
+        "observation": "A person carries a backpack through the entrance.",
+        "basis": "Visual observation",
+        "tags": "entrance context"
+      }
+    ]
+  },
+  {
+    "id": "P87fvGzPFQs",
+    "title": "How to Read a Caliper (Dial Caliper Use - Mitutoyo)",
+    "publisher": "Mitutoyo America Corporation",
+    "published": "2016-11-08",
+    "duration": 189,
+    "entity": "How to Read a Caliper (Dial Caliper Use - Mitutoyo)",
+    "edition": "Metrology training",
+    "context": "Reviewed training recording",
+    "reference": "",
+    "moments": [
+      {
+        "at": 28,
+        "range": [
+          27,
+          29
+        ],
+        "observation": "The instructor holds the caliper above the wooden bench next to a cylindrical metal part.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 66,
+        "range": [
+          65,
+          67
+        ],
+        "observation": "The instructor holds the jaws and dial in front of his chest while demonstrating the dial caliper.",
+        "basis": "Visual observation"
+      }
+    ]
+  },
+  {
+    "id": "x4yBEhHqnLc",
+    "title": "Starrett: Como fazer? Micrômetro Externo: Introdução e Terminologia - Parte 1",
+    "publisher": "Starrett",
+    "published": "2013-03-21",
+    "duration": 143,
+    "entity": "Starrett: Como fazer? Micrômetro Externo: Introdução e Terminologia - Parte 1",
+    "edition": "Outside micrometer training · Portuguese edition",
+    "context": "Reviewed training recording",
+    "reference": "https://www.starrett.com/resources/multimedia/videos",
+    "moments": [
+      {
+        "at": 50,
+        "range": [
+          49,
+          51
+        ],
+        "observation": "A hand passes a strip of white paper between the measuring faces of an outside micrometer.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 64,
+        "range": [
+          63,
+          65
+        ],
+        "observation": "Two hands hold a brass-colored workpiece inside the frame of the outside micrometer.",
+        "basis": "Visual observation"
+      },
+      {
+        "at": 107,
+        "range": [
+          106,
+          108
+        ],
+        "observation": "The micrometer is positioned across the edge of a rectangular workpiece.",
+        "basis": "Visual observation"
+      }
+    ]
+  }
+]

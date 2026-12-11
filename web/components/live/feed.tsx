@@ -176,7 +176,7 @@ function Qr({ svg, className }: { svg: string | null; className?: string }) {
 function NotReady() {
   return (
     <p className="mt-2 rounded-md bg-warn-bg px-2.5 py-1.5 text-[12.5px] leading-[17px] text-warn">
-      Phones need the https link for the camera. Run <span className="font-mono text-[12px]">server/scripts/tailscale_up.sh</span> on this Mac.
+      Phone pairing is unavailable. Choose Add sample feed to try a camera.
     </p>
   );
 }

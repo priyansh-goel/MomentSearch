@@ -57,9 +57,6 @@ export function CommandPalette() {
       { id: "ledger", label: "Usage ledger", icon: <Receipt size={15} />, run: go("/billing/ledger"), group: "Pages" },
       { id: "invoices", label: "Invoices", icon: <Receipt size={15} />, run: go("/billing/invoices"), group: "Pages" },
       { id: "events", label: "Billing events", icon: <Receipt size={15} />, run: go("/billing/events"), group: "Pages" },
-      { id: "keys", label: "API keys", icon: <ArrowUpRight size={15} />, run: go("/developers"), group: "Pages" },
-      { id: "docs", label: "API docs", icon: <ArrowUpRight size={15} />, run: go("/developers/docs"), group: "Pages" },
-      { id: "logs", label: "Request logs", icon: <ArrowUpRight size={15} />, run: go("/developers/logs"), group: "Pages" },
       { id: "settings", label: "Settings", icon: <ArrowUpRight size={15} />, run: go("/settings"), group: "Pages" },
     ];
     const actions: Item[] = [

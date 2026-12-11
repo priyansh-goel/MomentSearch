@@ -2,7 +2,7 @@
 
 The console runs on http://localhost:3100 on the Mac, and can also be shared through Tailscale
 Funnel at https://<mac>.<tailnet>.ts.net, where the API sits under /api on the same origin
-(see scripts/tailscale_up.sh). Links the API hands out (Checkout return pages, the Portal,
+(scripts/run.sh brings it up with the stack). Links the API hands out (Checkout return pages, the Portal,
 the phone camera page) must point back to whichever of those the person is using.
 """
 
@@ -43,11 +43,6 @@ def public_url() -> str | None:
         url = None
     _public.update(at=now, url=url)
     return url
-
-
-def is_public_request(headers) -> bool:
-    """Traffic that came in through Tailscale Funnel (the open internet), not the Mac itself."""
-    return bool(headers.get("tailscale-funnel-request")) or headers.get("x-forwarded-host", "").endswith(".ts.net")
 
 
 def allowed(origin: str | None) -> bool:

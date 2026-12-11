@@ -1,0 +1,163 @@
+[
+  {
+    "company": "titan",
+    "cache_key": "figs",
+    "id": "figs-public-report",
+    "kind": "filing",
+    "entity": "FIGS",
+    "publisher": "FIGS",
+    "title": "FIGS · 2022 Form 10-K",
+    "edition": "2022 Form 10-K",
+    "context": "Historical public-company comparison",
+    "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001846576/2d8ef898-b155-429b-a6c1-96c7f7c90fb1.pdf",
+    "reference": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001846576/2d8ef898-b155-429b-a6c1-96c7f7c90fb1.pdf",
+    "sha256": "69ab6e60516e292d79ec6b82513332dd7b33e6b4d94f2604c096b4dd994a2e94",
+    "pages": [
+      {
+        "page": 6,
+        "observation": "FIGS says it sells apparel to healthcare professionals primarily through its own website and mobile app.",
+        "channel": "consumer-direct"
+      },
+      {
+        "page": 8,
+        "observation": "FIGS describes how its digital sales strategy connects the brand with healthcare professionals."
+      }
+    ]
+  },
+  {
+    "company": "titan",
+    "cache_key": "warby",
+    "id": "warby-public-report",
+    "kind": "filing",
+    "entity": "Warby Parker",
+    "publisher": "Warby Parker",
+    "title": "Warby Parker · 2022 Annual Report",
+    "edition": "2022 Annual Report",
+    "context": "Historical public-company comparison",
+    "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/w/NYSE_WRBY_2022.pdf",
+    "reference": "https://www.annualreports.com/HostedData/AnnualReportArchive/w/NYSE_WRBY_2022.pdf",
+    "sha256": "eaf083e23d0e89a83fdc7fa369e27f133052533424392c68a1e6a2e0c83b3bee",
+    "pages": [
+      {
+        "page": 12,
+        "observation": "Warby Parker describes its direct-to-consumer eyewear business and its multichannel approach to selling eye care.",
+        "channel": "consumer-direct"
+      },
+      {
+        "page": 23,
+        "observation": "The company describes shipping eyewear to retail stores for pickup and directly to individual customers."
+      }
+    ]
+  },
+  {
+    "company": "titan",
+    "cache_key": "allbirds",
+    "id": "allbirds-public-report",
+    "kind": "filing",
+    "entity": "Allbirds",
+    "publisher": "Allbirds",
+    "title": "Allbirds · 2022 Annual Report",
+    "edition": "2022 Annual Report",
+    "context": "Historical public-company comparison",
+    "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/a/NASDAQ_BIRD_2022.pdf",
+    "reference": "https://www.annualreports.com/HostedData/AnnualReportArchive/a/NASDAQ_BIRD_2022.pdf",
+    "sha256": "8716cc879a91e2e91e1e0b2a42201511517147cb0f2cb0273743313a4e3e6fe6",
+    "pages": [
+      {
+        "page": 9,
+        "observation": "Allbirds describes reaching buyers through its digital channels and stores."
+      },
+      {
+        "page": 10,
+        "observation": "Allbirds says its logistics partners deliver individual orders directly to consumers, as well as replenishing its stores.",
+        "channel": "consumer-direct"
+      }
+    ]
+  },
+  {
+    "company": "titan",
+    "cache_key": "hims",
+    "id": "hims-public-report",
+    "kind": "filing",
+    "entity": "Hims & Hers",
+    "publisher": "Hims & Hers",
+    "title": "Hims & Hers · 2022 Form 10-K",
+    "edition": "2022 Form 10-K",
+    "context": "Historical public-company comparison",
+    "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001773751/58c0cc33-9f50-4ca1-9e03-b1494619c007.pdf",
+    "reference": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001773751/58c0cc33-9f50-4ca1-9e03-b1494619c007.pdf",
+    "sha256": "fffeced884aca4468ba13d7e1c2a3444820019f7557ce63b6a5ade9bf67eb0e6",
+    "pages": [
+      {
+        "page": 5,
+        "observation": "Hims & Hers describes the online patient experience and the subscription fulfillment of prescriptions by licensed pharmacies."
+      },
+      {
+        "page": 6,
+        "observation": "Hims & Hers reports that customers buy most offerings through its websites and apps on a subscription basis.",
+        "channel": "consumer-direct"
+      },
+      {
+        "page": 17,
+        "observation": "The issuer reports that subscription purchases of prescription products on its platform account for a substantial majority of revenue."
+      }
+    ]
+  },
+  {
+    "company": "titan",
+    "cache_key": "klaviyo",
+    "id": "klaviyo-public-report",
+    "kind": "filing",
+    "entity": "Klaviyo",
+    "publisher": "Klaviyo",
+    "title": "Klaviyo · 2023 Form 10-K",
+    "edition": "2023 Form 10-K",
+    "context": "Historical public-company comparison",
+    "url": "https://s25.q4cdn.com/801988311/files/doc_financials/2023/q4/a0f093f9-c9f1-43ca-97a0-225ff16dc383.pdf",
+    "reference": "https://s25.q4cdn.com/801988311/files/doc_financials/2023/q4/a0f093f9-c9f1-43ca-97a0-225ff16dc383.pdf",
+    "sha256": "e28a4a60aa2f1390d0931965d8e4ba090996e09f85c2e0e78d4264d885f162eb",
+    "pages": [
+      {
+        "page": 14,
+        "observation": "Klaviyo describes its software as part of the technology stack of direct-to-consumer businesses, integrated with their commerce engines.",
+        "channel": "supplier-to-dtc"
+      }
+    ]
+  },
+  {
+    "company": "makemytrip",
+    "cache_key": "kumarakom",
+    "id": "kumarakom-public-report",
+    "kind": "guide",
+    "entity": "Kumarakom Lake Resort",
+    "publisher": "Kumarakom Lake Resort",
+    "title": "Kumarakom Lake Resort · Room category guide · September 2023",
+    "edition": "Room category guide · September 2023",
+    "context": "Kerala · publisher room specification",
+    "url": "https://www.kumarakomlakeresort.in/assets/downloads/KLR_Quick_Refrence_Guide.pdf",
+    "reference": "https://www.makemytrip.com/hotels/kumarakom_lake_resort-details-kumarakom.html",
+    "sha256": "c0977640e3d283f59db9ddcafbedbe80e4f7b7f6b9c263b3a59b4faf9c33c484",
+    "pages": [
+      {
+        "page": 18,
+        "observation": "The hotel describes a private courtyard pool and a view of Vembanad Lake.",
+        "entity": "Kumarakom Lake Resort · Heritage Lake View Villa with Private Pool"
+      },
+      {
+        "page": 20,
+        "observation": "The property describes a courtyard plunge pool, landscaped gardens and canal views.",
+        "entity": "Kumarakom Lake Resort · Heritage Villa with Private Pool"
+      },
+      {
+        "page": 22,
+        "observation": "The property says that its Meandering Pool Villas have access to the shared pool.",
+        "entity": "Kumarakom Lake Resort · Meandering Pool Villa"
+      },
+      {
+        "page": 26,
+        "observation": "The hotel lists an ensuite bathroom and Jacuzzi for the Luxury Pavilion Room.",
+        "entity": "Kumarakom Lake Resort · Luxury Pavilion Room"
+      }
+    ]
+  }
+]

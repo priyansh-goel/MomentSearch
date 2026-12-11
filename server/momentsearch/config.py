@@ -46,8 +46,6 @@ class Settings:
     data_dir: Path = field(default_factory=lambda: Path(os.environ.get("MS_DATA_DIR", ROOT / "data")))
 
     # Services
-    api_host: str = os.environ.get("MS_API_HOST", "127.0.0.1")
-    api_port: int = int(os.environ.get("MS_API_PORT", "8000"))
     public_api_url: str = os.environ.get("MS_PUBLIC_API_URL", "http://localhost:8000")
     console_url: str = os.environ.get("MS_CONSOLE_URL", "http://localhost:3100")
     qdrant_url: str = os.environ.get("MS_QDRANT_URL", "http://127.0.0.1:6333")
@@ -55,7 +53,6 @@ class Settings:
 
     # Stripe
     stripe_secret_key: str = os.environ.get("STRIPE_SECRET_KEY", "")
-    stripe_publishable_key: str = os.environ.get("STRIPE_PUBLISHABLE_KEY", "")
     stripe_webhook_secret: str = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
     # Without a public URL for webhooks, poll /v1/events instead. Same handlers, same dedupe.
     stripe_poll_events: bool = _bool("MS_STRIPE_POLL_EVENTS", True)
@@ -90,7 +87,6 @@ class Settings:
     answer_max_tokens: int = int(os.environ.get("MS_ANSWER_MAX_TOKENS", "400"))
 
     # Billing
-    signup_credit_usd: str = "5.00"
     topup_packs_usd: tuple[int, ...] = (10, 25, 50)
 
     # Live camera monitoring: YOLO on frames from a browser or phone camera.

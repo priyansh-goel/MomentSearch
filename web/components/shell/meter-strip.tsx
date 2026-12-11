@@ -29,7 +29,7 @@ export function MeterStrip() {
   const mtdChange = useChange(periodCostMicro);
 
   return (
-    <div className="sticky top-14 z-30 border-b border-line bg-white/95 backdrop-blur">
+    <div className="sticky top-14 z-30 border-b border-line bg-white/95 backdrop-blur" data-tour="strip">
       <div className="flex h-[60px] items-stretch px-5">
         {/* Credit */}
         <div className="flex shrink-0 items-center gap-2 pr-3">

@@ -10,7 +10,7 @@ uv sync                                    # Python 3.12 deps
 cp ../.env.example ../.env                 # then add your Stripe *test* keys (never commit .env)
 docker compose -f ../docker-compose.yml up -d qdrant
 uv run python scripts/stripe_setup.py      # 6 meters, 6 metered prices, top-up prices, portal config (safe to re-run)
-scripts/run.sh start                       # API :8000, worker, console :3100 (dev server)
+scripts/run.sh start                       # API :8000, worker, console :3100 (dev server), public Tailscale link
 scripts/run.sh demo                        # same, with a production build of the console: use this on stage
 ```
 
@@ -25,6 +25,8 @@ uv run python scripts/stage_demo.py agency   # agency + 3 client Creators, one S
 uv run python scripts/stage_demo.py backup   # same library as demo, test clock advanced to a paid invoice
 uv run python scripts/stage_demo.py fresh    # an empty account with the $5 free credit (--new replaces it)
 uv run python scripts/stage_demo.py business # Apex Components, the Live camera demo account, $5 credit (--new replaces it)
+uv run python scripts/stage_workspaces.py    # five public company workspaces (--company titan or --status)
+uv run python scripts/stage_demo.py reviewer # Review Studio (guest), Settings preset with the review library and a $20 reviewer grant (--new replaces it)
 uv run python scripts/stage_demo.py status
 uv run python scripts/preflight.py          # read-only stage check: services, warm pages, public link, every preset, disk
 uv run python scripts/stage_demo.py hide <account_id>...   # keep test accounts out of the switcher (show undoes it)
@@ -38,13 +40,14 @@ There's no signup: accounts come from `stage_demo.py` and are picked in the cons
 ## Live camera and the public link
 
 ```bash
-scripts/tailscale_up.sh          # https://<mac>.<tailnet>.ts.net: console at /, API at /api (Funnel, public)
-scripts/tailscale_up.sh serve    # same, tailnet only
-scripts/tailscale_down.sh        # turn it off
+scripts/run.sh start             # also shares https://<mac>.<tailnet>.ts.net: console at /, API at /api (Funnel, public)
+LINK=serve scripts/run.sh start  # same, tailnet only (LINK=off skips the link)
+scripts/run.sh restart link      # bring the link back (e.g. after Tailscale reconnects)
+scripts/run.sh stop link         # just the link; a full `run.sh stop` takes it down too
 uv run python scripts/live_feed.py --preset business --video ../data/media/<file>.mp4 --seconds 90 --stop
 ```
 
-The Live page has one add-a-camera QR code (`/cam/join`); up to 5 phones can scan it (the presenter plus the audience), and each stays a feed until it's removed. 5 cameras run at a full 8 fps on an M5 Pro; see Capacity in `../PRD.md`. Phones need https to open the camera, so the QR code works only while the Tailscale link is up. `live_feed.py` streams a video into a session as if it were a camera: for tests, and as a stage fallback. The public link is open to anyone who has it, so turn it off after the demo.
+The Live page has one add-a-camera QR code (`/cam/join`); up to 5 phones can scan it (the presenter plus the audience), and each stays a feed until it's removed. 5 cameras run at a full 8 fps on an M5 Pro; see Capacity in `../PRD.md`. Phones need https to open the camera, so the QR code works only while the Tailscale link is up (`run.sh status` shows it). "Add sample feed" on the Live page adds a camera that plays a recorded clip from `momentsearch/assets/sample_cameras` (one per click, until removed), for when few phones join. `live_feed.py` streams any video file into a session from the command line. The public link is open to anyone who has it, so stop the stack (or `run.sh stop link`) after the demo.
 
 ## Tuning flags
 

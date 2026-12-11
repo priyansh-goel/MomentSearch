@@ -139,8 +139,6 @@ export const TOPUP_PACKS = [
   { usd: 50, label: "$50 credit" },
 ] as const;
 
-export const FREE_CREDIT_MICRO = 5_000_000;
-
 function dollars(micro: number) {
   const d = micro / 1_000_000;
   if (Math.abs(d - Math.round(d)) < 1e-9) return `$${Math.round(d).toLocaleString("en-US")}`;

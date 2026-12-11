@@ -390,8 +390,7 @@ export function AddVideoModal({
           {phase === "checking" && (
             <div className="mt-3 flex items-center gap-2.5 rounded-md bg-wash px-3 py-2.5 text-[12.5px] text-ink-2">
               <Spinner className="text-ink-3" />
-              <span className="font-mono text-[12px] text-ink-2">yt-dlp --dump-json --flat-playlist {hostOf(url) || "…"}</span>
-              <span className="ml-auto text-ink-3">Reading video details</span>
+              <span role="status">Looking up videos…</span>
             </div>
           )}
         </div>

@@ -225,15 +225,6 @@
   animation: pulse-dot 1.2s ease-in-out infinite;
 }
 
-@keyframes kenburns {
-  from {
-    transform: scale(1.02) translate(0, 0);
-  }
-  to {
-    transform: scale(1.09) translate(-1.5%, -1%);
-  }
-}
-
 @keyframes indeterminate {
   from {
     transform: translateX(-100%);
@@ -315,3 +306,45 @@
     display: none;
   }
 }
+
+/* Guided tour: the spotlight's ring breathes on spots that want a click. */
+@keyframes tour-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(85 70 255 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgb(85 70 255 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(85 70 255 / 0);
+  }
+}
+.tour-pulse {
+  animation: tour-pulse 1.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-pulse {
+    animation: none;
+  }
+}
+
+.ask-mobile-menu, .ask-mobile-backdrop { display: none; }
+@media (max-width: 760px) {
+  .console-content:has([data-ask-console]) { padding-left: 0; }
+  .console-content:has([data-ask-console]) > header { padding-inline: 52px 12px; gap: 8px; }
+  .console-content:has([data-ask-console]) > header > button { min-width: 0; }
+  .console-content:has([data-ask-console]) > main { padding-inline: 16px; }
+  .console-content:has([data-ask-console]) [data-tour="strip"] { overflow-x: auto; }
+  .console-content:has([data-ask-console]) [data-tour="strip"] > div { min-width: 770px; }
+  body:has([data-ask-console]) #console-sidebar[data-mobile-open="false"] { display: none; }
+  .ask-mobile-menu { position: fixed; display: grid; place-items: center; left: 9px; top: 10px; z-index: 55; border-radius: 5px; background: white; width: 35px; height: 35px; }
+  .ask-mobile-menu[aria-expanded="true"] { left: 238px; }
+  .ask-mobile-backdrop { display: block; position: fixed; inset: 0; z-index: 39; background: rgb(26 29 43 / 28%); }
+}
+.pitch-evidence-list { display: grid; gap: 1px; margin: .5rem 0; }
+.pitch-evidence-list button { display: flex; align-items: center; gap: .65rem; padding: .45rem .35rem; width: 100%; text-align: left; border-radius: 4px; }
+.pitch-evidence-list button:hover, .pitch-evidence-list button[aria-pressed="true"] { background: var(--color-wash); }
+.pitch-evidence-list img { width: 4.25rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.pitch-evidence-list span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pitch-evidence-list small { display: block; font-weight: 600; color: var(--color-ink-2); }
+.pitch-evidence-list time { font-variant-numeric: tabular-nums; font-size: .7rem; color: var(--color-ink-2); white-space: nowrap; }

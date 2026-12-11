@@ -1,0 +1,1772 @@
+[
+  {
+    "operation_id": "6E 1708 · 2026-11-01 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-01T09:35:00+08:00",
+    "actual_at": "2026-11-01T09:37:00+08:00",
+    "status": "Dep 09:37",
+    "source_ref": "2026-11-01 departure list[117]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-01&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:37",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "19"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-01 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-01T07:55:00+08:00",
+    "actual_at": "2026-11-01T08:01:00+08:00",
+    "status": "At gate 08:01",
+    "source_ref": "2026-11-01 arrival list[68]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-01&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 08:01",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "13",
+      "hall": "B",
+      "terminal": "",
+      "stand": "R19"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-02 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-02T09:35:00+08:00",
+    "actual_at": "2026-11-02T09:28:00+08:00",
+    "status": "Dep 09:28",
+    "source_ref": "2026-11-02 departure list[117]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-02&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:28",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "14"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-02 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-02T07:55:00+08:00",
+    "actual_at": "2026-11-02T08:00:00+08:00",
+    "status": "At gate 08:00",
+    "source_ref": "2026-11-02 arrival list[59]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-02&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 08:00",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "10",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R14"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-03 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-03T09:35:00+08:00",
+    "actual_at": "2026-11-03T09:39:00+08:00",
+    "status": "Dep 09:39",
+    "source_ref": "2026-11-03 departure list[115]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-03&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:39",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "12"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-03 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-03T07:55:00+08:00",
+    "actual_at": "2026-11-03T07:59:00+08:00",
+    "status": "At gate 07:59",
+    "source_ref": "2026-11-03 arrival list[59]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-03&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:59",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "17",
+      "hall": "B",
+      "terminal": "",
+      "stand": "N12"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-04 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-04T09:35:00+08:00",
+    "actual_at": "2026-11-04T09:37:00+08:00",
+    "status": "Dep 09:37",
+    "source_ref": "2026-11-04 departure list[114]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-04&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:37",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "19"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-04 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-04T07:55:00+08:00",
+    "actual_at": "2026-11-04T08:26:00+08:00",
+    "status": "At gate 08:26",
+    "source_ref": "2026-11-04 arrival list[62]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-04&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 08:26",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "12",
+      "hall": "B",
+      "terminal": "",
+      "stand": "R19"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-05 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-05T09:35:00+08:00",
+    "actual_at": "2026-11-05T09:35:00+08:00",
+    "status": "Dep 09:35",
+    "source_ref": "2026-11-05 departure list[115]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-05&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:35",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "10"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-05 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-05T07:55:00+08:00",
+    "actual_at": "2026-11-05T07:47:00+08:00",
+    "status": "At gate 07:47",
+    "source_ref": "2026-11-05 arrival list[56]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-05&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:47",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "3",
+      "hall": "A",
+      "terminal": "",
+      "stand": "N10"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-06 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-06T09:35:00+08:00",
+    "actual_at": "2026-11-06T09:38:00+08:00",
+    "status": "Dep 09:38",
+    "source_ref": "2026-11-06 departure list[113]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-06&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:38",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "10"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-06 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-06T07:55:00+08:00",
+    "actual_at": "2026-11-06T07:50:00+08:00",
+    "status": "At gate 07:50",
+    "source_ref": "2026-11-06 arrival list[64]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-06&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:50",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "8",
+      "hall": "A",
+      "terminal": "",
+      "stand": "N10"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-07 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-07T09:35:00+08:00",
+    "actual_at": "2026-11-07T09:42:00+08:00",
+    "status": "Dep 09:42",
+    "source_ref": "2026-11-07 departure list[121]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-07&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:42",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "522"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-07 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-07T07:55:00+08:00",
+    "actual_at": "2026-11-07T08:26:00+08:00",
+    "status": "At gate 08:26",
+    "source_ref": "2026-11-07 arrival list[59]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-07&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 08:26",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "17",
+      "hall": "B",
+      "terminal": "",
+      "stand": "S111"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-08 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-08T09:35:00+08:00",
+    "actual_at": "2026-11-08T09:32:00+08:00",
+    "status": "Dep 09:32",
+    "source_ref": "2026-11-08 departure list[113]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-08&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:32",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "16"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-08 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-08T07:55:00+08:00",
+    "actual_at": "2026-11-08T08:01:00+08:00",
+    "status": "At gate 08:01",
+    "source_ref": "2026-11-08 arrival list[63]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-08&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 08:01",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "6",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R16"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-09 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-09T09:35:00+08:00",
+    "actual_at": "2026-11-09T09:38:00+08:00",
+    "status": "Dep 09:38",
+    "source_ref": "2026-11-09 departure list[120]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-09&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:38",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "12"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-09 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-09T07:55:00+08:00",
+    "actual_at": "2026-11-09T08:33:00+08:00",
+    "status": "At gate 08:33",
+    "source_ref": "2026-11-09 arrival list[59]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-09&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 08:33",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "6",
+      "hall": "A",
+      "terminal": "",
+      "stand": "N12"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-10 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-10T09:35:00+08:00",
+    "actual_at": "2026-11-10T09:21:00+08:00",
+    "status": "Dep 09:21",
+    "source_ref": "2026-11-10 departure list[111]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-10&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:21",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "15"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-10 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-10T07:55:00+08:00",
+    "actual_at": "2026-11-10T07:47:00+08:00",
+    "status": "At gate 07:47",
+    "source_ref": "2026-11-10 arrival list[61]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-10&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:47",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "16",
+      "hall": "B",
+      "terminal": "",
+      "stand": "R15"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-11 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-11T09:35:00+08:00",
+    "actual_at": "2026-11-11T09:18:00+08:00",
+    "status": "Dep 09:18",
+    "source_ref": "2026-11-11 departure list[111]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-11&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:18",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "10"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-11 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-11T07:55:00+08:00",
+    "actual_at": "2026-11-11T07:53:00+08:00",
+    "status": "At gate 07:53",
+    "source_ref": "2026-11-11 arrival list[61]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-11&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:53",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "16",
+      "hall": "B",
+      "terminal": "",
+      "stand": "N10"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-12 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-12T09:35:00+08:00",
+    "actual_at": "2026-11-12T09:44:00+08:00",
+    "status": "Dep 09:44",
+    "source_ref": "2026-11-12 departure list[109]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-12&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:44",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "21"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-12 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-12T07:55:00+08:00",
+    "actual_at": "2026-11-12T07:55:00+08:00",
+    "status": "At gate 07:55",
+    "source_ref": "2026-11-12 arrival list[55]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-12&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:55",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "6",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R21"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-13 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-13T09:35:00+08:00",
+    "actual_at": "2026-11-13T09:25:00+08:00",
+    "status": "Dep 09:25",
+    "source_ref": "2026-11-13 departure list[113]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-13&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:25",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "24"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-13 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-13T07:55:00+08:00",
+    "actual_at": "2026-11-13T07:48:00+08:00",
+    "status": "At gate 07:48",
+    "source_ref": "2026-11-13 arrival list[62]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-13&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:48",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "17",
+      "hall": "B",
+      "terminal": "",
+      "stand": "N24"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-14 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-14T09:35:00+08:00",
+    "actual_at": "2026-11-14T09:33:00+08:00",
+    "status": "Dep 09:33",
+    "source_ref": "2026-11-14 departure list[123]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-14&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:33",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "15"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-14 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-14T07:55:00+08:00",
+    "actual_at": "2026-11-14T07:46:00+08:00",
+    "status": "At gate 07:46",
+    "source_ref": "2026-11-14 arrival list[60]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-14&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:46",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "5",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R15"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-15 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-15T09:35:00+08:00",
+    "actual_at": "2026-11-15T09:35:00+08:00",
+    "status": "Dep 09:35",
+    "source_ref": "2026-11-15 departure list[115]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-15&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:35",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "19"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-15 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-15T07:55:00+08:00",
+    "actual_at": "2026-11-15T07:39:00+08:00",
+    "status": "At gate 07:39",
+    "source_ref": "2026-11-15 arrival list[62]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-15&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:39",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "16",
+      "hall": "B",
+      "terminal": "",
+      "stand": "R19"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-16 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-16T09:35:00+08:00",
+    "actual_at": "2026-11-16T09:35:00+08:00",
+    "status": "Dep 09:35",
+    "source_ref": "2026-11-16 departure list[118]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-16&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:35",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "15"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-16 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-16T07:55:00+08:00",
+    "actual_at": "2026-11-16T07:33:00+08:00",
+    "status": "At gate 07:33",
+    "source_ref": "2026-11-16 arrival list[60]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-16&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:33",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "5",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R15"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-17 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-17T09:35:00+08:00",
+    "actual_at": "2026-11-17T09:50:00+08:00",
+    "status": "Dep 09:50",
+    "source_ref": "2026-11-17 departure list[113]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-17&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:50",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "16"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-17 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-17T07:55:00+08:00",
+    "actual_at": "2026-11-17T07:55:00+08:00",
+    "status": "At gate 07:55",
+    "source_ref": "2026-11-17 arrival list[58]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-17&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:55",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "5",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R16"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-18 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-18T09:35:00+08:00",
+    "actual_at": "2026-11-18T09:23:00+08:00",
+    "status": "Dep 09:23",
+    "source_ref": "2026-11-18 departure list[117]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-18&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:23",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "19"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-18 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-18T07:55:00+08:00",
+    "actual_at": "2026-11-18T07:38:00+08:00",
+    "status": "At gate 07:38",
+    "source_ref": "2026-11-18 arrival list[62]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-18&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:38",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "16",
+      "hall": "B",
+      "terminal": "",
+      "stand": "R19"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-19 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-19T09:35:00+08:00",
+    "actual_at": "2026-11-19T09:24:00+08:00",
+    "status": "Dep 09:24",
+    "source_ref": "2026-11-19 departure list[115]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-19&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:24",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "10"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-19 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-19T07:55:00+08:00",
+    "actual_at": "2026-11-19T08:06:00+08:00",
+    "status": "At gate 08:06",
+    "source_ref": "2026-11-19 arrival list[58]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-19&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 08:06",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "17",
+      "hall": "B",
+      "terminal": "",
+      "stand": "N10"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-20 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-20T09:35:00+08:00",
+    "actual_at": "2026-11-20T09:37:00+08:00",
+    "status": "Dep 09:37",
+    "source_ref": "2026-11-20 departure list[115]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-20&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:37",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "515"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-20 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-20T07:55:00+08:00",
+    "actual_at": "2026-11-20T07:35:00+08:00",
+    "status": "At gate 07:35",
+    "source_ref": "2026-11-20 arrival list[63]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-20&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:35",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "16",
+      "hall": "B",
+      "terminal": "",
+      "stand": "N142"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-21 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-21T09:35:00+08:00",
+    "actual_at": "2026-11-21T09:26:00+08:00",
+    "status": "Dep 09:26",
+    "source_ref": "2026-11-21 departure list[126]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-21&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:26",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "524"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-21 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-21T07:55:00+08:00",
+    "actual_at": "2026-11-21T07:29:00+08:00",
+    "status": "At gate 07:29",
+    "source_ref": "2026-11-21 arrival list[62]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-21&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:29",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "16",
+      "hall": "B",
+      "terminal": "",
+      "stand": "S104"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-22 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-22T09:35:00+08:00",
+    "actual_at": "2026-11-22T09:37:00+08:00",
+    "status": "Dep 09:37",
+    "source_ref": "2026-11-22 departure list[118]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-22&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:37",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "21"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-22 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-22T07:55:00+08:00",
+    "actual_at": "2026-11-22T07:51:00+08:00",
+    "status": "At gate 07:51",
+    "source_ref": "2026-11-22 arrival list[66]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-22&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:51",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "12",
+      "hall": "B",
+      "terminal": "",
+      "stand": "R21"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-23 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-23T09:35:00+08:00",
+    "actual_at": "2026-11-23T09:36:00+08:00",
+    "status": "Dep 09:36",
+    "source_ref": "2026-11-23 departure list[122]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-23&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:36",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "14"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-23 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-23T07:55:00+08:00",
+    "actual_at": "2026-11-23T07:36:00+08:00",
+    "status": "At gate 07:36",
+    "source_ref": "2026-11-23 arrival list[62]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-23&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:36",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "10",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R14"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-24 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-24T09:35:00+08:00",
+    "actual_at": "2026-11-24T09:33:00+08:00",
+    "status": "Dep 09:33",
+    "source_ref": "2026-11-24 departure list[116]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-24&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:33",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "30"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-24 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-24T07:55:00+08:00",
+    "actual_at": "2026-11-24T07:31:00+08:00",
+    "status": "At gate 07:31",
+    "source_ref": "2026-11-24 arrival list[63]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-24&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:31",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "5",
+      "hall": "A",
+      "terminal": "",
+      "stand": "N30"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-25 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-25T09:35:00+08:00",
+    "actual_at": "2026-11-25T09:26:00+08:00",
+    "status": "Dep 09:26",
+    "source_ref": "2026-11-25 departure list[118]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-25&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:26",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "19"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-25 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-25T07:55:00+08:00",
+    "actual_at": "2026-11-25T07:34:00+08:00",
+    "status": "At gate 07:34",
+    "source_ref": "2026-11-25 arrival list[62]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-25&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:34",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "13",
+      "hall": "B",
+      "terminal": "",
+      "stand": "R19"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-26 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-26T09:35:00+08:00",
+    "actual_at": "2026-11-26T09:55:00+08:00",
+    "status": "Dep 09:55",
+    "source_ref": "2026-11-26 departure list[119]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-26&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:55",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "15"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-26 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-26T07:55:00+08:00",
+    "actual_at": "2026-11-26T07:44:00+08:00",
+    "status": "At gate 07:44",
+    "source_ref": "2026-11-26 arrival list[57]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-26&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:44",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "8",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R15"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-27 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-27T09:35:00+08:00",
+    "actual_at": "2026-11-27T09:30:00+08:00",
+    "status": "Dep 09:30",
+    "source_ref": "2026-11-27 departure list[117]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-27&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:30",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "12"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-27 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-27T07:55:00+08:00",
+    "actual_at": "2026-11-27T07:57:00+08:00",
+    "status": "At gate 07:57",
+    "source_ref": "2026-11-27 arrival list[65]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-27&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:57",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "14",
+      "hall": "B",
+      "terminal": "",
+      "stand": "N12"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-28 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-28T09:35:00+08:00",
+    "actual_at": "2026-11-28T09:32:00+08:00",
+    "status": "Dep 09:32",
+    "source_ref": "2026-11-28 departure list[126]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-28&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:32",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "17"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-28 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-28T07:55:00+08:00",
+    "actual_at": "2026-11-28T07:32:00+08:00",
+    "status": "At gate 07:32",
+    "source_ref": "2026-11-28 arrival list[64]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-28&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:32",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "8",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R17"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-29 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-29T09:35:00+08:00",
+    "actual_at": "2026-11-29T09:27:00+08:00",
+    "status": "Dep 09:27",
+    "source_ref": "2026-11-29 departure list[119]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-29&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:27",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "14"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-29 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-29T07:55:00+08:00",
+    "actual_at": "2026-11-29T07:21:00+08:00",
+    "status": "At gate 07:21",
+    "source_ref": "2026-11-29 arrival list[65]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-29&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:21",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "8",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R14"
+    }
+  },
+  {
+    "operation_id": "6E 1708 · 2026-11-30 · Departure",
+    "label": "6E 1708",
+    "event": "Departure",
+    "station": "Hong Kong (HKG)",
+    "destination": "DEL",
+    "scheduled_at": "2026-11-30T09:35:00+08:00",
+    "actual_at": "2026-11-30T09:30:00+08:00",
+    "status": "Dep 09:30",
+    "source_ref": "2026-11-30 departure list[125]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-30&arrival=false&cargo=false&lang=en",
+    "raw": {
+      "time": "09:35",
+      "flight": [
+        {
+          "no": "6E 1708",
+          "airline": "IGO"
+        }
+      ],
+      "status": "Dep 09:30",
+      "statusCode": null,
+      "destination": [
+        "DEL"
+      ],
+      "terminal": "T2",
+      "aisle": "W",
+      "gate": "19"
+    }
+  },
+  {
+    "operation_id": "6E 1707 · 2026-11-30 · Arrival",
+    "label": "6E 1707",
+    "event": "Arrival",
+    "station": "Hong Kong (HKG)",
+    "destination": "HKG",
+    "scheduled_at": "2026-11-30T07:55:00+08:00",
+    "actual_at": "2026-11-30T07:56:00+08:00",
+    "status": "At gate 07:56",
+    "source_ref": "2026-11-30 arrival list[65]",
+    "source_url": "https://www.hongkongairport.com/flightinfo-rest/rest/flights/past?date=2026-11-30&arrival=true&cargo=false&lang=en",
+    "raw": {
+      "time": "07:55",
+      "flight": [
+        {
+          "no": "6E 1707",
+          "airline": "IGO"
+        }
+      ],
+      "status": "At gate 07:56",
+      "statusCode": null,
+      "origin": [
+        "DEL"
+      ],
+      "baggage": "9",
+      "hall": "A",
+      "terminal": "",
+      "stand": "R19"
+    }
+  }
+]

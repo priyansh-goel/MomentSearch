@@ -290,7 +290,8 @@ def delete_video(account_id: str, video_id: str) -> dict:
 
 
 def retrieve(account_id: str, question: str, *, index_id: str | None = None, video_id: str | None = None,
-             limit: int = 10, source_type: str = "retrieve", answer_id: str | None = None) -> dict:
+             limit: int = 10, source_type: str = "retrieve", answer_id: str | None = None,
+             prefer_clips: bool = False) -> dict:
     """Ranked moments plus one `retrievals` usage row."""
     from .engine import retrieve as engine_retrieve
 
@@ -301,11 +302,18 @@ def retrieve(account_id: str, question: str, *, index_id: str | None = None, vid
     limit = max(1, min(limit, 50))
     scopes = search_scopes(account_id, index_id, video_id)
     ledger.require_affordable(account_id, price("retrievals"), what="This search")
+    started = time.perf_counter()
     if len(scopes) == 1:
         acct, idx = scopes[0]
         res = engine_retrieve.retrieve(acct, idx, question, limit=limit, video_id=video_id)
     else:
         res = _fan_out(scopes, question, limit, video_id)
+    if prefer_clips and not index_id and not video_id and len(scopes) == 1:
+        from . import workspaces
+
+        clips = workspaces.native_scene(account_id, question, res["moments"], limit=limit)
+        if clips:
+            res = {**res, "moments": clips, "took_ms": int((time.perf_counter() - started) * 1000)}
     index_id = scopes[0][1] if len(scopes) == 1 else (index_id or default_index(account_id))
     with db.tx() as c:
         row = ledger.record_usage(c, account_id, "retrievals", 1, source_type=source_type,
@@ -385,9 +393,27 @@ def _answer_moments(moments: list[dict], keep: list[int] | None) -> list[dict]:
     return picked[: settings.answer_max_moments]
 
 
+def ask_parent(account_id, answer_id, evidence_id=None):
+    """Resolve the conversation input in the caller's account before metering it."""
+    if not answer_id:
+        if evidence_id:
+            raise BadRequest("Choose a previous answer for this citation.")
+        return None
+    parent = db.one("SELECT question,analysis_json FROM answers WHERE account_id=? AND id=? AND status='done'", (account_id, answer_id))
+    if not parent:
+        raise NotFound("This previous answer is unavailable in the current account.")
+    analysis = json.loads(parent["analysis_json"]) if parent["analysis_json"] else None
+    if evidence_id and evidence_id not in (analysis or {}).get("citations", {}):
+        raise NotFound("This citation is unavailable in the previous answer.")
+    if analysis:
+        analysis.setdefault("search_question", parent["question"])
+    return analysis
+
+
 def ask_events(account_id: str, *, question: str, mode: str = "answer", index_id: str | None = None,
                video_id: str | None = None, limit: int | None = None, keep: list[int] | None = None,
-               from_answer: str | None = None, cancel: threading.Event | None = None) -> Iterator[tuple[str, dict]]:
+               from_answer: str | None = None, parent_answer_id: str | None = None,
+               selected_evidence_id: str | None = None, cancel: threading.Event | None = None) -> Iterator[tuple[str, dict]]:
     """The Ask flow as a stream of (event, data) pairs.
 
     retrieval -> answer.delta* -> answer.done   (or answer.cancelled / answer.error)
@@ -404,36 +430,71 @@ def ask_events(account_id: str, *, question: str, mode: str = "answer", index_id
         need = (price("answers_generated") if mode == "answer" else 0) + (0 if from_answer else price("retrievals"))
         ledger.require_affordable(account_id, need, what="This question" if mode == "answer" else "This search")
 
+        from . import agent, corpus, workspaces
+
         retrieval_usage = None
+        analysis = None
+        # An agency's Ask fans out over its clients' indexes; workspace tools belong to single accounts.
+        planned = account_row(account_id)["kind"] != "agency"
+        previous_turn = ask_parent(account_id, parent_answer_id, selected_evidence_id)
+        scoped_rows = focus = None
+        if index_id or video_id:
+            allowed = {r["id"] for r in db.all_("SELECT id FROM videos WHERE account_id=? AND index_id=?", (account_id, index_id))} if index_id else {video_id}
+            scoped_rows = [r for r in workspaces.evidence_rows(account_id) if r["video_id"] in allowed and (not video_id or r["video_id"] == video_id)]
         if from_answer:
             prev = db.one("SELECT * FROM answers WHERE id=? AND account_id=?", (from_answer, account_id))
             if not prev:
                 raise NotFound(f"No answer {from_answer}")
             moments = json.loads(prev["moments_json"])
             question = question or prev["question"]
+            previous_turn = json.loads(prev["analysis_json"]) if prev["analysis_json"] else None
+            if previous_turn:
+                previous_turn.setdefault("search_question", prev["question"])
+                focus = {eid for n, eid in enumerate(previous_turn["citations"], 1) if keep is None or n in keep}
+                scoped_rows = [r for r in workspaces.evidence_rows(account_id) if r["id"] in focus]
+            else:
+                planned = False
             index_id = prev["index_id"]
             took_ms = 0
         else:
-            res = retrieve(account_id, question, index_id=index_id, video_id=video_id,
-                           limit=limit or (5 if mode == "answer" else 10), source_type="answer", answer_id=answer_id)
+            res = retrieve(account_id, question, index_id=index_id, video_id=video_id, limit=limit or (5 if mode == "answer" else 10),
+                           source_type="answer", answer_id=answer_id, prefer_clips=mode == "clips")
             moments, took_ms, index_id = res["moments"], res["took_ms"], res["index_id"]
             retrieval_usage = res["usage_row"]
-
-        used = _answer_moments(moments, keep) if mode == "answer" else []
+        try:
+            if planned:
+                analysis = agent.respond(account_id, question, moments, previous=previous_turn, selected=selected_evidence_id,
+                                         limit=limit or 5, cancel=cancel, scoped_rows=scoped_rows, focus_ids=focus,
+                                         video_id=video_id, index_id=index_id if scoped_rows is not None and not from_answer else None)
+        except InterruptedError:
+            yield "answer.cancelled", {"answer_id": answer_id, "text": ""}
+            return
+        if planned and analysis is None and not from_answer and scoped_rows is None and mode == "answer":
+            # A plain answer on a workspace reads the reviewed evidence first, as clips mode does.
+            moments = workspaces.native_scene(account_id, question, moments, limit=limit or 5) or moments
+        if analysis:
+            analysis.setdefault("search_question", question)
+            if parent_answer_id and (analysis.get("context_question") or analysis.get("kind") == "action"):
+                analysis["parent_answer_id"] = parent_answer_id
+            moments = corpus.video_moments(analysis)
+            took_ms = int((time.time() - t0) * 1000)
+        used = moments if analysis else _answer_moments(moments, keep) if mode == "answer" else []
         now_acct = ledger.account_now(account_id)
         with db.tx() as c:
             c.execute(
                 "INSERT INTO answers(id, account_id, index_id, question, mode, video_filter, moments_json, kept_json,"
-                " status, retrieval_usage_id, retrieval_ms, created_at, model) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " status, retrieval_usage_id, retrieval_ms, created_at, model, analysis_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (answer_id, account_id, index_id, question, mode, video_id, json.dumps(moments),
                  json.dumps([m["n"] for m in used]), "clips" if mode == "clips" else "streaming",
-                 retrieval_usage["id"] if retrieval_usage else None, took_ms, now_acct, ""),
+                 retrieval_usage["id"] if retrieval_usage else None, took_ms, now_acct, "",
+                 json.dumps(analysis, ensure_ascii=False) if analysis else None),
             )
         yield "retrieval", {
             "answer_id": answer_id,
             "question": question,
             "moments": moments,
             "used": [m["n"] for m in used],
+            **({"analysis": analysis} if analysis else {}),
             "took_ms": took_ms,
             "usage": usage_obj(retrieval_usage, account_id) if retrieval_usage else None,
         }
@@ -443,7 +504,7 @@ def ask_events(account_id: str, *, question: str, mode: str = "answer", index_id
                           (int((time.time() - t0) * 1000), int(credit_remaining_micro(account_id)), answer_id))
             yield "done", {"answer_id": answer_id}
             return
-        if not used:
+        if not used and not analysis:
             with db.tx() as c:
                 c.execute("UPDATE answers SET status='failed', answer_text=? WHERE id=?",
                           ("No matching clips, so there was nothing to answer from.", answer_id))
@@ -454,7 +515,13 @@ def ask_events(account_id: str, *, question: str, mode: str = "answer", index_id
 
         full = ""
         done: dict | None = None
-        for ev in engine_answer.stream_answer(question, used, cancel):
+        if analysis:
+            text = corpus.answer_text(analysis)
+            events = ({"type": "delta", "text": text}, {"type": "done", "text": text, "citations": list(range(1, len(analysis["citations"]) + 1)),
+                      "model": analysis["method"], "first_token_ms": took_ms})
+        else:
+            events = engine_answer.stream_answer(question, used, cancel)
+        for ev in events:
             if cancel.is_set():
                 break
             if ev["type"] == "delta":
@@ -476,13 +543,15 @@ def ask_events(account_id: str, *, question: str, mode: str = "answer", index_id
 
         text = done.get("text") or full
         with db.tx() as c:
-            row = ledger.record_usage(c, account_id, "answers_generated", 1, source_type="answer",
-                                      source_id=answer_id, note=question[:140])
+            row = None
+            if not analysis or analysis.get("kind") != "clarification":
+                row = ledger.record_usage(c, account_id, "answers_generated", 1, source_type="answer",
+                                          source_id=answer_id, note=question[:140])
             credit_after = int(ledger.balance(account_id)["balance_micro"])
             c.execute(
                 "UPDATE answers SET status='done', answer_text=?, cited_json=?, model=?, answer_usage_id=?,"
                 " first_token_ms=?, total_ms=?, credit_after_micro=? WHERE id=?",
-                (text, json.dumps(done.get("citations", [])), done.get("model", ""), row["id"],
+                (text, json.dumps(done.get("citations", [])), done.get("model", ""), row["id"] if row else None,
                  done.get("first_token_ms"), int((time.time() - t0) * 1000), credit_after, answer_id),
             )
         yield "answer.done", {
@@ -492,7 +561,7 @@ def ask_events(account_id: str, *, question: str, mode: str = "answer", index_id
             "model": done.get("model"),
             "first_token_ms": done.get("first_token_ms"),
             "total_ms": int((time.time() - t0) * 1000),
-            "usage": usage_obj(row, account_id),
+            "usage": usage_obj(row, account_id) if row else None,
         }
     finally:
         with _cancels_lock:
@@ -515,6 +584,8 @@ def export_clip(account_id: str, video_id: str, start_s: float, end_s: float, pa
     v = db.one("SELECT * FROM videos WHERE id=?", (video_id,))
     if not v or not _can_read(account_id, v["account_id"]):
         raise NotFound(f"No video {video_id}")
+    if db.scalar("SELECT COUNT(*) FROM workspace_sources WHERE video_id=? AND exportable=0", (video_id,), 0):
+        raise BadRequest("This edition allows source review. Save its citation and edit points in the workspace.")
     if v["status"] != "ready" or not v["media_path"]:
         raise BadRequest("This video isn't ready yet.")
     start_s, end_s = round(float(start_s), 1), round(float(end_s), 1)

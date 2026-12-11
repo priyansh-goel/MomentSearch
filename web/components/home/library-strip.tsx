@@ -5,7 +5,7 @@ import { CircleAlert } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { segmentsOf } from "@/lib/library";
 import { mediaUrl, posterOf } from "@/lib/api";
-import { duration, hoursMinutes, qty } from "@/lib/format";
+import { duration, qty } from "@/lib/format";
 import type { VideoRow } from "@/lib/types";
 import { Thumb } from "@/components/ui/thumb";
 import { Button, cx } from "@/components/ui/ui";
@@ -28,8 +28,6 @@ function stage(v: VideoRow) {
 /** The Creator's footage, as footage: the most recent videos as frames, with the totals that matter. */
 export function LibraryStrip() {
   const { state } = useStore();
-  const ready = state.videos.filter((v) => v.status === "ready");
-  const seconds = ready.reduce((a, v) => a + v.durationS, 0);
   const recent = [...state.videos].sort((a, b) => b.addedAt - a.addedAt).slice(0, 6);
   const active = state.videos.filter((v) => v.status === "queued" || v.status === "downloading" || v.status === "indexing").length;
 

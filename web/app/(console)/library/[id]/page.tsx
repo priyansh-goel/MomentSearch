@@ -279,8 +279,6 @@ function VideoDetail({ video }: { video: VideoRow }) {
                   ["Size", bytes(video.sizeBytes)],
                   ["Added", dateTime(video.addedAt)],
                   ["Indexed", video.readyAt ? dateTime(video.readyAt) : <span className="text-ink-3">Not yet</span>],
-                  ["Job", video.jobId ? <CopyId key="j" value={video.jobId} /> : <span className="text-ink-3">—</span>],
-                  ["Video ID", <CopyId key="v" value={video.id} />],
                 ]}
               />
             </Section>
@@ -289,48 +287,47 @@ function VideoDetail({ video }: { video: VideoRow }) {
                 <KV
                   labelWidth={128}
                   rows={[
+                    ...(video.language ? [["Language", video.language] as [string, string]] : []),
                     ["Segments", <span key="s" className="tnum">{segs} × {SEGMENT_S} seconds</span>],
-                    ["Points", <span key="p" className="tnum">{ready ? segs.toLocaleString("en-US") : "—"} in <span className="font-mono text-[12.5px]">segments</span></span>],
-                    ["Vectors", <span key="vv" className="text-ink-2">moment, speech, and keyword (BM25)</span>],
-                    ["Embedding", "EmbeddingGemma 2"],
-                    ["Transcript", `Whisper large-v3 turbo${video.language ? ` · ${video.language}` : ""}`],
                   ]}
                 />
               </Section>
-              <Section title="Cost" className="mb-0">
-                <KV
-                  labelWidth={128}
-                  rows={[
-                    [
-                      "Indexing",
-                      ready ? (
-                        <span key="i">
-                          <span className="font-medium tnum">{usd(indexCost)}</span>
-                          <span className="text-ink-3 tnum"> · {minutesBilled(video.durationS).toFixed(1)} min × {usd(METER.video_minutes_indexed.priceMicro)}, once</span>
-                        </span>
-                      ) : video.status === "failed" ? (
-                        <span className="text-ink-3">Not charged. Failed videos are free.</span>
-                      ) : (
-                        <span className="text-ink-2">Billed when ready · est. {usd(indexCost)}</span>
-                      ),
-                    ],
-                    [
-                      "Ledger ID",
-                      video.usageId ? (
-                        <span key="u" className="flex min-w-0 items-center gap-2">
-                          <CopyId value={video.usageId} />
-                          <Link href={`/billing/ledger?id=${video.usageId}`} className="shrink-0 text-[12.5px] font-medium text-accent hover:text-accent-hover">
-                            View
-                          </Link>
-                        </span>
-                      ) : (
-                        <span className="text-ink-3">Written when indexing finishes</span>
-                      ),
-                    ],
-                    ["Storage", <span key="st" className="tnum">{usd(storageMonthly, { decimals: 3 })} per month · {(video.sizeBytes / 1e9).toFixed(3)} GB</span>],
-                  ]}
-                />
-              </Section>
+              <div data-tour="video-cost">
+                <Section title="Cost" className="mb-0">
+                  <KV
+                    labelWidth={128}
+                    rows={[
+                      [
+                        "Indexing",
+                        ready ? (
+                          <span key="i">
+                            <span className="font-medium tnum">{usd(indexCost)}</span>
+                            <span className="text-ink-3 tnum"> · {minutesBilled(video.durationS).toFixed(1)} min × {usd(METER.video_minutes_indexed.priceMicro)}, once</span>
+                          </span>
+                        ) : video.status === "failed" ? (
+                          <span className="text-ink-3">Not charged. Failed videos are free.</span>
+                        ) : (
+                          <span className="text-ink-2">Billed when ready · est. {usd(indexCost)}</span>
+                        ),
+                      ],
+                      [
+                        "Ledger ID",
+                        video.usageId ? (
+                          <span key="u" className="flex min-w-0 items-center gap-2">
+                            <CopyId value={video.usageId} />
+                            <Link href={`/billing/ledger?id=${video.usageId}`} className="shrink-0 text-[12.5px] font-medium text-accent hover:text-accent-hover">
+                              View
+                            </Link>
+                          </span>
+                        ) : (
+                          <span className="text-ink-3">Written when indexing finishes</span>
+                        ),
+                      ],
+                      ["Storage", <span key="st" className="tnum">{usd(storageMonthly, { decimals: 3 })} per month · {(video.sizeBytes / 1e9).toFixed(3)} GB</span>],
+                    ]}
+                  />
+                </Section>
+              </div>
             </div>
           </div>
         </div>
@@ -442,7 +439,7 @@ function Transcript({
   }, [selection.start, lines, q]);
 
   return (
-    <aside className="flex max-h-[calc(100vh-150px)] min-h-[520px] flex-col self-start rounded-lg border border-line lg:sticky lg:top-[124px]">
+    <aside data-tour="video-transcript" className="flex max-h-[calc(100vh-150px)] min-h-[520px] flex-col self-start rounded-lg border border-line lg:sticky lg:top-[124px]">
       <div className="border-b border-line px-4 pb-3 pt-3.5">
         <div className="flex items-center justify-between">
           <div className="text-[14px] font-semibold text-ink">Transcript</div>

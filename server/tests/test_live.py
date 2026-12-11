@@ -41,18 +41,18 @@ def test_weak_phone_guesses_are_ignored():
 
 def test_zone_needs_a_real_overlap_and_a_drawn_zone():
     person = det("person", [0.0, 0.0, 0.3, 1.0])
-    assert "zone" not in live.evaluate(rules(), [person], time.time(), {})  # no zone drawn yet
-    r = rules(zone={"zone": [0.25, 0.0, 1.0, 1.0]})
+    assert "zone" not in live.evaluate(rules(zone={"enabled": True}), [person], time.time(), {})  # no zone drawn yet
+    r = rules(zone={"enabled": True, "zone": [0.25, 0.0, 1.0, 1.0]})
     assert "zone" not in live.evaluate(r, [person], time.time(), {})  # a sliver over the line doesn't count
-    r = rules(zone={"zone": [0.1, 0.0, 1.0, 1.0]})
+    r = rules(zone={"enabled": True, "zone": [0.1, 0.0, 1.0, 1.0]})
     assert "zone" in live.evaluate(r, [person], time.time(), {})
 
 
 def test_crowd_counts_people_over_the_limit():
     people = [det("person", [i * 0.2, 0.1, i * 0.2 + 0.15, 0.9]) for i in range(3)]
-    assert "crowd" not in live.evaluate(rules(crowd={"enabled": True, "max": 3}), people, time.time(), {})
+    assert "crowd" not in live.evaluate(rules(), people, time.time(), {})
     assert "crowd" in live.evaluate(rules(crowd={"enabled": True, "max": 2}), people, time.time(), {})
-    assert "crowd" not in live.evaluate(rules(crowd={"max": 2}), people, time.time(), {})  # off until switched on
+    assert "crowd" not in live.evaluate(rules(crowd={"enabled": False, "max": 2}), people, time.time(), {})
 
 
 def test_unattended_fires_after_the_wait():
@@ -66,7 +66,7 @@ def test_unattended_fires_after_the_wait():
 
 
 def test_custom_watch_words_only_match_open_vocab_boxes():
-    r = rules(custom={"prompts": ["Hard Hat", "hard hat", "  ", "safety vest"]})
+    r = rules(custom={"enabled": True, "prompts": ["Hard Hat", "hard hat", "  ", "safety vest"]})
     assert next(x for x in r if x["id"] == "custom")["prompts"] == ["hard hat", "safety vest"]
     out = live.evaluate(r, [det("hard hat", [0.1, 0.1, 0.2, 0.2], 0.5, custom=True)], time.time(), {})
     assert out["custom"]["detail"] == "hard hat"
@@ -247,10 +247,38 @@ def test_an_account_has_five_cameras_at_most(fake, monkeypatch):
             client.post(f"/v1/live/sessions/{m['id']}/stop", headers=h)
 
 
-def test_a_crowd_is_not_an_alert_until_its_turned_on():
-    # An audience scanning the code is a crowd; "Too many people" only fires once someone switches it on.
-    assert not next(r for r in live.default_rules() if r["id"] == "crowd")["enabled"]
-    assert all(next(r for r in live.default_rules() if r["id"] == i)["enabled"] for i in ("phone", "drink", "bag", "blade"))
+def test_a_sample_feed_plays_a_clip_like_any_camera(fake, monkeypatch):
+    from momentsearch import live_samples
+    from momentsearch.api.deps import console_token
+
+    assert len(live_samples.clips()) >= 4
+    aid = make_account()
+    h = {"Authorization": f"Bearer {console_token(aid)}"}
+
+    def wait(ok, s=10.0):
+        end = time.time() + s
+        while time.time() < end and not ok():
+            time.sleep(0.05)
+        return ok()
+
+    with _client_for(monkeypatch) as client:
+        assert client.get("/v1/live/join", headers=h).json()["samples"] == len(live_samples.clips())
+        a = client.post("/v1/live/sample", headers=h).json()
+        b = client.post("/v1/live/sample", headers=h).json()
+        assert a["source"] == "sample" and [a["name"], b["name"]] == ["Camera 1", "Camera 2"]
+        assert live_samples._playing[a["id"]] != live_samples._playing[b["id"]]  # each click shows a new clip
+        assert wait(lambda: live.get(a["id"]).camera_connected())  # frames are arriving, like a phone's
+        more = [client.post("/v1/live/sample", headers=h).status_code for _ in range(4)]
+        assert more == [200, 200, 200, 409]  # samples count toward the 5-camera cap
+        ids = [s.id for s in live.live_for(aid)]
+        for sid in ids:
+            client.post(f"/v1/live/sessions/{sid}/stop", headers=h)
+        assert wait(lambda: not any(sid in live_samples._playing for sid in ids))  # removing one stops its clip
+
+
+def test_default_enabled_alert_rules():
+    enabled = {rule["id"] for rule in live.default_rules() if rule["enabled"]}
+    assert enabled == {"phone", "drink", "bag", "crowd", "blade"}
 
 
 def test_a_phone_joins_by_qr_and_gets_its_own_feed_back(fake, monkeypatch):

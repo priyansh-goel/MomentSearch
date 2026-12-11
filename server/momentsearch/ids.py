@@ -25,11 +25,6 @@ def new_id(prefix: str) -> str:
     return f"{prefix}_{ulid()}"
 
 
-def short_id(prefix: str, n: int = 14) -> str:
-    alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    return f"{prefix}_" + "".join(secrets.choice(alphabet) for _ in range(n))
-
-
 def stable_hash(*parts: object, n: int = 20) -> str:
     h = hashlib.sha256("|".join(str(p) for p in parts).encode()).hexdigest()
     return h[:n]

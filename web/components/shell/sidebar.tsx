@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { companies, companyForPreset } from "@/lib/company-workspaces";
+import { setTour } from "@/lib/tour-state";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -9,8 +11,10 @@ import {
   Check,
   ChevronsUpDown,
   Clapperboard,
-  Code2,
+  Compass,
   House,
+  Menu,
+  X,
   MessageSquareText,
   Receipt,
   Scissors,
@@ -26,11 +30,23 @@ type NavItem = { href: string; label: string; icon: React.ReactNode; match?: (p:
 export function Sidebar() {
   const { state } = useStore();
   const pathname = usePathname();
+  const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const close = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setMobileOpen(false); toggle.current?.focus(); }
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [mobileOpen]);
   const agency = state.account.kind === "agency";
   const indexing = state.videos.filter((v) => v.status === "queued" || v.status === "downloading" || v.status === "indexing").length;
   const liveNow = state.liveSessions ?? [];
   const liveAlerts = liveNow.reduce((n, s) => n + s.openIncidents, 0);
 
+  const workspace = companyForPreset(state.preset);
   const items: NavItem[] = [
     { href: "/", label: "Home", icon: <House size={16} />, match: (p) => p === "/" },
     { href: "/ask", label: "Ask", icon: <MessageSquareText size={16} /> },
@@ -39,18 +55,18 @@ export function Sidebar() {
     { href: "/live", label: "Live", icon: <Cctv size={16} /> },
     ...(agency ? [{ href: "/clients", label: "Clients", icon: <Users size={16} /> }] : []),
     { href: "/billing", label: "Billing", icon: <Receipt size={16} /> },
-    {
-      href: "/developers",
-      label: "Developers",
-      icon: <Code2 size={16} />,
-      match: (p) => p.startsWith("/developers"),
-    },
   ];
 
   const isActive = (it: NavItem) => (it.match ? it.match(pathname) : pathname === it.href || pathname.startsWith(it.href + "/"));
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 flex w-[232px] flex-col border-r border-line bg-white">
+    <>
+    {pathname === "/ask" && <button ref={toggle} type="button" className="ask-mobile-menu" aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+      aria-controls="console-sidebar" aria-expanded={mobileOpen} onClick={() => setMobileOpen(v => !v)}>
+      {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+    </button>}
+    {pathname === "/ask" && mobileOpen && <button className="ask-mobile-backdrop" aria-label="Dismiss navigation" onClick={() => { setMobileOpen(false); toggle.current?.focus(); }} />}
+    <aside id="console-sidebar" data-mobile-open={mobileOpen && pathname === "/ask"} className="fixed inset-y-0 left-0 z-40 flex w-[232px] flex-col border-r border-line bg-white">
       <AccountSwitcher />
       <nav className="thin-scroll flex-1 overflow-y-auto px-3 pt-2">
         {items.map((it) => {
@@ -59,6 +75,8 @@ export function Sidebar() {
             <div key={it.href}>
               <Link
                 href={it.href}
+                onClick={() => setMobileOpen(false)}
+                data-tour={`nav-${it.label.toLowerCase()}`}
                 className={cx(
                   "mb-px flex h-8 items-center gap-2.5 rounded-md px-2 text-[14px] font-medium transition-colors",
                   active && !it.children ? "bg-accent-tint text-accent-ink" : active ? "text-accent-ink" : "text-ink-2 hover:bg-wash hover:text-ink",
@@ -103,6 +121,27 @@ export function Sidebar() {
         })}
       </nav>
       <div className="px-3 pb-4">
+        {(workspace || state.preset === "reviewer") && (
+          <button
+            type="button"
+            data-testid="sidebar-guided-demo"
+            className="flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-[14px] font-medium text-ink-2 hover:bg-wash hover:text-ink"
+            onClick={() => {
+              setTour({ accountId: state.account.id, kind: workspace ? "company" : "product", step: 0, spot: 0 });
+              router.push("/");
+            }}
+          >
+            <Compass size={16} className="text-ink-3" />
+            Guided demo
+          </button>
+        )}
+        <Link
+          href="/demo"
+          className="flex h-8 items-center gap-2.5 rounded-md px-2 text-[14px] font-medium text-ink-2 hover:bg-wash hover:text-ink"
+        >
+          <Building2 size={16} className="text-ink-3" />
+          Company workspaces
+        </Link>
         <Link
           href="/settings"
           className={cx(
@@ -115,6 +154,7 @@ export function Sidebar() {
         </Link>
       </div>
     </aside>
+    </>
   );
 }
 
@@ -146,10 +186,8 @@ function AccountSwitcher() {
   const colorOf = (a: { kind: string; preset?: string | null }) =>
     a.kind === "agency" ? "#7a3fb0" : a.kind === "business" ? "#8a6200" : a.preset === "demo" ? "#1f6f5c" : "#5546ff";
 
-  // The staged demo accounts first, then any other top-level account, never an agency's client accounts.
-  const list = [...accounts.filter((a) => a.preset && a.preset !== "fresh"), ...accounts.filter((a) => (!a.preset || a.preset === "fresh") && !a.parent)]
-    .filter((a, i, all) => all.findIndex((x) => x.id === a.id) === i)
-    .slice(0, 8);
+  const list = companies.flatMap(company => accounts.filter(a => a.preset === company.preset));
+  if (!state.account.isDemo) list.push(...accounts.filter(a => !a.demo && !a.preset && !a.parent));
   if (!list.some((a) => a.id === state.account.id)) list.push({ id: state.account.id, name: state.account.name, kind: state.account.kind, demo: !!state.account.isDemo, preset: state.preset });
 
   const pick = async (a: (typeof list)[number]) => {

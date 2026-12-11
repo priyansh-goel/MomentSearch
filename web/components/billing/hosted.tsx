@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, FlaskConical } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { errorMessage } from "@/lib/store";
 import { Button, Spinner, cx } from "@/components/ui/ui";
 
@@ -25,15 +25,6 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
       <ChevronLeft size={16} className="text-ink-3 transition-transform group-hover:-translate-x-0.5" />
       {children}
     </Link>
-  );
-}
-
-export function TestNote({ children, className }: { children?: ReactNode; className?: string }) {
-  return (
-    <div className={cx("flex items-start gap-2 text-[12.5px] leading-[18px] text-ink-3", className)}>
-      <FlaskConical size={14} className="mt-0.5 shrink-0" />
-      <span>{children ?? "Test payment, no real charge."}</span>
-    </div>
   );
 }
 

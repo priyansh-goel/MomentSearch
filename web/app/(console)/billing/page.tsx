@@ -1,14 +1,13 @@
 "use client";
 
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, ChevronRight, CreditCard, FastForward } from "lucide-react";
 import { METER, type MeterKey } from "@/lib/meters";
 import { useStore, useStripeSync } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
 import { ago, dateShort, dateTime, qty, usd, usdCents } from "@/lib/format";
-import { Badge, Button, CopyId, KV, MeterDot, Segmented, StripeTag, cx } from "@/components/ui/ui";
+import { Badge, Button, CopyId, KV, MeterDot, Segmented, cx } from "@/components/ui/ui";
 import { BillingHeader } from "@/components/billing/billing-header";
 import { BurndownChart } from "@/components/billing/burndown-chart";
 import { MeterDrawer } from "@/components/billing/meter-drawer";
@@ -47,7 +46,6 @@ function Overview() {
           <PaymentMethod />
           <CreditGrants />
           <TestClock onFastForward={() => setFf(true)} />
-          <StripeObjects />
         </aside>
       </div>
       <MeterDrawer meter={meter} onClose={() => setMeter(null)} />
@@ -140,22 +138,8 @@ function UpcomingInvoice({ onOpen }: { onOpen: (m: MeterKey) => void }) {
   const events = periodRows.length;
 
   return (
-    <section className="mb-10">
-      <Head
-        title="Upcoming invoice"
-        tag={
-          <StripeTag
-            tip={
-              <>
-                Stripe drafts this invoice from the meter totals and applies your credit first. The numbers come from{" "}
-                <span className="font-mono text-[11.5px] text-ink">invoices.create_preview</span>.
-              </>
-            }
-          >
-            Invoicing
-          </StripeTag>
-        }
-      />
+    <section className="mb-10" data-tour="billing-invoice">
+      <Head title="Upcoming invoice" />
       <div className="rounded-lg border border-line">
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
           <span className="flex items-center gap-2 text-[14px] font-semibold text-ink">
@@ -214,16 +198,6 @@ function UpcomingInvoice({ onOpen }: { onOpen: (m: MeterKey) => void }) {
 
         <div className="flex items-center justify-between gap-4 rounded-b-lg border-t border-line bg-wash/60 px-5 py-2.5 text-[12.5px]">
           <span className="flex min-w-0 items-center gap-2.5">
-            <StripeTag
-              tip={
-                <>
-                  Every billable action writes one ledger row, then sends it as a meter event with the row ID as the idempotency key, so a retry is never billed twice.
-                  {state.pricesFetchedAt ? ` Prices were read from Stripe ${ago(state.pricesFetchedAt, realNow)}.` : ""} Click a line for its meter and price IDs.
-                </>
-              }
-            >
-              Meters
-            </StripeTag>
             <SyncSummary events={events} />
           </span>
           <span className="flex shrink-0 items-center gap-3 text-ink-3">
@@ -325,12 +299,11 @@ function Trends() {
 
 /* ---------------- Side column ---------------- */
 
-function Head({ title, tag, right }: { title: string; tag?: ReactNode; right?: ReactNode }) {
+function Head({ title, right }: { title: string; right?: ReactNode }) {
   return (
     <div className="mb-3 flex min-h-[26px] items-center justify-between gap-3">
       <span className="flex items-center gap-2.5">
         <h2 className="text-[15px] font-semibold leading-[22px] text-ink">{title}</h2>
-        {tag}
       </span>
       {typeof right === "string" ? <span className="text-[12.5px] text-ink-3">{right}</span> : right}
     </div>
@@ -349,14 +322,7 @@ function PaymentMethod() {
   const hasCard = state.account.hasCard && !!card;
   return (
     <section>
-      <Head
-        title="Payment"
-        tag={
-          <StripeTag align="right" tip="Cards are saved through Stripe Checkout and changed or removed in the Stripe customer portal.">
-            Checkout
-          </StripeTag>
-        }
-      />
+      <Head title="Payment" />
       <div className="flex items-center gap-3 border-y border-line py-3">
         {hasCard ? (
           <span className="flex h-7 w-10 shrink-0 items-center justify-center rounded border border-line bg-white text-[10.5px] font-bold italic text-[#1a1f71]">{card!.brand.toUpperCase().slice(0, 4)}</span>
@@ -392,15 +358,8 @@ function CreditGrants() {
   const grants = [...state.grants].sort((a, b) => b.createdAt - a.createdAt);
   const shown = all ? grants : grants.slice(0, 3);
   return (
-    <section>
-      <Head
-        title="Credit grants"
-        tag={
-          <StripeTag align="right" tip="Each grant is a Stripe credit grant. Grants pay for metered usage before anything is invoiced, and they don't expire.">
-            Billing credits
-          </StripeTag>
-        }
-      />
+    <section data-tour="billing-credits">
+      <Head title="Credit grants" />
       <div className="divide-y divide-line border-y border-line">
         {shown.map((g) => (
           <div key={g.id} className="py-2.5">
@@ -445,15 +404,8 @@ function TestClock({ onFastForward }: { onFastForward: () => void }) {
   const sync = useStripeSync();
   const simNow = (sync.now || Date.now()) + state.account.clockOffsetMs;
   return (
-    <section>
-      <Head
-        title="Test clock"
-        tag={
-          <StripeTag align="right" tip="This customer lives on a Stripe test clock, so you can close the month on demand and watch the invoice finalize.">
-            Test clocks
-          </StripeTag>
-        }
-      />
+    <section data-tour="billing-clock">
+      <Head title="Test clock" />
       <div className="border-y border-line">
         <KV
           labelWidth={92}
@@ -466,33 +418,6 @@ function TestClock({ onFastForward }: { onFastForward: () => void }) {
       <Button className="mt-3 w-full" icon={<FastForward size={14} />} loading={ffRunning} onClick={onFastForward} disabled={!state.account.testClockId}>
         {ffRunning ? "Advancing the clock" : "Fast-forward to month end"}
       </Button>
-    </section>
-  );
-}
-
-function StripeObjects() {
-  const { state } = useStore();
-  const { customerId, subscriptionId, testClockId } = state.account;
-  const id = (v: string | null | undefined, k: string) => (v ? <CopyId key={k} value={v} className="text-[12px]" /> : <span key={k} className="text-ink-3">None</span>);
-  return (
-    <section>
-      <Head title="Stripe objects" />
-      <div className="border-y border-line">
-        <KV
-          labelWidth={92}
-          rows={[
-            ["Customer", id(customerId, "c")],
-            ["Subscription", id(subscriptionId, "s")],
-            ["Test clock", id(testClockId, "t")],
-            [
-              "Webhooks",
-              <Link key="w" href="/billing/events" className="text-accent hover:text-accent-ink">
-                {state.events.length} {state.events.length === 1 ? "event" : "events"} received
-              </Link>,
-            ],
-          ]}
-        />
-      </div>
     </section>
   );
 }

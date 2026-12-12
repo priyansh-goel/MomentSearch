@@ -1,0 +1,90 @@
+[
+  {
+    "start": 7, "chapter": "Example factory handover · Live sample feeds",
+    "clip": "live", "file": "clips/live.mp4", "from": 11.7, "rate": 0.8, "zoom": 1.09, "origin": "65% 53%",
+    "captions": [
+      {"at": 0, "text": "Bengaluru signs off. *You take over in London.*", "sub": "You’re the incoming shift lead for a plant with three camera feeds."}
+    ]
+  },
+  {
+    "start": 14, "chapter": "The open question",
+    "clip": "live", "file": "clips/live.mp4", "from": 13.5, "rate": 0.91, "zoom": 1.71, "origin": "43% 64%",
+    "captions": [
+      {"at": 0, "text": "The prototype bench *has a no-phone rule.*", "sub": "There’s a phone alert. Before you call the floor lead, what did the camera see?"}
+    ]
+  },
+  {
+    "start": 21.4, "chapter": "Camera 1 · Saved alert",
+    "clip": "live-search-alert", "zoom": 1.12, "origin": "53% 56%",
+    "captions": [
+      {"at": 0, "text": "Open the alert from *18:11 in Bengaluru.*", "sub": "That’s 12:41 in London. Both shifts can review the same event."},
+      {"at": 4.8, "text": "*Six seconds* triggered the alert.", "sub": "The saved recording keeps 20 seconds of context."}
+    ]
+  },
+  {
+    "start": 30.6, "chapter": "Ask the saved recording",
+    "clip": "live-search-query", "rate": 1.01, "zoom": 1.17, "origin": "37% 38%",
+    "captions": [
+      {"at": 0, "text": "“When was someone *holding a phone at the desk?*”"}
+    ]
+  },
+  {
+    "start": 36.7, "chapter": "Follow the citation",
+    "clip": "live-search-result", "rate": 1.06, "zoom": 1.22, "origin": "62% 60%",
+    "captions": [
+      {"at": 0, "text": "The answer points to *the person at the desk.*"},
+      {"at": 3.35, "text": "Open the timestamp *to check for yourself.*"}
+    ]
+  },
+  {
+    "start": 44.3, "chapter": "Original recording · Camera 1",
+    "clip": "source-replay", "file": "clips/film/camera-1-handover.mp4", "sourceFootage": true, "from": 0.4, "zoom": 1.25, "origin": "50% 54%",
+    "captions": [
+      {"at": 0, "text": "*There’s the phone,* in his hand beside the laptop.", "sub": "That answers what happened. The floor lead can confirm whether it was allowed."}
+    ]
+  },
+  {
+    "start": 51.8, "chapter": "The cost of this investigation · Stripe test billing",
+    "clip": "live-search-receipt", "from": 0.35, "rate": 1, "zoom": 1.17, "origin": "71% 63%",
+    "captions": [
+      {"at": 0, "text": "What did that check *cost the plant?*"},
+      {"at": 3.25, "text": "*2.2¢* to answer the phone question.", "sub": "$0.002 to find the footage + $0.020 to generate the answer."},
+      {"at": 8.55, "text": "The receipt opens *the matching Stripe event.*", "sub": "Finance can trace this charge back to the exact question."}
+    ]
+  },
+  {
+    "start": 65.6, "chapter": "Budget the next shift · USD",
+    "clip": "meter", "zoom": 1.16, "origin": "76% 71%",
+    "captions": [
+      {"at": 0, "text": "Watch time costs *one cent per camera-minute.*", "sub": "Three cameras for an eight-hour shift would cost $14.40 before questions."}
+    ]
+  },
+  {
+    "start": 71.8, "chapter": "Reconcile Camera 1 · Stripe meter",
+    "clip": "live-meter-ledger", "from": 9.6, "rate": 0.73, "zoom": 1.18, "origin": "93% 49%",
+    "captions": [
+      {"at": 0, "text": "Camera 1’s final *30 seconds cost half a cent.*", "sub": "The ledger shows that Stripe counted the half-minute."}
+    ]
+  },
+  {
+    "start": 78, "chapter": "Reconcile the period · Stripe test invoice",
+    "clip": "live-meter-ledger", "from": 17.3, "rate": 0.43, "zoom": 1.16, "origin": "69% 69%",
+    "captions": [
+      {"at": 0, "text": "The draft invoice lists *watch time separately.*", "sub": "62.1 camera-minutes cost $0.62. Credits cover this period’s $4.03 subtotal."}
+    ]
+  },
+  {
+    "start": 84.5, "chapter": "The saved shift handover",
+    "clip": "story-phone-brief", "from": 0.65, "rate": 0.9, "zoom": 1.78, "origin": "31% 48%",
+    "captions": [
+      {"at": 0, "text": "The handover keeps *the Camera 1 clip.*", "sub": "The “Phone in view” entry asks the incoming team to check the workstation rule."}
+    ]
+  },
+  {
+    "start": 90.5, "chapter": "The saved shift handover · Cited evidence",
+    "clip": "story-phone-evidence", "sourceFootage": true, "from": 0.15,
+    "captions": [
+      {"at": 0, "text": "You can follow up on *this exact moment.*", "sub": "Camera 1 · Phone at the desk · 18:11 Bengaluru / 12:41 London"}
+    ]
+  }
+]

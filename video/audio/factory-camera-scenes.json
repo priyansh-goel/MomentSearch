@@ -1,0 +1,141 @@
+[
+  {
+    "start": 0, "chapter": "MomentSearch Live · Factory use cases · Sample feed",
+    "clip": "live", "file": "clips/live.mp4", "from": 13.5, "rate": 0.84, "zoom": 1.72, "origin": "43% 64%",
+    "captions": [
+      {"at": 0, "text": "A phone is out. *Does this station allow it?*", "sub": "A factory shift lead can replay the alert and check the station’s policy."}
+    ]
+  },
+  {
+    "start": 5.8, "chapter": "Factory floor · Camera setup",
+    "clip": "live", "file": "clips/live.mp4", "from": 0.4, "rate": 1.39, "zoom": 1.03,
+    "captions": [
+      {"at": 0, "text": "Scan the code to *use a phone as a camera.*"},
+      {"at": 3.4, "text": "A shift lead can *watch several stations.*", "sub": "Three sample feeds show the rules running side by side."}
+    ]
+  },
+  {
+    "start": 15, "chapter": "Prototype assembly · Example",
+    "clip": "live", "file": "clips/live.mp4", "from": 14.1, "zoom": 1.42, "origin": "39% 58%",
+    "captions": [
+      {"at": 0, "text": "Was a phone used *at a restricted bench?*", "sub": "A supervisor can check the red alert before following up."}
+    ]
+  },
+  {
+    "start": 19.5, "chapter": "Packaging quality · Example",
+    "clip": "live", "file": "clips/live.mp4", "from": 18.4, "zoom": 2.03, "origin": "100% 39%",
+    "captions": [
+      {"at": 0, "text": "Is a cup *inside a no-drinks area?*", "sub": "A packaging supervisor can check where the drink was spotted."}
+    ]
+  },
+  {
+    "start": 24, "chapter": "Workshop review · Search the recording",
+    "clip": "apex-result", "rate": 1.0, "zoom": 1.35, "origin": "59% 69%",
+    "captions": [
+      {"at": 0, "text": "“Show me when a cup was *beside the drawings.*”"}
+    ]
+  },
+  {
+    "start": 27.9, "chapter": "Workshop review · Play the evidence",
+    "clip": "apex-play", "from": 0.55, "zoom": 1.55, "origin": "64% 66%",
+    "captions": [
+      {"at": 0, "text": "There’s the cup, *right beside the plans.*", "sub": "The lead can decide whether the workbench needs attention."}
+    ]
+  },
+  {
+    "start": 32, "chapter": "Cross-site handover · Example",
+    "clip": "live-search-alert", "zoom": 1.12, "origin": "53% 56%",
+    "captions": [
+      {"at": 0, "text": "Bengaluru hands the phone alert *to London.*", "sub": "Same moment · 18:11 in India / 12:41 in the UK"},
+      {"at": 4.6, "text": "London can *reopen the original clip.*", "sub": "The six-second alert comes with 20 seconds of footage."}
+    ]
+  },
+  {
+    "start": 41, "chapter": "Cross-site handover · Ask the footage",
+    "clip": "live-search-query", "rate": 1.02, "zoom": 1.15, "origin": "37% 38%",
+    "captions": [
+      {"at": 0, "text": "“When was someone *holding a phone at the desk?*”"}
+    ]
+  },
+  {
+    "start": 47, "chapter": "Cross-site handover · Verify the alert",
+    "clip": "live-search-result", "rate": 1.03, "zoom": 1.26, "origin": "63% 58%",
+    "captions": [
+      {"at": 0, "text": "The answer points *to a timestamp.*"},
+      {"at": 3.25, "text": "The incoming lead sees *what happened.*", "sub": "Open the citation and watch the phone in the operator’s hand."}
+    ]
+  },
+  {
+    "start": 57, "chapter": "Tool safety · Review before escalation",
+    "clip": "handover", "zoom": 1.13, "origin": "56% 55%",
+    "captions": [
+      {"at": 0, "text": "“Possible scissors.” *Should the lead escalate?*", "sub": "The shift brief links to the camera that raised the alert."}
+    ]
+  },
+  {
+    "start": 62.4, "chapter": "Tool safety · Review before escalation",
+    "clip": "handover-play", "from": 4.35, "rate": 0.4, "zoom": 1.28, "origin": "70% 57%",
+    "captions": [
+      {"at": 0, "text": "The blue object is *a hand gripper.*", "sub": "The reviewer can rule out scissors before raising an incident."}
+    ]
+  },
+  {
+    "start": 67.3, "chapter": "Tool safety · Shift handover",
+    "clip": "brief", "from": 2.6, "zoom": 1.1, "origin": "54% 65%",
+    "captions": [
+      {"at": 0, "text": "Save the brief *for the next shift.*"}
+    ]
+  },
+  {
+    "start": 70, "chapter": "Plant operations · Budget a shift",
+    "clip": "meter", "zoom": 1.16, "origin": "76% 71%",
+    "captions": [
+      {"at": 0, "text": "*$14.40* to watch three stations for eight hours.", "sub": "Example budget · 3 cameras × 480 minutes × $0.01 USD, before searches.", "stripe": "Billing · Test mode"}
+    ]
+  },
+  {
+    "start": 76, "chapter": "Plant operations · Reconcile watch time",
+    "clip": "live-meter-ledger", "from": 0.8, "rate": 0.91, "zoom": 1.16, "origin": "93% 51%",
+    "captions": [
+      {"at": 0, "text": "Which camera *ran up the bill?*", "sub": "The ledger traces this $0.01 minute to Camera 3."},
+      {"at": 4.2, "text": "Stripe counted *that minute* on its meter."}
+    ]
+  },
+  {
+    "start": 84, "chapter": "Plant operations · Reconcile watch time",
+    "clip": "live-meter-ledger", "from": 9.28, "rate": 0.83, "zoom": 1.18, "origin": "93% 49%",
+    "captions": [
+      {"at": 0, "text": "Camera 1 stopped *mid-minute.*", "sub": "The ledger records half a minute for half a cent."}
+    ]
+  },
+  {
+    "start": 90, "chapter": "Plant operations · Investigation costs",
+    "clip": "live-search-receipt", "from": 0.25, "rate": 0.94, "zoom": 1.17, "origin": "64% 65%",
+    "captions": [
+      {"at": 0, "text": "What did the *phone investigation* cost?"},
+      {"at": 3.1, "text": "*2.2¢* for the supervisor’s question.", "sub": "$0.002 to retrieve the clip + $0.020 to generate the answer.", "stripe": "Usage receipt"}
+    ]
+  },
+  {
+    "start": 98, "chapter": "Plant operations · Investigation costs",
+    "clip": "live-search-receipt", "from": 8.6, "rate": 0.81, "zoom": 1.16, "origin": "93% 53%",
+    "captions": [
+      {"at": 0, "text": "Finance can trace the charge *to that question.*", "sub": "The event shows when MomentSearch reported the search to Stripe."}
+    ]
+  },
+  {
+    "start": 105, "chapter": "Plant operations · Draft invoice",
+    "clip": "live-meter-ledger", "from": 15.9, "rate": 0.58, "zoom": 1.18, "origin": "70% 68%",
+    "captions": [
+      {"at": 0, "text": "*62.1 camera-minutes* cost $0.62 on this draft."},
+      {"at": 3.65, "text": "Credits cover the $4.03 subtotal. *$0 due.*", "stripe": "Test invoice"}
+    ]
+  },
+  {
+    "start": 112, "chapter": "MomentSearch Live · Factory shift handover",
+    "clip": "live-search-result", "from": 3.55, "zoom": 1.32, "origin": "68% 57%",
+    "captions": [
+      {"at": 0, "text": "Give the next crew *the moment they need.*", "sub": "A supervisor at another plant can open the clip and decide what to do."}
+    ]
+  }
+]

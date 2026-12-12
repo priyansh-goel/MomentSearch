@@ -1,0 +1,41 @@
+{
+  "captions": [
+    {"at":9.2,"label":"Workplace cameras · Sample processed live","title":"Connect your workplace cameras and turn on *phone-use alerts.*"},
+    {"at":13.2,"label":"Workplace cameras · Sample processed live","title":"When a camera spots someone *holding a phone* during work hours,","sub":"MomentSearch notifies your team and saves the clip."},
+    {"at":20,"label":"Review Studio · Saved camera alert","title":"*Has this happened before?*"},
+    {"at":23.5,"label":"Review Studio · From alert to archive","title":"Open the alert and select *Find moments like this*","sub":"to search footage your team already has."},
+    {"at":34,"label":"Review Studio · Search across videos","title":"“Someone *holding a phone.*”"},
+    {"at":39.2,"label":"Review Studio · Search results","title":"*Five matching moments.*"},
+    {"at":44.6,"label":"Review Studio · Original recording","title":"Open one and the original recording plays *at the exact second.*"},
+    {"at":51,"label":"Review Studio · Two sources","title":"The first clip came from *a live camera.*"},
+    {"at":55.3,"label":"Review Studio · Two sources","title":"This one was already *in the library.*","sub":"One search connects them."},
+    {"at":63,"label":"OTTplay · Media library","title":"You can start with *a brief,* too."},
+    {"at":66.5,"label":"OTTplay · Media library","title":"“Find dance scenes for an *International Dance Day* montage.”"},
+    {"at":73.8,"label":"OTTplay · Ranked scenes","title":"*Ten recordings* come back with the exact seconds to use."},
+    {"at":80,"label":"OTTplay · Preview selections","title":"*Compare two takes* for the edit."},
+    {"at":84.5,"label":"OTTplay · Edit note","title":"Choose a take. *Save your note.*"},
+    {"at":90,"label":"OTTplay · Saved selection","title":"Reopen the selection *at the same moment.*"},
+    {"at":95,"label":"Review Studio · Search receipt · Test workspace","title":"Teams pay for *what they use.*"},
+    {"at":98,"label":"Review Studio · Search receipt · Test workspace","title":"A search receipt shows *the cost of finding a moment.*","sub":"This search used one retrieval at $0.002."},
+    {"at":102.5,"label":"Camera usage · Earlier Stripe test event · USD","title":"Stripe meters the minutes *a live camera is watched.*","sub":"One camera-minute at $0.01 appears in the meter summary."},
+    {"at":109,"label":"Live alerts and library search","title":"The team handling an alert and the editor building a montage","sub":"both get back to the original footage."}
+  ],
+  "shots": [
+    {"at":9.2,"clip":"platform-phone-signal","from":4.9,"rate":1},
+    {"at":11.4,"clip":"platform-phone-rule","from":2.8,"rate":1},
+    {"at":14.4,"clip":"platform-phone-signal","from":5.15,"rate":1},
+    {"at":20,"clip":"platform-bridge-continuous","from":0,"rate":0.94},
+    {"at":51,"clip":"compare","from":0,"rate":1},
+    {"at":63,"clip":"platform-dance-brief","from":0,"rate":0.91},
+    {"at":70.8,"clip":"platform-dance-results","from":0,"rate":1},
+    {"at":75.2,"clip":"platform-dance-first","from":0,"rate":1},
+    {"at":80.2,"clip":"platform-dance-second","from":0.65,"rate":1},
+    {"at":85.6,"clip":"platform-dance-save","from":1,"rate":1},
+    {"at":90,"clip":"platform-dance-reopen","from":1.25,"rate":1},
+    {"at":95,"clip":"platform-bridge-receipt","from":0.4,"rate":1},
+    {"at":102.5,"clip":"zero-proof-meter","from":5.8,"rate":1},
+    {"at":109,"clip":"compare-end","from":0,"rate":1}
+  ],
+  "chapters":[[0,"The moment you need"],[2.7,"MomentSearch"],[5.8,"From source to cited answer"],[9.2,"Connect cameras and get notified"],[20,"Find moments like this"],[34,"Search the existing library"],[51,"Compare the live moment with library footage"],[63,"Find scenes for a montage"],[80,"Preview and save a take"],[95,"How usage is billed"],[109,"Back to the original footage"],[116,"MomentSearch"]],
+  "cues":[]
+}

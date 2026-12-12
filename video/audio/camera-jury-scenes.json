@@ -1,0 +1,116 @@
+[
+  {
+    "start": 0, "chapter": "MomentSearch · Live", "clip": "live", "file": "clips/live.mp4",
+    "from": 13.5, "rate": 0.84, "zoom": 1.72, "origin": "43% 64%",
+    "captions": [
+      {"at": 0, "text": "Camera 1 spotted *a phone in his hand.*", "sub": "MomentSearch turns a live camera alert into footage you can search."}
+    ]
+  },
+  {
+    "start": 5.8, "chapter": "Connect a camera", "clip": "live", "file": "clips/live.mp4",
+    "from": 0.4, "rate": 1.39, "zoom": 1.03,
+    "captions": [
+      {"at": 0, "text": "Scan the code to *connect a phone as a camera.*"},
+      {"at": 3.4, "text": "Watch *three sample cameras* join the wall.", "sub": "Each feed runs through the workspace’s alert rules."}
+    ]
+  },
+  {
+    "start": 15, "chapter": "Live detection", "clip": "live", "file": "clips/live.mp4",
+    "from": 14.1, "zoom": 1.2, "origin": "68% 56%",
+    "captions": [
+      {"at": 0, "text": "Red marks *phone use* on Camera 1."},
+      {"at": 3.8, "text": "Amber marks *a drink* on Camera 2.", "sub": "Both rules run while the feeds are playing."}
+    ]
+  },
+  {
+    "start": 24, "chapter": "Alert log", "clip": "live", "file": "clips/live.mp4",
+    "from": 46.95, "zoom": 1.16, "origin": "48% 63%",
+    "captions": [
+      {"at": 0, "text": "Each alert records *which camera, when and why.*"},
+      {"at": 4.45, "text": "Open a row to *replay what triggered it.*"}
+    ]
+  },
+  {
+    "start": 32, "chapter": "Across shifts", "clip": "live-search-alert", "zoom": 1.12, "origin": "53% 56%",
+    "captions": [
+      {"at": 0, "text": "One saved alert. *Two local times.*", "sub": "Example shift handoff · 18:11 Bengaluru / 12:41 London"},
+      {"at": 4.6, "text": "Six seconds of phone use. *20 seconds of context.*", "sub": "Open the saved Camera 1 recording in the library."}
+    ]
+  },
+  {
+    "start": 41, "chapter": "Ask the camera", "clip": "live-search-query", "rate": 1.02, "zoom": 1.15, "origin": "37% 38%",
+    "captions": [
+      {"at": 0, "text": "“When was someone *holding a phone at the desk?*”", "sub": "The question searches the recording attached to this alert."}
+    ]
+  },
+  {
+    "start": 47, "chapter": "Check the answer", "clip": "live-search-result", "rate": 1.03, "zoom": 1.18, "origin": "55% 56%",
+    "captions": [
+      {"at": 0, "text": "The answer identifies *the person at the desk.*"},
+      {"at": 3.25, "text": "Click the timestamp. *There’s the phone.*", "sub": "The next supervisor can play the same source."}
+    ]
+  },
+  {
+    "start": 57, "chapter": "Shift handover", "clip": "handover", "zoom": 1.13, "origin": "56% 55%",
+    "captions": [
+      {"at": 0, "text": "A second alert says *“scissors.”*", "sub": "In the shift handover, open the footage to review the label."}
+    ]
+  },
+  {
+    "start": 62.4, "chapter": "Shift handover", "clip": "handover-play", "from": 4.35, "rate": 0.4, "zoom": 1.24, "origin": "70% 57%",
+    "captions": [
+      {"at": 0, "text": "Beside the white mug? *A hand gripper.*"}
+    ]
+  },
+  {
+    "start": 67.3, "chapter": "Shift handover", "clip": "brief", "from": 2.6, "zoom": 1.1, "origin": "54% 65%",
+    "captions": [
+      {"at": 0, "text": "Save the brief *for the next shift.*"}
+    ]
+  },
+  {
+    "start": 70, "chapter": "Camera usage", "clip": "meter", "zoom": 1.16, "origin": "76% 71%",
+    "captions": [
+      {"at": 0, "text": "The meter counts *time spent watching.*", "sub": "USD $0.01 per camera-minute in this workspace.", "stripe": "Billing · Test mode"}
+    ]
+  },
+  {
+    "start": 76, "chapter": "Camera usage", "clip": "live-meter-ledger", "from": 0.8, "rate": 0.91, "zoom": 1.15, "origin": "93% 51%",
+    "captions": [
+      {"at": 0, "text": "Follow *one camera-minute* into Stripe.", "sub": "Camera 3 · Minute 52 · $0.010"},
+      {"at": 4, "text": "Stripe received it. *The meter counted it.*"}
+    ]
+  },
+  {
+    "start": 84, "chapter": "Camera usage", "clip": "live-meter-ledger", "from": 9.28, "rate": 0.83, "zoom": 1.18, "origin": "93% 49%",
+    "captions": [
+      {"at": 0, "text": "Camera 1 stopped *halfway through a minute.*", "sub": "The final usage event reports 0.5 minute for $0.005."}
+    ]
+  },
+  {
+    "start": 90, "chapter": "The phone query", "clip": "live-search-receipt", "from": 0.25, "rate": 0.94, "zoom": 1.17, "origin": "64% 65%",
+    "captions": [
+      {"at": 0, "text": "What did it cost *to ask about the phone?*"},
+      {"at": 3.1, "text": "*2.2¢* for that answer.", "sub": "USD $0.002 to retrieve the footage + $0.020 to generate the answer.", "stripe": "Usage receipt"}
+    ]
+  },
+  {
+    "start": 98, "chapter": "The phone query", "clip": "live-search-receipt", "from": 8.6, "rate": 0.81, "zoom": 1.16, "origin": "93% 53%",
+    "captions": [
+      {"at": 0, "text": "Follow the search receipt *into the usage ledger.*", "sub": "Open the event to see when MomentSearch sent it to Stripe."}
+    ]
+  },
+  {
+    "start": 105, "chapter": "Draft invoice", "clip": "live-meter-ledger", "from": 15.45, "rate": 0.63, "zoom": 1.18, "origin": "70% 68%",
+    "captions": [
+      {"at": 0, "text": "*62.1 camera-minutes* on this draft invoice.", "sub": "Live monitoring accounts for $0.62 of the $4.03 subtotal."},
+      {"at": 3.65, "text": "Credits cover the subtotal. *$0.00 due.*", "stripe": "Test invoice"}
+    ]
+  },
+  {
+    "start": 112, "chapter": "MomentSearch · Live", "clip": "live-search-result", "from": 3.55, "zoom": 1.25, "origin": "68% 57%",
+    "captions": [
+      {"at": 0, "text": "The next shift can *go straight to the moment.*", "sub": "Example watch budget · 3 cameras × 8 hours = $14.40 USD before searches."}
+    ]
+  }
+]

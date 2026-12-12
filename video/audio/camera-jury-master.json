@@ -1,0 +1,29 @@
+{
+  "chapters": [
+    [0, "Live camera detection"],
+    [5.8, "Connect sample cameras"],
+    [15, "A phone appears on camera"],
+    [24, "Open the alert log"],
+    [32, "Reopen the Camera 1 alert"],
+    [41, "Ask the recording"],
+    [47, "Play the cited moment"],
+    [57, "Hand the evidence to the next shift"],
+    [70, "Meter camera watch time"],
+    [76, "Report a full minute"],
+    [84, "Report the final half-minute"],
+    [90, "Open the query receipt"],
+    [98, "Trace the receipt into Stripe"],
+    [105, "Review the draft invoice"],
+    [112, "Reopen the footage on the next shift"]
+  ],
+  "cues": [
+    [5.8, "click", 0.24],
+    [15, "chime", 0.32],
+    [32, "click", 0.23],
+    [47, "pop", 0.22],
+    [57, "success", 0.25],
+    [76, "pop", 0.18],
+    [98, "click", 0.22],
+    [112, "chime", 0.25]
+  ]
+}

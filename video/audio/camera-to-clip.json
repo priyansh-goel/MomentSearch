@@ -1,0 +1,194 @@
+{
+  "close": 116.2,
+  "shots": [
+    {
+      "start": 4.1,
+      "clip": "live-rule-clean",
+      "from": 1.0,
+      "rate": 1
+    },
+    {
+      "start": 7.5,
+      "clip": "live-watch",
+      "from": 0.02,
+      "rate": 1
+    },
+    {
+      "start": 14.4,
+      "clip": "live-evidence",
+      "from": 0.05,
+      "rate": 1
+    },
+    {
+      "start": 30.5,
+      "clip": "live-library",
+      "from": 0.08,
+      "rate": 1
+    },
+    {
+      "start": 42.45,
+      "clip": "proof-location-question",
+      "from": 0.16,
+      "rate": 1
+    },
+    {
+      "start": 53.25,
+      "clip": "proof-location-answer",
+      "from": 0.1,
+      "rate": 1
+    },
+    {
+      "start": 67.55,
+      "clip": "live-wall",
+      "from": 0.6,
+      "rate": 1
+    },
+    {
+      "start": 74.6,
+      "clip": "proof-location-receipt",
+      "from": 0.25,
+      "rate": 1
+    },
+    {
+      "start": 84.2,
+      "clip": "proof-billing-trace",
+      "from": 6.15,
+      "rate": 1
+    },
+    {
+      "start": 91,
+      "clip": "proof-meter",
+      "from": 2.75,
+      "rate": 1
+    },
+    {
+      "start": 101.3,
+      "clip": "proof-location-export",
+      "from": 1.95,
+      "rate": 1
+    },
+    {
+      "start": 105.9,
+      "clip": "proof-check-download",
+      "from": 1.05,
+      "rate": 1
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 4.1,
+      "label": "MomentSearch",
+      "text": "The moment you need is in there somewhere.",
+      "sub": "Live alerts and video search for site operations teams."
+    },
+    {
+      "start": 4.1,
+      "end": 7.5,
+      "label": "Studio camera · Demo watch rule",
+      "text": "This studio manager wants drinks kept away from drawings."
+    },
+    {
+      "start": 7.5,
+      "end": 14.4,
+      "label": "Studio camera · Recorded sample processed live",
+      "text": "When the camera spots a cup, MomentSearch alerts the manager."
+    },
+    {
+      "start": 14.4,
+      "end": 19.4,
+      "label": "Studio camera · Alert log",
+      "text": "One alert points to the workbench at 10:51:50 PM."
+    },
+    {
+      "start": 19.4,
+      "end": 26.2,
+      "label": "Studio camera · Original recording",
+      "text": "Open the alert to see the 16 seconds the camera recorded."
+    },
+    {
+      "start": 26.2,
+      "end": 33.3,
+      "label": "Studio camera · Original recording",
+      "text": "There’s a cup in view. Where does the designer put it down?"
+    },
+    {
+      "start": 33.3,
+      "end": 38.5,
+      "label": "Studio camera · Saved in the video library",
+      "text": "The recording keeps what happened before and after the sip."
+    },
+    {
+      "start": 38.5,
+      "end": 42.45,
+      "label": "Studio camera · Saved in the video library",
+      "text": "Even without spoken words, this recording is searchable."
+    },
+    {
+      "start": 42.45,
+      "end": 53.25,
+      "label": "Ask inside the saved recording",
+      "text": "“Where is the cup in relation to the papers on the table?”"
+    },
+    {
+      "start": 53.25,
+      "end": 60.0,
+      "label": "Answer · Studio camera",
+      "text": "MomentSearch places the cup to the left of the papers."
+    },
+    {
+      "start": 60.0,
+      "end": 67.55,
+      "label": "Cited recording · Studio camera",
+      "text": "Play the citation and check the cup’s position for yourself."
+    },
+    {
+      "start": 67.55,
+      "end": 74.6,
+      "label": "Scale example · Three sample feeds shown",
+      "text": "Twelve cameras recording 24/7 would produce almost a year of footage in 30 days."
+    },
+    {
+      "start": 74.6,
+      "end": 84.2,
+      "label": "Question receipt · Test workspace · USD",
+      "text": "This question used 2.2¢. Finding the clip cost 0.2¢ and the answer cost 2¢."
+    },
+    {
+      "start": 84.2,
+      "end": 91.0,
+      "label": "Question receipt · Test workspace · USD",
+      "text": "The receipt links this question to its recorded usage."
+    },
+    {
+      "start": 91.0,
+      "end": 96.6,
+      "label": "Watched camera time · Earlier Stripe test event · USD",
+      "text": "Watching a live camera costs one cent per minute."
+    },
+    {
+      "start": 96.6,
+      "end": 101.3,
+      "label": "Watched camera time · Earlier Stripe test event · USD",
+      "text": "Here Stripe counted one camera-minute toward the invoice."
+    },
+    {
+      "start": 101.3,
+      "end": 108.7,
+      "label": "Studio camera · Export the cited clip",
+      "text": "The manager can show the site team which cup needs moving."
+    },
+    {
+      "start": 108.7,
+      "end": 116.2,
+      "label": "Studio camera · Downloadable MP4",
+      "text": "A colleague at another site can review the same 16 seconds."
+    },
+    {
+      "start": 116.2,
+      "end": 120,
+      "label": "MomentSearch",
+      "text": "Catch it live. Find the exact clip later."
+    }
+  ]
+}

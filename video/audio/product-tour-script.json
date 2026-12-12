@@ -1,0 +1,117 @@
+[
+  {
+    "start": 0.25,
+    "end": 6.95,
+    "text": "MomentSearch makes video, audio, images, documents, and live feeds searchable."
+  },
+  {
+    "start": 7.25,
+    "end": 14.55,
+    "text": "Here’s a product review. Search the transcript for voice filters, select the matching line, and listen to the original recording."
+  },
+  {
+    "start": 18.05,
+    "end": 24.8,
+    "text": "Add a recording by link or upload. MomentSearch indexes what people say and what the camera sees."
+  },
+  {
+    "start": 25.25,
+    "end": 32.15,
+    "text": "Documents keep their page numbers, just as recordings keep their timestamps. You can always go back to the source."
+  },
+  {
+    "start": 32.65,
+    "end": 39.5,
+    "text": "I’m cutting a montage for International Dance Day. Give me ten dance clips to choose from."
+  },
+  {
+    "start": 40.1,
+    "end": 47.55,
+    "text": "Ten scenes from ten recordings. Here’s the first match, an outdoor ensemble from War. I can play it right here."
+  },
+  {
+    "start": 48.0,
+    "end": 53.85,
+    "text": "Now look at the second clip. The whole group dances under string lights. That’s the one I want."
+  },
+  {
+    "start": 54.15,
+    "end": 60.3,
+    "text": "I’ll save these five seconds with a montage note. The cut keeps the original timestamp and publisher credit."
+  },
+  {
+    "start": 61.15,
+    "end": 68.4,
+    "text": "A photograph works the same way. Open the room-layout match and check the two twin beds and the nightstand between them."
+  },
+  {
+    "start": 69.2,
+    "end": 80.25,
+    "text": "For a written claim, open the cited page. Here the question is which brands use subscriptions. Page four of the Manpacks deck describes repeat purchases every three months."
+  },
+  {
+    "start": 81.2,
+    "end": 87.1,
+    "text": "A citation also helps when sources disagree. This camera detector flagged a possible pair of scissors."
+  },
+  {
+    "start": 87.4,
+    "end": 95.5,
+    "text": "Look at the frame. There’s a hand gripper beside a mug of pens. The brief keeps the clip and flags the alert for review."
+  },
+  {
+    "start": 96.3,
+    "end": 103.75,
+    "text": "Connect a camera and choose a rule. This workstation feed is watching for a phone."
+  },
+  {
+    "start": 104.55,
+    "end": 111.9,
+    "text": "When the rule fires, the log keeps the camera, time, and footage together. The event becomes part of the searchable library."
+  },
+  {
+    "start": 112.4,
+    "end": 118.6,
+    "text": "Stripe meters watched minutes separately from searches and answers."
+  },
+  {
+    "start": 119.3,
+    "end": 125.75,
+    "text": "So what did one question cost? Here’s the workshop search for a cup beside a set of drawings."
+  },
+  {
+    "start": 126.3,
+    "end": 138.9,
+    "text": "Open its receipt. Finding the footage cost two tenths of a cent. Writing the answer cost two cents. Together, that’s two point two cents, with an identifier for each charge."
+  },
+  {
+    "start": 140.1,
+    "end": 147.55,
+    "text": "In Billing, filter the usage ledger by answers or retrievals. The same workshop question appears as a single retrieval."
+  },
+  {
+    "start": 148.9,
+    "end": 155.0,
+    "text": "Open the row to see when it was written, sent to Stripe, and reported."
+  },
+  {
+    "start": 156.5,
+    "end": 162.1,
+    "text": "The events tab shows what came back from Stripe, including the webhook for a credit grant."
+  },
+  {
+    "start": 162.5,
+    "end": 170.9,
+    "text": "Back on the overview, customers can choose a credit pack or check their next invoice. Here, credits cover the usage. The amount due is zero."
+  },
+  {
+    "start": 171.55,
+    "end": 177.65,
+    "text": "The intelligence engine runs locally on one MacBook. Every saved finding links back to the evidence behind it."
+  },
+  {
+    "start": 178.1,
+    "end": 179.85,
+    "text": "That’s MomentSearch."
+  }
+]

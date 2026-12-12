@@ -1,0 +1,312 @@
+[
+  {
+    "start": 0.25,
+    "end": 3.99,
+    "text": "MomentSearch brings video, audio, text, images,"
+  },
+  {
+    "start": 3.99,
+    "end": 6.71,
+    "text": "and live camera feeds into one searchable workspace."
+  },
+  {
+    "start": 7.25,
+    "end": 8.59,
+    "text": "Here’s a product review."
+  },
+  {
+    "start": 8.59,
+    "end": 10.97,
+    "text": "Search the transcript for voice filters,"
+  },
+  {
+    "start": 10.97,
+    "end": 12.41,
+    "text": "select the matching line,"
+  },
+  {
+    "start": 12.41,
+    "end": 14.49,
+    "text": "and listen to the original recording."
+  },
+  {
+    "start": 14.911,
+    "end": 16.751,
+    "text": "We have voice filters."
+  },
+  {
+    "start": 18.05,
+    "end": 20.37,
+    "text": "Add a recording by link or upload."
+  },
+  {
+    "start": 20.37,
+    "end": 24.41,
+    "text": "MomentSearch indexes what people say and what the camera sees."
+  },
+  {
+    "start": 25.25,
+    "end": 27.19,
+    "text": "Documents keep their page numbers,"
+  },
+  {
+    "start": 27.19,
+    "end": 29.77,
+    "text": "just as recordings keep their timestamps."
+  },
+  {
+    "start": 29.77,
+    "end": 31.69,
+    "text": "You can always go back to the source."
+  },
+  {
+    "start": 32.65,
+    "end": 35.49,
+    "text": "I’m cutting a montage for International Dance Day."
+  },
+  {
+    "start": 35.49,
+    "end": 37.83,
+    "text": "Give me ten dance clips to choose from."
+  },
+  {
+    "start": 40.1,
+    "end": 42.12,
+    "text": "Ten scenes from ten recordings."
+  },
+  {
+    "start": 42.12,
+    "end": 45.6,
+    "text": "Here’s the first match, an outdoor ensemble from War."
+  },
+  {
+    "start": 45.6,
+    "end": 47.18,
+    "text": "I can play it right here."
+  },
+  {
+    "start": 48.0,
+    "end": 49.46,
+    "text": "Now look at the second clip."
+  },
+  {
+    "start": 49.46,
+    "end": 51.88,
+    "text": "The whole group dances under string lights."
+  },
+  {
+    "start": 51.88,
+    "end": 53.14,
+    "text": "That’s the one I want."
+  },
+  {
+    "start": 54.15,
+    "end": 56.77,
+    "text": "I’ll save these five seconds with a montage note."
+  },
+  {
+    "start": 56.77,
+    "end": 60.23,
+    "text": "The cut keeps the original timestamp and publisher credit."
+  },
+  {
+    "start": 61.15,
+    "end": 63.09,
+    "text": "A photograph works the same way."
+  },
+  {
+    "start": 63.09,
+    "end": 66.61,
+    "text": "Open the room-layout match and check the two twin beds"
+  },
+  {
+    "start": 66.61,
+    "end": 68.21,
+    "text": "and the nightstand between them."
+  },
+  {
+    "start": 69.2,
+    "end": 71.96,
+    "text": "For a written claim, open the cited page."
+  },
+  {
+    "start": 71.96,
+    "end": 75.12,
+    "text": "Here the question is which brands use subscriptions."
+  },
+  {
+    "start": 75.12,
+    "end": 77.9,
+    "text": "Page four of the Manpacks deck describes"
+  },
+  {
+    "start": 77.9,
+    "end": 80.08,
+    "text": "repeat purchases every three months."
+  },
+  {
+    "start": 81.2,
+    "end": 84.06,
+    "text": "A citation also helps when sources disagree."
+  },
+  {
+    "start": 84.06,
+    "end": 86.98,
+    "text": "This camera detector flagged a possible pair of scissors."
+  },
+  {
+    "start": 87.4,
+    "end": 88.26,
+    "text": "Look at the frame."
+  },
+  {
+    "start": 88.26,
+    "end": 90.94,
+    "text": "There’s a hand gripper beside a mug of pens."
+  },
+  {
+    "start": 90.94,
+    "end": 94.4,
+    "text": "The brief keeps the clip and flags the alert for review."
+  },
+  {
+    "start": 96.3,
+    "end": 98.96,
+    "text": "MomentSearch can monitor a feed as it arrives."
+  },
+  {
+    "start": 98.96,
+    "end": 101.12,
+    "text": "Connect a camera and choose a rule."
+  },
+  {
+    "start": 101.12,
+    "end": 103.74,
+    "text": "This workstation feed is watching for a phone."
+  },
+  {
+    "start": 104.55,
+    "end": 107.15,
+    "text": "When the rule fires, the log keeps the camera,"
+  },
+  {
+    "start": 107.15,
+    "end": 108.87,
+    "text": "time, and footage together."
+  },
+  {
+    "start": 108.87,
+    "end": 111.69,
+    "text": "The event becomes part of the searchable library."
+  },
+  {
+    "start": 112.4,
+    "end": 115.04,
+    "text": "The camera also records how long it’s been monitored."
+  },
+  {
+    "start": 115.04,
+    "end": 118.5,
+    "text": "Stripe meters watched minutes separately from searches and answers."
+  },
+  {
+    "start": 119.3,
+    "end": 121.22,
+    "text": "So what did one question cost?"
+  },
+  {
+    "start": 121.22,
+    "end": 124.26,
+    "text": "Here’s the workshop search for a cup beside a set of drawings."
+  },
+  {
+    "start": 126.3,
+    "end": 127.54,
+    "text": "Open its receipt."
+  },
+  {
+    "start": 127.54,
+    "end": 130.72,
+    "text": "Finding the footage cost two tenths of a cent."
+  },
+  {
+    "start": 130.72,
+    "end": 132.94,
+    "text": "Writing the answer cost two cents."
+  },
+  {
+    "start": 132.94,
+    "end": 135.38,
+    "text": "Together, that’s two point two cents,"
+  },
+  {
+    "start": 135.38,
+    "end": 137.22,
+    "text": "with an identifier for each charge."
+  },
+  {
+    "start": 140.1,
+    "end": 143.92,
+    "text": "In Billing, filter the usage ledger by answers or retrievals."
+  },
+  {
+    "start": 143.92,
+    "end": 147.66,
+    "text": "The same workshop question appears as a single retrieval."
+  },
+  {
+    "start": 148.9,
+    "end": 150.9,
+    "text": "Open the row to see when it was written,"
+  },
+  {
+    "start": 150.9,
+    "end": 152.54,
+    "text": "sent to Stripe, and reported."
+  },
+  {
+    "start": 156.5,
+    "end": 159.08,
+    "text": "The events tab shows what came back from Stripe,"
+  },
+  {
+    "start": 159.08,
+    "end": 161.18,
+    "text": "including the webhook for a credit grant."
+  },
+  {
+    "start": 162.5,
+    "end": 163.74,
+    "text": "Back on the overview,"
+  },
+  {
+    "start": 163.74,
+    "end": 167.14,
+    "text": "customers can choose a credit pack or check their next invoice."
+  },
+  {
+    "start": 167.14,
+    "end": 169.38,
+    "text": "Here, credits cover the usage."
+  },
+  {
+    "start": 169.38,
+    "end": 170.78,
+    "text": "The amount due is zero."
+  },
+  {
+    "start": 171.55,
+    "end": 174.89,
+    "text": "The intelligence engine runs locally on one MacBook."
+  },
+  {
+    "start": 174.89,
+    "end": 177.71,
+    "text": "Every saved finding links back to the evidence behind it."
+  },
+  {
+    "start": 178.1,
+    "end": 179.24,
+    "text": "That’s MomentSearch."
+  }
+]

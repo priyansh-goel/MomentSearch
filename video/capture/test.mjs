@@ -1,0 +1,16 @@
+import { launch, signIn, startRecording, encode, moveTo, CONSOLE } from "./lib.mjs";
+const { browser, context } = await launch();
+const page = await context.newPage();
+await signIn(page, "acct_01M9GMJ2H5V6N8AR88F3TJJPAX");
+await page.goto(CONSOLE + "/");
+await page.waitForLoadState("networkidle").catch(() => {});
+await page.waitForTimeout(1500);
+const rec = await startRecording(page, "test");
+await moveTo(page, 400, 300, 800);
+await moveTo(page, 1000, 500, 800);
+await page.mouse.wheel(0, 300);
+await page.waitForTimeout(1500);
+await rec.stop();
+await page.screenshot({ path: "capture/raw/test.png" });
+await browser.close();
+await encode("test");

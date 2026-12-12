@@ -7,7 +7,7 @@ import { METER, type MeterKey } from "@/lib/meters";
 import { useStore, useStripeSync } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
 import { ago, dateShort, dateTime, qty, usd, usdCents } from "@/lib/format";
-import { Badge, Button, CopyId, KV, MeterDot, Segmented, cx } from "@/components/ui/ui";
+import { Badge, Button, CopyId, KV, MeterDot, Segmented, StripeTag, cx } from "@/components/ui/ui";
 import { BillingHeader } from "@/components/billing/billing-header";
 import { BurndownChart } from "@/components/billing/burndown-chart";
 import { MeterDrawer } from "@/components/billing/meter-drawer";
@@ -139,7 +139,21 @@ function UpcomingInvoice({ onOpen }: { onOpen: (m: MeterKey) => void }) {
 
   return (
     <section className="mb-10" data-tour="billing-invoice">
-      <Head title="Upcoming invoice" />
+      <Head
+        title="Upcoming invoice"
+        tag={
+          <StripeTag
+            tip={
+              <>
+                Stripe drafts this invoice from the meter totals and applies your credit first. The numbers come from{" "}
+                <span className="font-mono text-[11.5px] text-ink">invoices.create_preview</span>.
+              </>
+            }
+          >
+            Invoicing
+          </StripeTag>
+        }
+      />
       <div className="rounded-lg border border-line">
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
           <span className="flex items-center gap-2 text-[14px] font-semibold text-ink">
@@ -198,6 +212,16 @@ function UpcomingInvoice({ onOpen }: { onOpen: (m: MeterKey) => void }) {
 
         <div className="flex items-center justify-between gap-4 rounded-b-lg border-t border-line bg-wash/60 px-5 py-2.5 text-[12.5px]">
           <span className="flex min-w-0 items-center gap-2.5">
+            <StripeTag
+              tip={
+                <>
+                  Every billable action writes one ledger row, then sends it as a meter event with the row ID as the idempotency key, so a retry is never billed twice.
+                  {state.pricesFetchedAt ? ` Prices were read from Stripe ${ago(state.pricesFetchedAt, realNow)}.` : ""} Click a line for its meter and price IDs.
+                </>
+              }
+            >
+              Meters
+            </StripeTag>
             <SyncSummary events={events} />
           </span>
           <span className="flex shrink-0 items-center gap-3 text-ink-3">
@@ -299,11 +323,12 @@ function Trends() {
 
 /* ---------------- Side column ---------------- */
 
-function Head({ title, right }: { title: string; right?: ReactNode }) {
+function Head({ title, tag, right }: { title: string; tag?: ReactNode; right?: ReactNode }) {
   return (
     <div className="mb-3 flex min-h-[26px] items-center justify-between gap-3">
       <span className="flex items-center gap-2.5">
         <h2 className="text-[15px] font-semibold leading-[22px] text-ink">{title}</h2>
+        {tag}
       </span>
       {typeof right === "string" ? <span className="text-[12.5px] text-ink-3">{right}</span> : right}
     </div>
@@ -322,7 +347,14 @@ function PaymentMethod() {
   const hasCard = state.account.hasCard && !!card;
   return (
     <section>
-      <Head title="Payment" />
+      <Head
+        title="Payment"
+        tag={
+          <StripeTag align="right" tip="Cards are saved through Stripe Checkout and changed or removed in the Stripe customer portal.">
+            Checkout
+          </StripeTag>
+        }
+      />
       <div className="flex items-center gap-3 border-y border-line py-3">
         {hasCard ? (
           <span className="flex h-7 w-10 shrink-0 items-center justify-center rounded border border-line bg-white text-[10.5px] font-bold italic text-[#1a1f71]">{card!.brand.toUpperCase().slice(0, 4)}</span>
@@ -359,7 +391,14 @@ function CreditGrants() {
   const shown = all ? grants : grants.slice(0, 3);
   return (
     <section data-tour="billing-credits">
-      <Head title="Credit grants" />
+      <Head
+        title="Credit grants"
+        tag={
+          <StripeTag align="right" tip="Each grant is a Stripe credit grant. Grants pay for metered usage before anything is invoiced, and they don't expire.">
+            Billing credits
+          </StripeTag>
+        }
+      />
       <div className="divide-y divide-line border-y border-line">
         {shown.map((g) => (
           <div key={g.id} className="py-2.5">
@@ -405,7 +444,14 @@ function TestClock({ onFastForward }: { onFastForward: () => void }) {
   const simNow = (sync.now || Date.now()) + state.account.clockOffsetMs;
   return (
     <section data-tour="billing-clock">
-      <Head title="Test clock" />
+      <Head
+        title="Test clock"
+        tag={
+          <StripeTag align="right" tip="This customer lives on a Stripe test clock, so you can close the month on demand and watch the invoice finalize.">
+            Test clocks
+          </StripeTag>
+        }
+      />
       <div className="border-y border-line">
         <KV
           labelWidth={92}

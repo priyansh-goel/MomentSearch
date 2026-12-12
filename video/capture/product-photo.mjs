@@ -1,0 +1,33 @@
+import { CONSOLE, clickOn, encode, launch, startRecording } from "./lib.mjs";
+const name = "film-ui-photo";
+const {browser,context}=await launch();
+const page=await context.newPage();
+try {
+  await page.goto(CONSOLE+"/demo/start?tour=0&company=makemytrip");
+  await page.getByRole("heading",{name:"MakeMyTrip",exact:true}).waitFor();
+  await page.locator('aside nav a[href="/ask"]').click();
+  const box=page.getByRole("textbox",{name:"Question",exact:true});
+  await box.click();
+  await page.addStyleTag({content:"nextjs-portal{display:none!important}"});
+  const r=await startRecording(page,name);
+  await box.pressSequentially("Which room shows two separate beds?",{delay:47});
+  await page.waitForTimeout(450);
+  await clickOn(page,page.locator('[data-tour="workspace-query"]').getByRole("button",{name:"Ask",exact:true}),{ms:400,pause:100});
+  r.mark("submitted");
+  const finding=page.getByTestId("corpus-finding").filter({hasText:/Grand Hyatt/}).first();
+  const citation=finding.getByTestId("corpus-citation").first();
+  await citation.waitFor({timeout:45000});
+  await citation.scrollIntoViewIfNeeded();
+  r.mark("photo matched");
+  await page.waitForTimeout(1000);
+  await clickOn(page,citation,{ms:500,pause:110});
+  const inspector=page.getByTestId("evidence-inspector");
+  await inspector.locator("img").evaluate(img=>img.decode());
+  console.log("selected",await inspector.getAttribute("data-source"),await inspector.getAttribute("data-at"),await inspector.innerText());
+  if(await inspector.getAttribute("data-source")!=="hyatt-goa-twin")throw Error("Wrong source");
+  await inspector.locator("img").evaluate(img=>img.scrollIntoView({block:"center",behavior:"smooth"}));
+  r.mark("photo selected");
+  await page.waitForTimeout(7000);
+  await r.stop();
+} finally {await browser.close();}
+await encode(name);

@@ -1,0 +1,36 @@
+import {CONSOLE,clickOn,encode,launch,moveTo,startRecording} from "./lib.mjs";
+const {browser,context}=await launch();
+const page=await context.newPage();
+const id=process.env.INTERNATIONAL_ANSWER,expected=process.env.INTERNATIONAL_RETRIEVAL;
+if(!id||!expected)throw Error("Pass recorded answer and retrieval identifiers.");
+const name="film-jury-international-billing";
+const hold=ms=>page.waitForTimeout(ms);
+const center=loc=>loc.evaluate(el=>el.scrollIntoView({block:"center",behavior:"smooth"}));
+const hover=async loc=>{const b=await loc.boundingBox();if(b)await moveTo(page,b.x+b.width*.55,b.y+b.height/2,380);};
+try{
+ await page.setViewportSize({width:1280,height:720});
+ await page.goto(CONSOLE+"/demo/start?company=indigo&tour=0");await page.getByRole("heading",{name:"IndiGo",exact:true}).waitFor({timeout:65000});
+ await page.goto(CONSOLE+"/ask?history="+id);
+ const receipt=page.locator('[data-tour="ask-receipt"]');const toggle=receipt.getByRole("button",{name:/Receipt/});
+ await toggle.waitFor();await center(toggle);await hold(550);
+ await page.addStyleTag({content:"nextjs-portal{display:none!important}"});
+ const film=await startRecording(page,name);
+ await hold(650);await clickOn(page,toggle,{ms:380,pause:70});await receipt.getByText("Retrieval",{exact:true}).waitFor();
+ await center(receipt);await hold(450);film.mark("Hong Kong answer's itemized receipt");console.log("RECEIPT",await receipt.innerText());
+ if(!(await receipt.innerText()).includes(expected))throw Error("Not the originating query receipt");
+ await hover(receipt.getByText("Retrieval",{exact:true}));await hold(850);
+ await hover(receipt.getByText("Answer",{exact:true}));await hold(700);
+ await clickOn(page,receipt.getByRole("link",{name:"View in ledger"}),{ms:400,pause:70});
+ const row=page.locator("tbody tr").filter({hasText:"Which five departures were latest against schedule?"}).filter({hasText:"Retrievals"}).first();
+ await row.waitFor();film.mark("same Hong Kong question in IndiGo ledger");await hold(800);await clickOn(page,row.locator("td").first(),{ms:450,pause:90});
+ const detail=page.getByRole("dialog");await detail.getByText("Written to the ledger",{exact:true}).waitFor();
+ if(!(await detail.innerText()).includes(expected))throw Error("The receipt and drawer IDs differ");
+ film.mark("original retrieval's meter delivery");console.log("DETAIL",await detail.innerText());await hold(2600);
+ await clickOn(page,detail.getByRole("button",{name:"Close",exact:true}),{ms:380,pause:60});await hold(280);
+ await clickOn(page,page.getByRole("tab",{name:"Overview",exact:true}),{ms:400,pause:70});
+ const invoice=page.locator('[data-tour="billing-invoice"]');await invoice.getByText("Amount due",{exact:true}).waitFor();
+ film.mark("IndiGo draft invoice");await hold(800);await center(invoice.getByText("Amount due",{exact:true}));await hold(500);film.mark("invoice subtotal, applied credit and amount due");
+ console.log("INVOICE",await invoice.innerText());
+ await hold(2200);await film.stop();
+}finally{await browser.close();}
+await encode(name);

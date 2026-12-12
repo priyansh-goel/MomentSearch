@@ -1,0 +1,181 @@
+[
+  {
+    "start": 0, "chapter": "MomentSearch", "clip": "live-start",
+    "action": "Start on the Apex Components home screen. Open Library, choose Camera clips and enter Live.",
+    "captions": [
+      {"at": 0, "text": "The moment you need *is in there somewhere.*"},
+      {"at": 4.1, "text": "MomentSearch lets you *ask a camera what happened.*", "sub": "Search across video, audio, documents, images and live feeds."},
+      {"at": 10.4, "text": "A shift is ending. *When did the phone come out?*", "sub": "Open Live in the Apex Components workspace."}
+    ]
+  },
+  {
+    "start": 18, "chapter": "Live object detection", "clip": "live", "file": "clips/live.mp4", "from": 0.4, "rate": 1.49,
+    "action": "On Live, point to the phone connection QR. Add the sample feeds and let the camera wall fill.",
+    "captions": [
+      {"at": 0, "text": "A phone can join the wall *by scanning this code.*"},
+      {"at": 4.0, "text": "Watch these *three sample feeds.*", "sub": "They run through the same detection and alert rules as a connected phone."}
+    ]
+  },
+  {
+    "start": 26.4, "chapter": "Live object detection", "clip": "live", "file": "clips/live.mp4", "from": 14.3, "zoom": 1.14, "origin": "56% 42%",
+    "action": "Let the live feeds play. Point out the phone detection on Camera 1 and the drink detection on Camera 2.",
+    "captions": [
+      {"at": 0, "text": "See the red box *around the phone in his hand?*", "sub": "Camera 1 · Phone use"},
+      {"at": 4.5, "text": "Camera 2 flags *a drink* at the same time.", "sub": "Each feed evaluates its own watch rules."}
+    ]
+  },
+  {
+    "start": 34.8, "chapter": "Live alerts", "clip": "live", "file": "clips/live.mp4", "from": 47.15, "zoom": 1.1, "origin": "58% 56%",
+    "action": "Scroll to the alert log and point to a Phone use row with the camera name, time and duration.",
+    "captions": [
+      {"at": 0, "text": "The box becomes *an alert you can reopen.*", "sub": "The log keeps the camera, time, rule and footage together."}
+    ]
+  },
+  {
+    "start": 40.2, "chapter": "Visual search", "clip": "montage-query", "from": 0.45, "rate": 1.25, "zoom": 1.07, "origin": "34% 40%",
+    "action": "Switch to the OTTplay Ask tab. Enter “Show the top 10 dance scenes for an International Dance Day montage.” Submit.",
+    "captions": [
+      {"at": 0, "text": "The same visual search can *find ten dance clips.*", "sub": "The brief is an International Dance Day montage."}
+    ]
+  },
+  {
+    "start": 45.2, "chapter": "Visual search", "clip": "montage-select", "from": 2.8, "zoom": 1.18, "origin": "57% 50%",
+    "action": "Open the first ranked scene and play Ghungroo from War.",
+    "captions": [
+      {"at": 0, "text": "*Ten recordings.* The first opens on an ensemble.", "sub": "Ghungroo · War · 01:13"}
+    ]
+  },
+  {
+    "start": 51, "chapter": "Visual search", "clip": "montage-select", "from": 8.2, "zoom": 1.18, "origin": "57% 50%",
+    "action": "Select the second result and play Jimikki Kammal under the string lights.",
+    "captions": [
+      {"at": 0, "text": "The group under the lights *fits the edit.*", "sub": "Jimikki Kammal · Velipadinte Pusthakam"}
+    ]
+  },
+  {
+    "start": 55.8, "chapter": "Visual search", "clip": "montage-select", "from": 15.5, "rate": 1.12, "zoom": 1.18, "origin": "57% 50%",
+    "action": "Add the montage note and save the 02:13–02:18 cut.",
+    "captions": [
+      {"at": 0, "text": "Save *02:13–02:18* with the source credit."}
+    ]
+  },
+  {
+    "start": 60, "chapter": "Search a live alert", "clip": "live-search-alert", "rate": 1.02, "zoom": 1.09, "origin": "55% 55%",
+    "action": "Return to Apex Live. Open the ready Camera 1 Phone use alert at 6:11:56 PM. Choose Open in Library.",
+    "captions": [
+      {"at": 0, "text": "Back on shift, *open a Camera 1 alert.*", "sub": "Phone use · 6:11:56 PM in this sample session"},
+      {"at": 4.8, "text": "A six-second alert has *20 seconds of context.*", "sub": "Open the recording in the Library."}
+    ]
+  },
+  {
+    "start": 69, "chapter": "Ask the footage", "clip": "live-search-query", "rate": 1.02, "zoom": 1.12, "origin": "36% 33%",
+    "action": "Choose Ask about this video. Type “When was someone holding a phone at the desk?” and submit.",
+    "captions": [
+      {"at": 0, "text": "“When was someone *holding a phone at the desk?*”", "sub": "Scope the question to the recording from that alert."}
+    ]
+  },
+  {
+    "start": 75, "chapter": "Ask the footage", "clip": "live-search-result", "zoom": 1.18, "origin": "55% 57%",
+    "action": "Read the AI answer, then click its citation. Play the matched Camera 1 footage.",
+    "captions": [
+      {"at": 0, "text": "The AI finds the person *at the wooden desk.*", "sub": "It describes a person holding a phone, with a laptop and papers nearby."},
+      {"at": 5.05, "text": "Click the citation. *Check the moment yourself.*", "sub": "Camera 1 · 00:00–00:20 in the saved recording"}
+    ]
+  },
+  {
+    "start": 85.8, "chapter": "AI-assisted handover", "clip": "handover", "zoom": 1.08, "origin": "57% 54%",
+    "action": "Open the generated shift handover. Select the entry for a possible pair of scissors.",
+    "captions": [
+      {"at": 0, "text": "What if *the detector gets it wrong?*", "sub": "A shift handover flags a possible pair of scissors."}
+    ]
+  },
+  {
+    "start": 92.1, "chapter": "AI-assisted handover", "clip": "handover-play", "from": 4.35, "rate": 0.34, "zoom": 1.18, "origin": "67% 58%",
+    "action": "Replay the cited desk footage and compare it to the original detector label.",
+    "captions": [
+      {"at": 0, "text": "Look beside the mug. *That’s a hand gripper.*", "sub": "The camera evidence lets the reviewer check the detector’s label."}
+    ]
+  },
+  {
+    "start": 98, "chapter": "AI-assisted handover", "clip": "brief", "zoom": 1.07, "origin": "51% 69%",
+    "action": "Save the handover with the observation and its open verification check.",
+    "captions": [
+      {"at": 0, "text": "Give the next shift *the clip and the open question.*", "sub": "Save the handover for someone to review."}
+    ]
+  },
+  {
+    "start": 103.6, "chapter": "Meter camera time", "clip": "meter", "rate": 0.88, "zoom": 1.15, "origin": "83% 56%",
+    "action": "Return to Live. Show the running watched-time counter, unit price and countdown to the next usage row.",
+    "captions": [
+      {"at": 0, "text": "What does it cost *to watch this feed?*", "sub": "MomentSearch bills one cent per watched camera-minute.", "stripe": "Meters"}
+    ]
+  },
+  {
+    "start": 110.6, "chapter": "Meter camera time", "clip": "live-meter-ledger", "from": 0.15, "rate": 0.92, "zoom": 1.09, "origin": "63% 49%",
+    "action": "In Billing, filter the usage ledger to Live. Open Camera 3, minute 52, and inspect its timeline.",
+    "captions": [
+      {"at": 0, "text": "Which minute *made it onto the bill?*", "sub": "Filter the ledger to live usage.", "stripe": "Meters"},
+      {"at": 4.1, "text": "Minute 52 on Camera 3 *cost $0.010.*", "sub": "Stripe’s meter summary includes this event.", "stripe": "Meter events"}
+    ]
+  },
+  {
+    "start": 119.4, "chapter": "Meter camera time", "clip": "live-meter-ledger", "from": 8.95, "rate": 0.89, "zoom": 1.13, "origin": "80% 42%",
+    "action": "Close the drawer and open Camera 1’s final half-minute entry.",
+    "captions": [
+      {"at": 0, "text": "Camera 1’s last half-minute *cost half a cent.*", "sub": "0.5 minute × $0.01 = $0.005", "stripe": "Meter events"}
+    ]
+  },
+  {
+    "start": 125.3, "chapter": "Price an AI answer", "clip": "live-search-receipt", "from": 0, "rate": 0.93, "zoom": 1.15, "origin": "54% 61%",
+    "action": "Return to the phone-at-the-desk answer. Expand its own Receipt and inspect both line items.",
+    "captions": [
+      {"at": 0, "text": "And what did *that phone question* cost?", "sub": "Expand the receipt under its answer.", "stripe": "Meters"},
+      {"at": 3.8, "text": "*2.2¢* for this answer.", "sub": "$0.002 to retrieve the clip. $0.020 to generate the answer.", "stripe": "Meters"}
+    ]
+  },
+  {
+    "start": 134.3, "chapter": "Price an AI answer", "clip": "live-search-receipt", "from": 8.45, "rate": 0.78, "zoom": 1.13, "origin": "76% 44%",
+    "action": "Use View in ledger and open that question’s retrieval event. Point out Written to the ledger and Sent to Stripe.",
+    "captions": [
+      {"at": 0, "text": "Follow *this question’s retrieval* into Stripe.", "sub": "The usage identifier follows it from the receipt to the ledger.", "stripe": "Meter events"},
+      {"at": 4.2, "text": "Logged at *7:43:45.* Sent two seconds later.", "stripe": "Meter events"}
+    ]
+  },
+  {
+    "start": 141.8, "chapter": "Budget a shift", "clip": "meter", "rate": 0.86, "zoom": 1.12, "origin": "82% 56%",
+    "action": "Keep the real Live unit price visible. Use that rate to price three cameras for one eight-hour shift.",
+    "captions": [
+      {"at": 0, "text": "Three cameras. Eight hours. *$14.40 to watch.*", "sub": "Shift estimate at $0.01 per camera-minute, before searches.", "stripe": "Meters"}
+    ]
+  },
+  {
+    "start": 149, "chapter": "Credits and invoice", "clip": "ui-billing", "from": 15.45, "rate": 0.97, "zoom": 1.11, "origin": "72% 50%",
+    "action": "Open Billing → Events. Inspect the billing.credit_grant.created webhook.",
+    "captions": [
+      {"at": 0, "text": "How does a team *pay for its next shift?*", "sub": "Billing records Stripe’s credit-grant webhook.", "stripe": "Billing credits"}
+    ]
+  },
+  {
+    "start": 154.4, "chapter": "Credits and invoice", "clip": "ui-billing", "from": 22.6, "rate": 0.89, "zoom": 1.07, "origin": "59% 43%",
+    "action": "On Billing Overview, open Top up and show the available credit packs. Dismiss the picker.",
+    "captions": [
+      {"at": 0, "text": "Choose a credit pack *in the workspace.*", "sub": "The top-up flow uses Stripe Checkout.", "stripe": "Checkout"}
+    ]
+  },
+  {
+    "start": 159.2, "chapter": "Credits and invoice", "clip": "live-meter-ledger", "from": 15.15, "rate": 0.54, "zoom": 1.12, "origin": "56% 65%",
+    "action": "Open the upcoming invoice for the captured billing period. Inspect the Live line, subtotal, applied credit and amount due.",
+    "captions": [
+      {"at": 0, "text": "The draft invoice counts *62.1 watched minutes.*", "sub": "Live usage for this period rounds to $0.62.", "stripe": "Invoicing"},
+      {"at": 4.7, "text": "All meters total *$4.03.* Credits cover it.", "sub": "$4.03 subtotal · $4.03 applied credit · $0.00 due", "stripe": "Invoicing"}
+    ]
+  },
+  {
+    "start": 168.4, "chapter": "MomentSearch", "clip": "live-search-result", "from": 1.6, "rate": 0.81, "zoom": 1.17, "origin": "58% 56%",
+    "action": "End inside the answer. Reopen its Camera 1 citation and leave the actual clip playing.",
+    "captions": [
+      {"at": 0, "text": "The next shift can *open the moment you found.*", "sub": "Camera 1 · Phone use · Original footage"},
+      {"at": 5.9, "text": "With MomentSearch, *you can question the alert.*", "sub": "The answer opens the footage. Its receipt shows the cost."}
+    ]
+  }
+]

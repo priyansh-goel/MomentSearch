@@ -1,0 +1,6 @@
+node_modules/
+out/
+capture/raw/
+public/clips/
+
+capture/accounts.json

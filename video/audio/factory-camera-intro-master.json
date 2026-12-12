@@ -1,0 +1,32 @@
+{
+  "chapters": [
+    [0, "The moment you need"],
+    [2.7, "MomentSearch"],
+    [5.8, "Five sources, one cited answer"],
+    [9.2, "Connect cameras to monitor workstations"],
+    [15, "Check phone use at a restricted assembly bench"],
+    [19.5, "Check a packaging station’s no-drinks rule"],
+    [24, "Find a cup beside drawings in the workshop recording"],
+    [32, "Hand the phone alert from Bengaluru to London"],
+    [41, "Ask when someone held a phone at the desk"],
+    [47, "Check the phone alert against the footage"],
+    [57, "Review a suspected tool before shift handover"],
+    [70, "Budget for camera watch time"],
+    [76, "Trace one camera-minute into Stripe"],
+    [84, "Account for the final half-minute"],
+    [90, "Check the cost of investigating the phone alert"],
+    [98, "Match the search receipt to its Stripe event"],
+    [105, "Check monitoring charges on the draft invoice"],
+    [112, "Reopen the evidence on the next shift"]
+  ],
+  "cues": [
+    [9.2, "click", 0.24],
+    [15, "chime", 0.32],
+    [32, "click", 0.23],
+    [47, "pop", 0.22],
+    [57, "success", 0.25],
+    [76, "pop", 0.18],
+    [98, "click", 0.22],
+    [112, "chime", 0.25]
+  ]
+}

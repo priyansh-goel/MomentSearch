@@ -1,0 +1,112 @@
+[
+  {
+    "start": 0.3,
+    "end": 9.45,
+    "text": "MomentSearch is a self-hosted multimodal intelligence platform. It makes video, audio, text, images, and live camera feeds searchable in one place."
+  },
+  {
+    "start": 10.05,
+    "end": 17.65,
+    "text": "Follow an answer back to its source. Hear the original words, inspect the page, or replay the moment on camera."
+  },
+  {
+    "start": 18.1,
+    "end": 25.15,
+    "text": "Add a recording by file or link. MomentSearch indexes the soundtrack, spoken words, and images together."
+  },
+  {
+    "start": 25.45,
+    "end": 32.35,
+    "text": "A recording keeps its timestamps. A document keeps its page numbers. That’s what makes a result easy to check."
+  },
+  {
+    "start": 32.55,
+    "end": 42.2,
+    "text": "Ask for two dancers doing the same footwork. Or ask where a cup was left beside the drawings. Both searches point to a specific recording."
+  },
+  {
+    "start": 43.35,
+    "end": 48.7,
+    "text": "For a match in video, press play. Both dancers hit the same step at one forty-seven."
+  },
+  {
+    "start": 49.05,
+    "end": 50.48,
+    "text": "Or listen to the words."
+  },
+  {
+    "start": 55.6,
+    "end": 60.4,
+    "text": "Here’s the original photograph. Two twin beds, with a nightstand between them."
+  },
+  {
+    "start": 61.15,
+    "end": 68.45,
+    "text": "A useful result can travel with its source. Keep a selected clip with its time range and credit, or export it through the API."
+  },
+  {
+    "start": 69.3,
+    "end": 80.3,
+    "text": "The same approach works on written claims. Ask which brands use subscriptions. MomentSearch points to page four of the Manpacks deck, where the company describes repeat purchases every three months."
+  },
+  {
+    "start": 81.2,
+    "end": 87.1,
+    "text": "It also helps when sources disagree. A camera detector flagged a possible pair of scissors."
+  },
+  {
+    "start": 87.4,
+    "end": 95.55,
+    "text": "The image shows a hand gripper beside a mug of pens. The brief keeps the clip and marks the alert for a person to check."
+  },
+  {
+    "start": 96.35,
+    "end": 104.0,
+    "text": "Some sources are still recording. Connect a live camera and choose what to watch for. This feed has a rule for phone use."
+  },
+  {
+    "start": 104.65,
+    "end": 112.1,
+    "text": "When the rule fires, MomentSearch saves the time, the camera, and the footage. Tomorrow, that live event is searchable history."
+  },
+  {
+    "start": 112.4,
+    "end": 118.65,
+    "text": "A live feed runs by the minute. A search takes a single request. How should a customer pay for both?"
+  },
+  {
+    "start": 119.35,
+    "end": 126.75,
+    "text": "MomentSearch meters each operation with Stripe. Open the receipt beneath an answer and you can see the work that went into it."
+  },
+  {
+    "start": 127.5,
+    "end": 138.8,
+    "text": "Take the workshop question. Finding the footage cost two tenths of a cent. Writing the answer cost another two cents. Together, that’s two point two cents, itemized on the spot."
+  },
+  {
+    "start": 139.25,
+    "end": 150.5,
+    "text": "You can follow that same retrieval into the usage ledger. Open the row and its identifier is right there, alongside the record of when it was sent to Stripe."
+  },
+  {
+    "start": 151.35,
+    "end": 163.4,
+    "text": "MomentSearch writes usage to the ledger first. If a delivery fails, a queue retries with the same identifier so Stripe can count it once. Customers can top up through Checkout."
+  },
+  {
+    "start": 164.15,
+    "end": 168.85,
+    "text": "Stripe applies the available credit. Here, the upcoming invoice is zero."
+  },
+  {
+    "start": 169.15,
+    "end": 173.85,
+    "text": "The entire intelligence engine in this demo runs on one MacBook."
+  },
+  {
+    "start": 174.55,
+    "end": 179.7,
+    "text": "MomentSearch. One place to ask across your data and open the evidence."
+  }
+]

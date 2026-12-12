@@ -8,7 +8,7 @@ import { usd, qty, time as clock } from "@/lib/format";
 import { METER } from "@/lib/meters";
 import type { LiveIncident, LiveMeter, LiveRule, LiveSession } from "@/lib/types";
 import { Odometer } from "@/components/ui/odometer";
-import { Badge, Button, CopyId, cx, inputCls, Modal, StatusDot } from "@/components/ui/ui";
+import { Badge, Button, CopyId, cx, inputCls, Modal, StatusDot, StripeTag } from "@/components/ui/ui";
 import { ruleColor, SEVERITY_COLOR } from "./stage";
 
 /* ---------------- small pieces ---------------- */
@@ -208,13 +208,21 @@ export function MeterPanel({ meter, session }: { meter: LiveMeter | null; sessio
           </div>
         )}
       </dl>
-      <p className="mt-4 text-[12.5px] leading-[18px] text-ink-2">
-        Each full minute with a camera connected becomes one usage row on the <span className="font-mono text-[12px]">live_minutes</span> meter and one Stripe meter
-        event. Stopping rounds the last part-minute up to 0.1.{" "}
-        <Link href="/billing/ledger?meter=live_minutes" className="font-medium text-accent hover:underline">
+      <div className="mt-4 flex items-center gap-3">
+        <StripeTag
+          tip={
+            <>
+              Each full minute with a camera connected becomes one usage row on the <span className="font-mono text-[11.5px] text-ink">live_minutes</span> meter and one
+              Stripe meter event. Stopping rounds the last part-minute up to 0.1.
+            </>
+          }
+        >
+          Meters
+        </StripeTag>
+        <Link href="/billing/ledger?meter=live_minutes" className="text-[12.5px] font-medium text-accent hover:underline">
           See the ledger
         </Link>
-      </p>
+      </div>
     </div>
   );
 }

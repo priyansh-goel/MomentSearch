@@ -1,0 +1,75 @@
+[
+  {
+    "start": 2.1, "clip": "live", "file": "clips/live.mp4", "from": 13.5, "zoom": 1.24, "origin": "43% 58%",
+    "chapter": "MomentSearch · Live camera search · Sample feed",
+    "captions": []
+  },
+  {
+    "start": 4.6, "clip": "live-search-query", "from": 3.85, "chapter": "MomentSearch · Live camera search · Sample feed", "captions": []
+  },
+  {
+    "start": 6.1, "clip": "live-search-result", "from": 1.55, "chapter": "MomentSearch · Live camera search · Sample feed", "captions": []
+  },
+  {
+    "start": 8.3, "clip": "source-replay", "file": "clips/film/camera-1-handover.mp4", "sourceFootage": true, "from": 0.4,
+    "chapter": "Camera 1 · Original recording",
+    "captions": [{"at":0,"text":"*There’s the phone,* beside the laptop.","sub":"The answer opens the original Camera 1 recording."}]
+  },
+  {
+    "start": 13.4, "clip": "live", "file": "clips/live.mp4", "from": 12.7, "zoom": 1.19, "origin": "44% 46%",
+    "chapter": "Factory camera operations · Sample feeds",
+    "captions": [
+      {"at":0,"text":"A month of video. *Almost a year to watch it.*","sub":"For example, 12 cameras running 24/7 would produce 8,640 hours in 30 days."},
+      {"at":7.6,"text":"A factory supervisor takes over.","sub":"The last team is in another time zone. What needs attention?"}
+    ]
+  },
+  {
+    "start": 27.4, "clip": "live-search-alert", "from": 0.22, "rate": 0.84, "zoom": 1.12,
+    "chapter": "Camera 1 · Phone use at the desk",
+    "captions": [{"at":0,"text":"This alert lasted *six seconds.*","sub":"MomentSearch kept 20 seconds of footage so the supervisor could see the context."}]
+  },
+  {
+    "start": 38.3, "clip": "camera-saved-selection", "from": 0.08, "rate": 0.73, "zoom": 1.15, "origin":"63% 51%",
+    "chapter": "Saved work · Camera 1",
+    "captions": [{"at":0,"text":"The supervisor saves the clip with a note.","sub":"“Review phone use at the desk.”"}]
+  },
+  {
+    "start": 48.6, "clip":"jury-shift-overview","from":0.05,"rate":0.82,"zoom":1.24,"origin":"30% 40%",
+    "chapter":"Saved shift handover · Archived sample",
+    "captions":[
+      {"at":0,"text":"Now take *a whole shift.*","sub":"This handover covers eight hours across five camera feeds."},
+      {"at":5.3,"text":"*23 clips* became *six findings* to review.","sub":"The brief puts the most urgent checks first."}
+    ]
+  },
+  {
+    "start":64.7, "clip":"story-phone-brief","from":1.03,"rate":0.93,"zoom":1.16,"origin":"46% 44%",
+    "chapter":"Shift handover · Camera 1 finding",
+    "captions":[
+      {"at":0,"text":"The phone is one of those six findings.","sub":"The next shift gets a question to check and the footage behind it."},
+      {"at":8.0,"text":"Another site can review *the same moment.*","sub":"Even across time zones, both supervisors can open the same 20 seconds."}
+    ]
+  },
+  {
+    "start":80.4,"clip":"live-search-receipt","from":0.15,"rate":0.93,"zoom":1.1,"origin":"57% 37%",
+    "chapter":"What the phone search cost · Stripe test mode · USD",
+    "captions":[
+      {"at":0,"text":"That phone question cost *2.2¢.*","sub":"The receipt shows what it cost to find the clip and generate the answer."},
+      {"at":9.6,"text":"The receipt links to *the Stripe meter event.*"}
+    ]
+  },
+  {
+    "start":95.5,"clip":"meter","from":0.10,"rate":0.96,"zoom":1.11,
+    "chapter":"Live camera usage · Stripe test mode · USD",
+    "captions":[{"at":0,"text":"Watching a live camera costs *1¢ per minute.*"}]
+  },
+  {
+    "start":101.6,"clip":"live-meter-ledger","from":10.60,"rate":0.71,"zoom":1.14,"origin":"68% 49%",
+    "chapter":"Camera 1 usage ledger · Stripe test mode · USD",
+    "captions":[{"at":0,"text":"Camera 1 ran for *28 seconds.*","sub":"The meter rounded to half a minute. The charge was half a cent."}]
+  },
+  {
+    "start":107.4,"clip":"camera-saved-selection","from":7.8,"rate":0.89,"zoom":1.17,"origin":"68% 50%",
+    "chapter":"Next shift · Saved work",
+    "captions":[{"at":0,"text":"The next supervisor opens *the saved clip.*","sub":"The note and the original footage are right there."}]
+  }
+]

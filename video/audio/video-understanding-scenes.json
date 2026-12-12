@@ -1,0 +1,89 @@
+[
+  {
+    "start": 7, "clip": "ui-library-open", "from": 0, "rate": 0.72, "zoom": 1.2, "origin": "37% 37%",
+    "chapter": "Recorded video · An editor’s library",
+    "captions": [
+      {"at": 0, "text": "An editor needs *one line from a review.*", "sub": "22 recordings. 3 hours 57 minutes of footage."}
+    ]
+  },
+  {
+    "start": 10.5, "clip": "ui-speech", "from": 1.2, "rate": 1.1, "zoom": 1.11, "origin": "75% 54%",
+    "chapter": "Find the spoken moment",
+    "captions": [
+      {"at": 0, "text": "Search the review for *“voice filters.”*"},
+      {"at": 4, "text": "Click the words. *The video jumps to the settings.*", "sub": "At 04:35, the reviewer says “We have voice filters.”"}
+    ]
+  },
+  {
+    "start": 19, "clip": "platform-speech-action", "from": 3.05, "rate": 1.32, "zoom": 1.14, "origin": "79% 58%",
+    "chapter": "Act on the match",
+    "captions": [
+      {"at": 0, "text": "Export *the matching passage* for the edit.", "sub": "Selected range · 04:32–04:40 · $0.01 for this clip export"}
+    ]
+  },
+  {
+    "start": 25.7, "clip": "live", "file": "clips/live.mp4", "from": 13.5, "rate": 0.87, "zoom": 1.24, "origin": "54% 58%",
+    "chapter": "Live feeds · Example factory handover",
+    "captions": [
+      {"at": 0, "text": "Now the source is *a live camera.*", "sub": "London takes over the Bengaluru shift. A phone alert needs a second look."}
+    ]
+  },
+  {
+    "start": 31.7, "clip": "live-search-query", "rate": 1, "zoom": 1.19, "origin": "37% 37%",
+    "chapter": "Ask the footage",
+    "captions": [
+      {"at": 0, "text": "“When was someone *holding a phone at the desk?*”", "sub": "The shift lead searches the recording attached to Camera 1’s alert."}
+    ]
+  },
+  {
+    "start": 38, "clip": "live-search-result", "from": 0.3, "rate": 1.05, "zoom": 1.24, "origin": "63% 59%",
+    "chapter": "Open the source",
+    "captions": [
+      {"at": 0, "text": "The answer includes *a playable timestamp.*"}
+    ]
+  },
+  {
+    "start": 44, "clip": "source-replay", "file": "clips/film/camera-1-handover.mp4", "sourceFootage": true, "from": 0.4, "zoom": 1.25, "origin": "50% 54%",
+    "chapter": "Camera 1 · Original sample footage",
+    "captions": [
+      {"at": 0, "text": "*There’s the phone,* in his hand beside the laptop.", "sub": "18:11:56 in Bengaluru · 12:41:56 in London"}
+    ]
+  },
+  {
+    "start": 49, "clip": "story-phone-brief", "from": 0.55, "rate": 0.88, "zoom": 1.75, "origin": "31% 48%",
+    "chapter": "Act on the alert",
+    "captions": [
+      {"at": 0, "text": "The shift handover keeps *this clip as evidence.*", "sub": "The incoming lead can check whether the workstation’s phone rule applied."}
+    ]
+  },
+  {
+    "start": 55.4, "clip": "live-search-receipt", "from": 0.3, "rate": 0.99, "zoom": 1.16, "origin": "70% 62%",
+    "chapter": "Usage receipt · Stripe test billing",
+    "captions": [
+      {"at": 0, "text": "What did that camera question *cost?*"},
+      {"at": 3.3, "text": "*2.2¢* for this answer.", "sub": "$0.002 to retrieve the footage + $0.020 to generate the answer."},
+      {"at": 8.65, "text": "Follow that question *into the Stripe usage ledger.*"}
+    ]
+  },
+  {
+    "start": 69.4, "clip": "live-meter-ledger", "from": 9.8, "rate": 0.76, "zoom": 1.17, "origin": "93% 49%",
+    "chapter": "Watched minutes · Stripe meter",
+    "captions": [
+      {"at": 0, "text": "Live monitoring costs *one cent per camera-minute.*", "sub": "Stripe counted Camera 1’s final 30 seconds at half a cent."}
+    ]
+  },
+  {
+    "start": 75.4, "clip": "live-meter-ledger", "from": 17.4, "rate": 0.43, "zoom": 1.16, "origin": "69% 69%",
+    "chapter": "Draft invoice · Stripe test billing",
+    "captions": [
+      {"at": 0, "text": "The invoice shows *62.1 camera-minutes for $0.62.*", "sub": "Credits cover the period’s $4.03 subtotal."}
+    ]
+  },
+  {
+    "start": 81.3, "clip": "story-phone-evidence", "sourceFootage": true, "from": 0.5,
+    "chapter": "MomentSearch",
+    "captions": [
+      {"at": 0, "text": "Find any moment. *Take actions.*", "sub": "Export the clip an editor needs. Give the next shift the evidence."}
+    ]
+  }
+]

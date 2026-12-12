@@ -8,7 +8,7 @@ import { useStore } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
 import { thumbAt } from "@/lib/api";
 import { Thumb } from "@/components/ui/thumb";
-import { cx, Spinner } from "@/components/ui/ui";
+import { cx, Spinner, StripeTag } from "@/components/ui/ui";
 import type { AnswerRecord, LedgerRow, Moment } from "@/lib/types";
 
 /* ---------------- Moment card ---------------- */
@@ -287,7 +287,10 @@ export function Receipt({ record, cancelled }: { record: AnswerRecord; cancelled
                 </>
               )}
             </span>
-            <span className="flex items-baseline gap-3">
+            <span className="flex items-center gap-3">
+              <StripeTag align="right" tip="Each billed line is a ledger row sent to Stripe as a meter event, keyed by its row ID so a retry is never billed twice. On invoice means Stripe has counted it.">
+                Meters
+              </StripeTag>
               <Link href="/billing/ledger" className="text-[12.5px] font-medium text-accent hover:text-accent-ink">
                 View in ledger
               </Link>

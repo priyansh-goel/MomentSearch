@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    [0, "The missing moment"],
+    [8.1, "MomentSearch"],
+    [12.3, "From source to cited answer"],
+    [18, "Live object detection"],
+    [34.8, "Alerts"],
+    [40.2, "International Dance Day"],
+    [60, "Search a live alert"],
+    [85.8, "AI-assisted handover"],
+    [103.6, "Meter camera time"],
+    [125.3, "Price an AI answer"],
+    [141.8, "Budget an eight-hour shift"],
+    [149, "Credits and invoice"],
+    [168.4, "Reopen the evidence"]
+  ],
+  "cues": [
+    [7.78, "whoosh", 0.36],
+    [8.1, "chime", 0.44],
+    [12.3, "pop", 0.22],
+    [34.8, "chime", 0.45],
+    [59.1, "success", 0.62],
+    [78, "click", 0.58],
+    [103.6, "pop", 0.33],
+    [114.6, "click", 0.52],
+    [141.8, "pop", 0.32]
+  ]
+}

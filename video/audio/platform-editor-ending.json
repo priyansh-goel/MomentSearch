@@ -1,0 +1,27 @@
+{
+  "captions": [
+    {"at":51,"label":"Review Studio · Receipt for the archive search","title":"That search cost *$0.002.*","sub":"The receipt records one retrieval."},
+    {"at":58,"label":"Camera usage · Earlier Stripe test event","title":"Stripe counted *one camera-minute at 1¢.*"},
+    {"at":64,"label":"OTTplay · International Dance Day","title":"An editor needs *five seconds of group footwork.*"},
+    {"at":67.4,"label":"OTTplay · The editor’s brief","title":"“Show the top 10 dance scenes for an *International Dance Day* montage.”"},
+    {"at":71.2,"label":"OTTplay · Ranked scenes","title":"*Ten scenes from ten recordings.*","sub":"Each result opens at its own timecode."},
+    {"at":77.6,"label":"OTTplay · War · 1:13–1:17","title":"In *Ghungroo,* the dancer in pink steps forward."},
+    {"at":86.533,"label":"OTTplay · Velipadinte Pusthakam · 2:13–2:18","title":"In *Jimikki Kammal,* the group moves together under the lights."},
+    {"at":93.6,"label":"OTTplay · Save editorial cut","title":"“Use the *group footwork* after the opening wide shot.”"},
+    {"at":101.6,"label":"OTTplay · Saved work","title":"The next editor can open *the same five seconds.*"},
+    {"at":106.5,"label":"OTTplay · Saved selection","title":"The *in-point, out-point and note* stay with the source."}
+  ],
+  "shots": [
+    {"at":51,"clip":"platform-bridge-receipt","from":0,"rate":1},
+    {"at":58,"clip":"zero-proof-meter","from":6,"rate":1},
+    {"at":64,"clip":"platform-dance-brief","from":0,"rate":1},
+    {"at":71.2,"clip":"platform-dance-results","from":0.3,"rate":1},
+    {"at":77.6,"clip":"platform-dance-first","from":0.5,"rate":1},
+    {"at":85.6,"clip":"platform-dance-second","from":0.5,"rate":1},
+    {"at":93.6,"clip":"platform-dance-save","from":0.1,"rate":1},
+    {"at":101.6,"clip":"platform-dance-reopen","from":0.25,"rate":1},
+    {"at":111,"clip":"selected-take","from":0,"rate":1}
+  ],
+  "chapters":[[0,"The moment you need"],[2.7,"MomentSearch"],[5.8,"From source to cited answer"],[9.2,"Connect cameras and get notified"],[20,"Find moments like this"],[34,"Search the existing library"],[51,"What the search cost"],[58,"How Stripe meters camera time"],[64,"The editor’s brief"],[77.6,"Compare two source scenes"],[93.6,"Save the decision"],[111,"The selected five seconds"],[116,"MomentSearch"]],
+  "cues":[]
+}

@@ -6,7 +6,7 @@ import { usd } from "@/lib/format";
 import { TOPUP_PACKS } from "@/lib/meters";
 import { useStore } from "@/lib/store";
 import { usdToMicro, type InsufficientCreditError } from "@/lib/api";
-import { Button, cx } from "@/components/ui/ui";
+import { Button, StripeTag, cx } from "@/components/ui/ui";
 
 /**
  * The spend cap, shown as a next step instead of an error.
@@ -46,6 +46,7 @@ export function InsufficientCredit({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="text-[14px] font-semibold text-ink">Top up to continue</span>
+            <StripeTag tip="Top-ups and saved cards open Stripe Checkout and bring you straight back here. A top-up lands as a Stripe credit grant.">Checkout</StripeTag>
           </div>
           <p className="mt-0.5 text-[13.5px] leading-5 text-ink-2">{message} Nothing was charged.</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">

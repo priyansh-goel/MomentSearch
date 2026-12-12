@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    [0, "MomentSearch · The video understanding platform"],
+    [7, "Find one line in a recorded review"],
+    [10.5, "Jump from spoken words to the picture"],
+    [19, "Export the selected passage"],
+    [25.7, "From a library to a live factory feed"],
+    [31.7, "Ask what Camera 1 saw"],
+    [38, "Open the answer’s timestamp"],
+    [44, "Check the original camera footage"],
+    [49, "Reopen the evidence in the shift handover"],
+    [55.4, "Trace the question and its receipt into Stripe"],
+    [69.4, "Count live-camera minutes"],
+    [75.4, "Read the draft invoice"],
+    [81.3, "Find any moment. Take actions."]
+  ],
+  "cues": [
+    [2.667, "chime", 0.22],
+    [7, "whoosh", 0.2],
+    [14.5, "click", 0.23],
+    [19.3, "pop", 0.2],
+    [25.7, "whoosh", 0.18],
+    [41, "click", 0.22],
+    [49, "success", 0.21],
+    [59, "pop", 0.18],
+    [81.3, "chime", 0.22]
+  ]
+}

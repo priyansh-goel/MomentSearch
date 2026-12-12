@@ -1,0 +1,19 @@
+[
+  {"start":4.1,"title":"Watch for *drinks at the workbench.*","sub":"The manager wants to protect the drawings."},
+  {"start":7.5,"title":"*There’s the cup.*","sub":"The studio camera flags it while the feed is live."},
+  {"start":14.4,"title":"Studio camera. *10:51:50 PM.*","sub":"The alert links directly to the recording."},
+  {"start":19.4,"title":"*Sixteen seconds* around the alert.","sub":"Open the original footage and watch what happens next."},
+  {"start":26.2,"title":"Where does the designer *put the cup?*"},
+  {"start":33.3,"title":"The cup goes down. *The designer keeps drawing.*"},
+  {"start":38.5,"title":"*No one said a word.*","sub":"You can still search what the camera saw."},
+  {"start":42.45,"title":"“Where is the cup *in relation to the papers* on the table?”"},
+  {"start":53.25,"title":"*To the left of the papers.*","sub":"The answer comes with a playable citation."},
+  {"start":60.0,"title":"*See it for yourself.*","sub":"The citation plays the original studio recording."},
+  {"start":67.55,"title":"One month. *Almost a year of footage.*","sub":"Twelve cameras recording around the clock would produce 8,640 hours in 30 days."},
+  {"start":74.6,"title":"*2.2¢* for that question.","sub":"0.2¢ to find the clip. 2¢ to generate the answer."},
+  {"start":84.2,"title":"A receipt for *this exact question.*","sub":"Follow the retrieval into the usage ledger."},
+  {"start":91.0,"title":"*One cent* per watched camera-minute."},
+  {"start":96.6,"title":"*One camera-minute,* counted by Stripe.","sub":"This earlier test event counted toward the invoice."},
+  {"start":101.3,"title":"Keep *the exact clip.*","sub":"The studio manager exports the footage for the site team."},
+  {"start":108.7,"title":"*Sixteen seconds,* ready for the site team.","sub":"A colleague at another location can check the same frame."}
+]

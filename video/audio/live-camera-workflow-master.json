@@ -1,0 +1,25 @@
+{
+  "chapters": [
+    [0, "The moment you need is in there somewhere."],
+    [2.1, "Ask Camera 1 about the phone"],
+    [8.3, "The cited recording"],
+    [13.4, "The scale of a camera wall"],
+    [27.4, "A six-second alert with context"],
+    [38.3, "Save footage for the next shift"],
+    [48.6, "One eight-hour handover, six findings"],
+    [64.7, "Open the evidence behind a finding"],
+    [80.4, "The phone question’s Stripe receipt"],
+    [95.5, "Stripe meters watched camera time"],
+    [107.4, "The next supervisor reopens the clip"],
+    [113.2, "MomentSearch · The video understanding platform"]
+  ],
+  "cues": [
+    [7.4, "click", 0.15],
+    [8.3, "chime", 0.20],
+    [29.7, "click", 0.13],
+    [44.3, "success", 0.15],
+    [48.6, "pop", 0.12],
+    [91.8, "click", 0.13],
+    [109.7, "chime", 0.16]
+  ]
+}
